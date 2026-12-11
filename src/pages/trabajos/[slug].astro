@@ -22,6 +22,17 @@ const K = cases[P.id];
 let figN = 0;
 const blocks = (K?.blocks ?? []).map((b) => (b.t === 'fig' || b.t === 'video' || b.t === 'gallery' || b.t === 'clips' || b.t === 'deck' ? { ...b, n: ++figN } : b));
 const linkBlock = blocks.find((b) => b.t === 'links') as { t: 'links'; items: { es: string; en: string; href: string }[] } | undefined;
+/* ajuste de texto en líneas para el diagrama de flujo */
+const wrapText = (t: string, max: number) => {
+  const lines: string[] = []; let cur = '';
+  for (const w of t.split(' ')) { if (cur && (cur + ' ' + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+  if (cur) lines.push(cur);
+  return lines;
+};
+const fcNodes = [{ x: 10, y: 30 }, { x: 270, y: 30 }, { x: 530, y: 30 }, { x: 790, y: 30 }, { x: 790, y: 240 }, { x: 530, y: 240 }, { x: 270, y: 240 }];
+const fcLines = ['M200 80H256', 'M460 80H516', 'M720 80H776', 'M885 130V226', 'M790 290H734', 'M530 290H474'];
+const fcHeads = ['270,80 256,72 256,88', '530,80 516,72 516,88', '790,80 776,72 776,88', '885,240 877,226 893,226', '720,290 734,282 734,298', '460,290 474,282 474,298'];
+const pct = (n: string) => Math.max(0, Math.min(100, parseFloat(n)));
 const pad = (n: number) => String(n).padStart(2, '0');
 const depth = (nodes: { kids?: any[] }[]): number => (nodes.length ? 1 + Math.max(...nodes.map((n) => depth(n.kids ?? []))) : 0);
 const colWeight = (nodes: { kids?: any[] }[]) => { const d = depth(nodes); return d >= 3 ? 1.9 : d === 2 ? 1.3 : d === 1 ? 1 : 0.95; };
@@ -92,7 +103,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
     </div>
 
     {K ? (
-      <div class="c-body wrap" style={K.theme ? `--lk-wine:${K.theme.wine};--lk-coral:${K.theme.coral};--lk-cream:${K.theme.cream};--lk-night:${K.theme.night}` : undefined}>
+      <div class="c-body wrap" style={K.theme ? `--lk-wine:${K.theme.wine};--lk-coral:${K.theme.coral};--lk-cream:${K.theme.cream};--lk-night:${K.theme.night}${K.theme.sage ? `;--lk-sage:${K.theme.sage}` : ''}${K.theme.lav ? `;--lk-lav:${K.theme.lav}` : ''}` : undefined}>
         <p class="c-intro rise"><span data-es={K.intro.es} data-en={K.intro.en}>{K.intro.es}</span></p>
 
         {blocks.map((b) => {
@@ -167,6 +178,85 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
                   </ul>
                 </div>
               </div>
+            );
+            case 'facts': return (
+              <div class="k-facts">
+                {b.items.map((it, i) => (
+                  <div class="fx-i rise" style={`--i:${i}`}>
+                    <b class="fx-n" data-fx>{it.n}</b>
+                    <span class="fx-l" data-es={it.es} data-en={it.en}>{it.es}</span>
+                  </div>
+                ))}
+              </div>
+            );
+            case 'insights': return (
+              <figure class="c-figure k-fig k-insights">
+                <h3 class="k-subhead rise"><span data-es={b.title.es} data-en={b.title.en}>{b.title.es}</span></h3>
+                <div class="in-list">
+                  {b.items.map((it, i) => (
+                    <article class={`in-row rise ${i % 2 ? 'is-b' : 'is-a'}`} style={`--off:${100 - pct(it.n)}`}>
+                      <div class="in-ring">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                          <circle class="in-track" cx="60" cy="60" r="52" pathLength="100" />
+                          <circle class="in-arc" cx="60" cy="60" r="52" pathLength="100" />
+                        </svg>
+                        <b>{it.n}</b>
+                      </div>
+                      <div class="in-body">
+                        <p class="in-txt"><span data-es={it.es} data-en={it.en}>{it.es}</span></p>
+                        <div class="in-pair">
+                          <span class="in-pill"><span data-es={it.a.es} data-en={it.a.en}>{it.a.es}</span></span>
+                          <i aria-hidden="true">+</i>
+                          <span class="in-pill"><span data-es={it.b.es} data-en={it.b.en}>{it.b.es}</span></span>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </figure>
+            );
+            case 'flowchart': return (
+              <figure class="c-figure k-fig k-flow rise">
+                <svg class="fc-svg" viewBox="0 0 1000 360" role="img" aria-label={b.es}>
+                  {fcLines.map((d, i) => <path class="fc-line" d={d} pathLength="1" style={`--d:${0.5 + i * 0.32}s`} />)}
+                  {fcHeads.map((pts, i) => <polygon class="fc-head" points={pts} style={`--d:${0.78 + i * 0.32}s`} />)}
+                  {fcNodes.map((n, i) => {
+                    const isEnd = i === 6, isStart = i === 0, st = isStart || isEnd;
+                    const lab = isStart ? b.start : isEnd ? b.end : b.steps[i - 1];
+                    return (
+                      <g class={`fc-node ${st ? 'is-term' : ''}`} style={`--d:${0.1 + i * 0.32}s`} transform={`translate(${n.x} ${n.y})`}>
+                        <rect width="190" height="100" rx="28" />
+                        {!st && <text class="fc-num" x="24" y="30">{pad(i)}</text>}
+                        {(['es', 'en'] as const).map((lg) => (
+                          <text class={`fc-txt fc-${lg}`} x="95" text-anchor="middle">
+                            {wrapText(lab[lg], 17).map((ln, k, arr) => <tspan x="95" y={(st ? 56 : 68) - (arr.length - 1) * 11 + k * 24}>{ln}</tspan>)}
+                          </text>
+                        ))}
+                      </g>
+                    );
+                  })}
+                </svg>
+                <ol class="fc-list">
+                  <li class="is-term"><span data-es={b.start.es} data-en={b.start.en}>{b.start.es}</span></li>
+                  {b.steps.map((st, i) => <li><u>{i + 1}</u><span data-es={st.es} data-en={st.en}>{st.es}</span></li>)}
+                  <li class="is-term"><span data-es={b.end.es} data-en={b.end.en}>{b.end.es}</span></li>
+                </ol>
+                <figcaption><span data-es={b.es} data-en={b.en}>{b.es}</span></figcaption>
+              </figure>
+            );
+            case 'phones': return (
+              <figure class="c-figure k-fig k-phones">
+                <div class="pn-row" data-phones>
+                  {b.items.map((it, i) => (
+                    <div class="pn-item rise" style={`--i:${i}; --depth:${[1, 1.7, 1.2, 2][i % 4]}`}>
+                      <div class="pn-float" style={`animation-delay:${-i * 1.1}s`}>
+                        <div class="pn-phone"><img src={link(`/${it.src}`)} alt={it.alt} loading="lazy" decoding="async" /></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <figcaption><span data-es={b.es} data-en={b.en}>{b.es}</span></figcaption>
+              </figure>
             );
             case 'shots': return (
               <figure class="c-figure k-fig k-shots">
@@ -259,7 +349,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
             case 'features': return (
               <>
               {b.lead && <h3 class="k-subhead rise"><span data-es={b.lead.es} data-en={b.lead.en}>{b.lead.es}</span></h3>}
-              <div class="k-feat">
+              <div class={`k-feat ${b.grid ? 'is-grid' : ''}`}>
                 <div class="fl rise">
                   <ul>
                     {b.items.map((it) => <li><span data-es={it.es} data-en={it.en}>{it.es}</span></li>)}
@@ -627,7 +717,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
     /* las cifras de los casos cuentan hasta su valor al entrar en pantalla (una sola vez) */
     (function () {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-      var els = Array.prototype.slice.call(document.querySelectorAll('.case .k-n')).filter(function (el) { return /^\d+([.,]\d+)?$/.test(el.textContent.trim()); });
+      var els = Array.prototype.slice.call(document.querySelectorAll('.case .k-n, .case [data-fx]')).filter(function (el) { return /^\d+([.,]\d+)?$/.test(el.textContent.trim()); });
       if (!els.length) return;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -643,6 +733,32 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
         });
       }, { threshold: 0.6 });
       els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+  <script is:inline>
+    /* teléfonos: se mueven apenas con el scroll (cada uno a su ritmo) */
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-phones]'));
+      if (!rows.length) return;
+      var raf = 0;
+      function update() {
+        raf = 0;
+        rows.forEach(function (row) {
+          var r = row.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > innerHeight + 100) return;
+          var p = ((r.top + r.height / 2) - innerHeight / 2) / innerHeight;       // -1..1 alrededor del centro
+          Array.prototype.forEach.call(row.children, function (it) {
+            var d = parseFloat(getComputedStyle(it).getPropertyValue('--depth')) || 1;
+            it.style.setProperty('--py', (p * 22 * d).toFixed(1) + 'px');
+          });
+        });
+      }
+      function queue() { if (!raf) raf = requestAnimationFrame(update); }
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue, { passive: true });
+      update();
     })();
   </script>
 
@@ -1117,6 +1233,87 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
     @keyframes lhBounce { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(8px); } }
     @keyframes lhRing { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }
   }
+
+  /* ---------- cifras en una franja suave ---------- */
+  .k-facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 7vh, 80px); padding: clamp(26px, 4vh, 40px) clamp(10px, 2vw, 28px); border-radius: 28px; background: color-mix(in srgb, var(--lk-lav, #b7bce3) 22%, var(--paper)); }
+  .fx-i { padding: 0 clamp(14px, 2.4vw, 32px); border-left: 1px solid color-mix(in srgb, var(--lk-wine, #4b4fa0) 18%, transparent); }
+  .fx-i:first-child { border-left: 0; }
+  .fx-n { display: block; font-family: var(--serif); font-weight: 300; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.03em; color: var(--lk-wine, #4b4fa0); font-variant-numeric: tabular-nums; }
+  .fx-l { display: block; margin-top: 10px; font-family: var(--sans); font-size: clamp(0.92rem, 1.1vw, 1.05rem); color: var(--ink-80); }
+  @media (max-width: 700px) { .k-facts { grid-template-columns: 1fr 1fr; gap: 24px 0; } .fx-i:nth-child(3) { border-left: 0; } }
+
+  /* ---------- card sorting: anillos y funciones ---------- */
+  .k-insights { margin-top: clamp(40px, 7vh, 80px); }
+  .k-insights .k-subhead { margin-top: 0; }
+  .in-list { display: grid; gap: 16px; }
+  .in-row { --tone: var(--lk-wine, #4b4fa0); display: grid; grid-template-columns: clamp(110px, 14vw, 150px) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3.4vw, 44px); padding: clamp(22px, 3vh, 34px) clamp(22px, 3.4vw, 44px); border-radius: 28px; background: color-mix(in srgb, var(--tone) 9%, var(--paper)); }
+  .in-row.is-b { --tone: var(--lk-coral, #6e9c3f); }
+  .in-ring { position: relative; width: 100%; aspect-ratio: 1; }
+  .in-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .in-ring circle { fill: none; stroke-width: 9; }
+  .in-track { stroke: color-mix(in srgb, var(--tone) 18%, transparent); }
+  .in-arc { stroke: var(--tone); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: var(--off, 0); }
+  .in-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-weight: 300; font-size: clamp(1.7rem, 2.6vw, 2.3rem); letter-spacing: -0.03em; color: var(--ink); }
+  .in-txt { font-family: var(--sans); font-size: clamp(1rem, 1.25vw, 1.15rem); color: var(--ink-80); margin-bottom: 16px; }
+  .in-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .in-pill { background: #fff; border-radius: 99px; padding: 11px 22px; font-family: var(--sans); font-size: clamp(0.92rem, 1.1vw, 1.02rem); box-shadow: 0 8px 22px -14px rgba(30, 30, 60, 0.4); }
+  .in-pair i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--tone); color: #fff; font-style: normal; font-size: 18px; line-height: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .in-arc { stroke-dashoffset: 100; transition: stroke-dashoffset 1.6s var(--ease-out) 0.3s; }
+    .in-row.in .in-arc { stroke-dashoffset: var(--off, 0); }
+  }
+  @media (max-width: 700px) { .in-row { grid-template-columns: 1fr; justify-items: start; } .in-ring { width: 120px; } }
+
+  /* ---------- task flow como diagrama ---------- */
+  /* el diagrama sale de la columna para leerse grande */
+  .k-flow { margin-top: clamp(40px, 7vh, 80px); width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding-inline: max(var(--pad), calc((100vw - 1220px) / 2)); }
+  .k-flow figcaption { padding-inline: 0; }
+  .fc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fc-node rect { fill: var(--lk-night, #1e1f2e); }
+  .fc-node.is-term rect { fill: var(--lk-sage, #bcdc92); }
+  .fc-num { font: 500 13px var(--mono); letter-spacing: 0.08em; fill: rgba(246, 248, 238, 0.55); }
+  .fc-txt { font: 500 19px var(--sans); fill: var(--lk-cream, #f6f8ee); }
+  .fc-node.is-term .fc-txt { fill: #1e1f2e; }
+  .fc-line { fill: none; stroke: var(--lk-night, #1e1f2e); stroke-width: 2.6; stroke-linecap: round; }
+  .fc-head { fill: var(--lk-night, #1e1f2e); }
+  :global(html[lang='en']) .fc-es, :global(html:not([lang='en'])) .fc-en { display: none; }
+  .fc-list { display: none; list-style: none; padding: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fc-node { opacity: 0; transform-box: fill-box; transition: opacity 0.6s var(--ease-out) var(--d, 0s); }
+    .fc-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.5s var(--ease-out) var(--d, 0s); }
+    .fc-head { opacity: 0; transition: opacity 0.3s var(--ease-out) var(--d, 0s); }
+    .k-flow.in .fc-node { opacity: 1; }
+    .k-flow.in .fc-line { stroke-dashoffset: 0; }
+    .k-flow.in .fc-head { opacity: 1; }
+  }
+  @media (max-width: 760px) {
+    .fc-svg { display: none; }
+    .fc-list { display: grid; gap: 0; max-width: 360px; margin: 0 auto; }
+    .fc-list li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--lk-night, #1e1f2e); color: var(--lk-cream, #f6f8ee); border-radius: 18px; font-family: var(--sans); font-weight: 500; margin-bottom: 22px; position: relative; }
+    .fc-list li:not(:last-child)::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 22px; background: var(--lk-night, #1e1f2e); }
+    .fc-list li.is-term { background: var(--lk-sage, #bcdc92); color: #1e1e1e; justify-content: center; }
+    .fc-list u { text-decoration: none; font: 500 12px var(--mono); color: rgba(246, 248, 238, 0.6); }
+  }
+
+  /* ---------- pantallas: teléfonos con movimiento suave, sin fondo ---------- */
+  .k-phones { margin-top: clamp(40px, 7vh, 90px); }
+  .pn-row { display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 3vw, 40px); padding: 20px 0 30px; }
+  .pn-item { flex: 1 1 0; max-width: 250px; min-width: 0; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+  .pn-item:nth-child(even) { margin-bottom: clamp(20px, 5vw, 56px); }
+  .pn-phone { padding: 8px; border-radius: 44px; background: #15151c; box-shadow: 0 2px 0 #34343f inset, 0 36px 54px -26px rgba(30, 30, 60, 0.5), 0 10px 20px -12px rgba(30, 30, 60, 0.3); }
+  .pn-phone img { display: block; width: 100%; height: auto; border-radius: 36px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pn-float { animation: pnFloat 6s ease-in-out infinite; }
+    @keyframes pnFloat { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(6px); } }
+  }
+  @media (max-width: 700px) { .pn-row { gap: 10px; } .pn-phone { padding: 5px; border-radius: 26px; } .pn-phone img { border-radius: 21px; } }
+
+  /* ---------- lista de funciones en grilla numerada ---------- */
+  .k-feat.is-grid .fl { background: none; border: 0; padding: 0; }
+  .k-feat.is-grid .fl ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4vw, 56px); counter-reset: ft; }
+  .k-feat.is-grid .fl li { counter-increment: ft; display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--ink-12); font-size: clamp(1rem, 1.2vw, 1.1rem); }
+  .k-feat.is-grid .fl li::before { content: counter(ft, decimal-leading-zero); position: static; flex: none; width: 38px; height: 38px; margin: 0; border-radius: 50%; background: var(--lk-sage, #bcdc92); transform: none; display: grid; place-items: center; font: 500 12px var(--mono); color: #2d4a14; }
+  @media (max-width: 700px) { .k-feat.is-grid .fl ul { grid-template-columns: 1fr; } }
 
   .k-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 32px; margin-top: clamp(40px, 7vh, 80px); }
   .k-links a {

@@ -11,7 +11,7 @@ export const planon: CaseContent = {
   /* colores del proyecto: lavanda de la investigación + verde salvia de la app */
   heroImage: `${P}/hero.jpg`,
   heroLight: true,
-  theme: { wine: '#4B4FA0', coral: '#6E9C3F', cream: '#F6F8EE', night: '#1E1F2E' },
+  theme: { wine: '#4B4FA0', coral: '#6E9C3F', cream: '#F6F8EE', night: '#1E1F2E', sage: '#BCDC92', lav: '#B7BCE3' },
   meta: {
     context: { es: 'Proyecto UX/UI · App', en: 'UX/UI project · App' },
     role: { es: 'Research · UX/UI · Arquitectura de la información · Prototipado · Identidad', en: 'Research · UX/UI · Information architecture · Prototyping · Identity' },
@@ -52,7 +52,7 @@ export const planon: CaseContent = {
       url: PROTO,
     },
     {
-      t: 'glance',
+      t: 'facts',
       items: [
         { n: '3', es: 'apps analizadas', en: 'apps analyzed' },
         { n: '2', es: 'user personas', en: 'user personas' },
@@ -149,7 +149,8 @@ export const planon: CaseContent = {
       en: 'Interviews with potential users showed the same thing: the weather decides the plan, and when the plan falls through, the day is lost looking for something to do. A card sorting study showed how they grouped the features; 60% also paired today’s suggested plans with the saved ones.',
     },
     {
-      t: 'stats',
+      t: 'insights',
+      title: { es: 'Card sorting: lo que la gente agrupó', en: 'Card sorting: what people grouped' },
       items: [
         {
           n: '100%',
@@ -169,6 +170,7 @@ export const planon: CaseContent = {
     },
     {
       t: 'features',
+      grid: true,
       lead: { es: 'Lo que debe tener la app', en: 'What the app should have' },
       title: { es: 'MVP', en: 'MVP' },
       items: [
@@ -223,10 +225,12 @@ export const planon: CaseContent = {
       en: 'Then I mapped the most typical journey: on a rainy day, someone opens the app and five steps later they’re cooking.',
     },
     {
-      t: 'steps',
+      t: 'flowchart',
       es: 'Task flow · día de lluvia',
       en: 'Task flow · rainy day',
-      items: [
+      start: { es: 'Inicio', en: 'Start' },
+      end: { es: 'Fin', en: 'End' },
+      steps: [
         { es: 'Entra a la app', en: 'Opens the app' },
         { es: 'Mira el clima por hora', en: 'Checks the hourly weather' },
         { es: 'Ve los planes sugeridos', en: 'Sees the suggested plans' },
@@ -288,10 +292,9 @@ export const planon: CaseContent = {
       en: 'The onboarding presents the idea in three steps and ends with three questions, music, outings and food, so the suggestions are yours from day one.',
     },
     {
-      t: 'gallery',
+      t: 'phones',
       es: 'Onboarding',
       en: 'Onboarding',
-      r: '428 / 926',
       items: [
         { src: `${P}/onb-1.jpg`, alt: 'Onboarding 1: PLANON se basa en tus favoritos para sugerirte planes' },
         { src: `${P}/onb-2.jpg`, alt: 'Onboarding 2: si el clima se pone feo, te contamos qué podés hacer' },
@@ -305,10 +308,9 @@ export const planon: CaseContent = {
       en: 'On the home screen, the weather and the plans live together. Three tabs switch the forecast view, today, hourly or daily, and the suggestions to listen to and to do are always right below.',
     },
     {
-      t: 'gallery',
+      t: 'phones',
       es: 'Inicio · Hoy, Hora y Día',
       en: 'Home · Today, Hourly and Daily',
-      r: '428 / 926',
       items: [
         { src: `${P}/home-hoy.jpg`, alt: 'Inicio en la vista Hoy: clima actual y planes sugeridos' },
         { src: `${P}/home-hora.jpg`, alt: 'Inicio en la vista Hora: pronóstico hora por hora' },
@@ -316,10 +318,9 @@ export const planon: CaseContent = {
       ],
     },
     {
-      t: 'gallery',
+      t: 'phones',
       es: 'Panel de cada plan · museo, festival, película y receta',
       en: 'Plan panel · museum, festival, film and recipe',
-      r: '428 / 926',
       items: [
         { src: `${P}/panel-malba.jpg`, alt: 'Panel del Museo Malba con el botón Cómo llegar' },
         { src: `${P}/panel-lolla.jpg`, alt: 'Panel de Lollapalooza con el botón Sacar entrada' },

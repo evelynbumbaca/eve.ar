@@ -6,7 +6,7 @@ export type Block =
   | { t: 'h'; n: string; es: string; en: string; nav?: Bilingual }
   | { t: 'glance'; items: { n: string; es: string; en: string }[] }
   | { t: 'personas'; lead?: Bilingual; labels: { why: Bilingual; motivation: Bilingual; frustration: Bilingual }; items: { name: string; photo: string; role: Bilingual; meta: Bilingual; why: Bilingual; motivation: Bilingual; frustration: Bilingual; tone: 'coral' | 'wine' }[] }
-  | { t: 'features'; lead?: Bilingual; title: Bilingual; items: Bilingual[]; mvpTitle: Bilingual; mvp: Bilingual[] }
+  | { t: 'features'; grid?: boolean; lead?: Bilingual; title: Bilingual; items: Bilingual[]; mvpTitle: Bilingual; mvp: Bilingual[] }
   | { t: 'metrics'; es: string; en: string; hotTag: Bilingual; note: Bilingual; heads: { task: Bilingual; done: Bilingual; time: Bilingual; steps: Bilingual }; rows: { task: Bilingual; done: number; time: string; steps: string; hot?: boolean; why?: Bilingual }[] }
   | { t: 'p'; es: string; en: string }
   | { t: 'note'; es: string; en: string }
@@ -15,6 +15,10 @@ export type Block =
   | { t: 'cols'; items: { title: Bilingual; es: string; en: string }[] }
   | { t: 'stats'; items: { n: string; a: Bilingual; b: Bilingual; es: string; en: string }[] }
   | { t: 'finding'; found: { title: Bilingual; n: string; es: string; en: string }; changed: { title: Bilingual; items: { from: Bilingual; to: Bilingual }[] } }
+  | { t: 'facts'; items: { n: string; es: string; en: string }[] }
+  | { t: 'insights'; title: Bilingual; items: { n: string; a: Bilingual; b: Bilingual; es: string; en: string }[] }
+  | { t: 'flowchart'; es: string; en: string; start: Bilingual; end: Bilingual; steps: Bilingual[] }
+  | { t: 'phones'; es: string; en: string; items: { src: string; alt: string }[] }
   | { t: 'shots'; es: string; en: string; items: { src: string; alt: string; card?: boolean; w: number }[] }
   | { t: 'lohi'; es: string; en: string; low: { src: string; alt: string }; high: { src: string; alt: string }; lowLabel: { es: string; en: string }; highLabel: { es: string; en: string } }
   | { t: 'fig'; src: string; es: string; en: string; w?: 'wide' | 'narrow' | 'board' }
@@ -41,7 +45,7 @@ export interface CaseContent {
   heroImage?: string;
   /* portada clara: título oscuro y sin velo negro */
   heroLight?: boolean;
-  theme?: { wine: string; coral: string; cream: string; night: string };
+  theme?: { wine: string; coral: string; cream: string; night: string; sage?: string; lav?: string };
   meta: { context: Bilingual; role: Bilingual; tools: string };
   intro: Bilingual;
   blocks: Block[];
