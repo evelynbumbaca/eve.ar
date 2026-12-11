@@ -168,6 +168,32 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
                 </div>
               </div>
             );
+            case 'shots': return (
+              <figure class="c-figure k-fig k-shots">
+                <div class="sh-row">
+                  {b.items.map((it) => (
+                    <div class={`sh-item rise ${it.card ? 'is-card' : ''}`} style={`flex: ${it.w} 1 0; max-width: ${it.w}px`}>
+                      <img src={link(`/${it.src}`)} alt={it.alt} loading="lazy" decoding="async" />
+                    </div>
+                  ))}
+                </div>
+                <figcaption><span data-es={b.es} data-en={b.en}>{b.es}</span></figcaption>
+              </figure>
+            );
+            case 'lohi': return (
+              <figure class="c-figure k-fig k-lohi">
+                <p class="lh-tag mono rise"><span data-es={b.lowLabel.es} data-en={b.lowLabel.en}>{b.lowLabel.es}</span></p>
+                <img class="lh-img rise" src={link(`/${b.low.src}`)} alt={b.low.alt} loading="lazy" decoding="async" />
+                <div class="lh-arrow rise" aria-hidden="true">
+                  <span class="lh-line"></span>
+                  <span class="lh-dot"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                  <span class="lh-line"></span>
+                </div>
+                <p class="lh-tag mono rise"><span data-es={b.highLabel.es} data-en={b.highLabel.en}>{b.highLabel.es}</span></p>
+                <img class="lh-img rise" src={link(`/${b.high.src}`)} alt={b.high.alt} loading="lazy" decoding="async" />
+                <figcaption><span data-es={b.es} data-en={b.en}>{b.es}</span></figcaption>
+              </figure>
+            );
             case 'fig': return (
               <figure class={`c-figure k-fig k-photo ${b.w === 'narrow' ? 'narrow' : ''} ${b.w === 'wide' ? 'k-wide k-board' : ''} ${b.w === 'board' ? 'k-board' : ''}`}>
                 <div class="frame reveal">
@@ -1061,6 +1087,36 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
   .k-break .frame { border-radius: var(--k-r, 16px); }
   .k-break .frame > img, .k-break .frame > video { width: 100%; height: auto; display: block; border-radius: var(--k-r, 16px); }
   .k-break.narrow { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+  /* ---------- pantallas sueltas, sin fondo de color ni recortes ---------- */
+  .k-shots { margin-top: clamp(40px, 7vh, 90px); }
+  .sh-row { display: flex; justify-content: center; align-items: center; gap: clamp(20px, 4vw, 56px); }
+  .sh-item { min-width: 0; }
+  .sh-item img { display: block; width: 100%; height: auto; }
+  /* la pantalla del formulario se enmarca como un teléfono: las esquinas son parte del diseño, no un recorte */
+  .sh-item.is-card { padding: 3px; background: #1b1b22; border-radius: 34px; box-shadow: 0 30px 50px -26px rgba(30, 30, 60, 0.45); }
+  .sh-item.is-card img { background: #fff; border-radius: 31px; }
+  @media (max-width: 700px) { .sh-row { flex-direction: column; } .sh-item { flex: none !important; width: min(100%, 420px); } }
+
+  /* ---------- de baja a alta fidelidad: flecha grande y con vida ---------- */
+  .k-lohi { display: grid; justify-items: center; margin-top: clamp(40px, 7vh, 90px); }
+  .lh-img { display: block; width: 100%; max-width: 980px; height: auto; }
+  .lh-tag { color: var(--ink-60); margin: 0 0 14px; }
+  .lh-arrow { display: grid; justify-items: center; margin: clamp(10px, 2vh, 22px) 0; }
+  .lh-line { display: block; width: 2px; height: clamp(26px, 5vh, 50px); background: linear-gradient(to bottom, transparent, var(--lk-wine, #4b4fa0)); border-radius: 2px; }
+  .lh-line:last-child { background: linear-gradient(to bottom, var(--lk-wine, #4b4fa0), transparent); }
+  .lh-dot {
+    position: relative; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--lk-wine, #4b4fa0); color: var(--lk-cream, #f6f8ee);
+  }
+  .lh-dot svg { display: block; }
+  .k-lohi figcaption { margin-top: 28px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lh-dot { animation: lhBounce 2.2s var(--ease) infinite; }
+    .lh-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--lk-wine, #4b4fa0); animation: lhRing 2.2s var(--ease-out) infinite; }
+    @keyframes lhBounce { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(8px); } }
+    @keyframes lhRing { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }
+  }
 
   .k-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 32px; margin-top: clamp(40px, 7vh, 80px); }
   .k-links a {

@@ -15,6 +15,8 @@ export type Block =
   | { t: 'cols'; items: { title: Bilingual; es: string; en: string }[] }
   | { t: 'stats'; items: { n: string; a: Bilingual; b: Bilingual; es: string; en: string }[] }
   | { t: 'finding'; found: { title: Bilingual; n: string; es: string; en: string }; changed: { title: Bilingual; items: { from: Bilingual; to: Bilingual }[] } }
+  | { t: 'shots'; es: string; en: string; items: { src: string; alt: string; card?: boolean; w: number }[] }
+  | { t: 'lohi'; es: string; en: string; low: { src: string; alt: string }; high: { src: string; alt: string }; lowLabel: { es: string; en: string }; highLabel: { es: string; en: string } }
   | { t: 'fig'; src: string; es: string; en: string; w?: 'wide' | 'narrow' | 'board' }
   | { t: 'video'; src: string; es: string; en: string; poster?: string; sound?: boolean }
   | { t: 'clips'; es: string; en: string; items: { src: string; alt: string; r?: string }[] }

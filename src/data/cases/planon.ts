@@ -333,7 +333,15 @@ export const planon: CaseContent = {
       es: 'La agenda muestra el pronóstico de cada día del mes, así elegís cuándo hacer cada plan. Desde ahí también podés sumar uno propio.',
       en: 'The calendar shows the forecast for every day of the month, so you can choose when to do each plan. You can also add your own from there.',
     },
-    { t: 'fig', src: `${P}/calendario.jpg`, w: 'board', es: 'Agenda con el clima de cada día y nuevo evento', en: 'Calendar with each day’s weather and new event' },
+    {
+      t: 'shots',
+      es: 'Agenda con el clima de cada día y nuevo evento',
+      en: 'Calendar with each day’s weather and new event',
+      items: [
+        { src: `${P}/calendario-celu.webp`, alt: 'Agenda de septiembre con el clima de cada día', w: 820 },
+        { src: `${P}/calendario-evento.webp`, alt: 'Formulario para agregar un nuevo evento', card: true, w: 510 },
+      ],
+    },
 
     /* ---------- 05 · Prototipo ---------- */
     { t: 'h', n: '05', es: 'Prototipo', en: 'Prototype' },
@@ -342,7 +350,15 @@ export const planon: CaseContent = {
       es: 'Arranqué con wireframes en baja para ordenar la jerarquía, el clima arriba y los planes abajo, y recién después sumé la identidad. Cada pantalla mantiene la estructura del boceto.',
       en: 'I started with low-fidelity wireframes to set the hierarchy, weather on top and plans below, and only then added the identity. Every screen keeps the structure of the sketch.',
     },
-    { t: 'fig', src: `${P}/baja-alta.jpg`, w: 'board', es: 'De baja a alta fidelidad', en: 'From low to high fidelity' },
+    {
+      t: 'lohi',
+      es: 'De baja a alta fidelidad',
+      en: 'From low to high fidelity',
+      low: { src: `${P}/fid-baja.webp`, alt: 'Cuatro wireframes en baja fidelidad' },
+      high: { src: `${P}/fid-alta.webp`, alt: 'Las mismas cuatro pantallas en alta fidelidad' },
+      lowLabel: { es: 'Baja fidelidad', en: 'Low fidelity' },
+      highLabel: { es: 'Alta fidelidad', en: 'High fidelity' },
+    },
     {
       t: 'links',
       items: [
