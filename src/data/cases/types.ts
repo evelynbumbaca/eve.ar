@@ -37,6 +37,8 @@ export interface CaseContent {
   heroVideo?: { src: string; poster: string };
   /* imagen de portada propia del caso (la home sigue usando Project.hero) */
   heroImage?: string;
+  /* portada clara: título oscuro y sin velo negro */
+  heroLight?: boolean;
   theme?: { wine: string; coral: string; cream: string; night: string };
   meta: { context: Bilingual; role: Bilingual; tools: string };
   intro: Bilingual;

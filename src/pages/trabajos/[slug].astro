@@ -52,7 +52,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
       </>
     )}
     {/* HERO a sangre: la obra a todos los bordes, el título encima */}
-    <header class="c-hero">
+    <header class:list={['c-hero', { 'is-light': K?.heroLight }]}>
       <div class="c-hero-media">
         {K?.heroVideo
           ? <video class="c-hero-photo" src={link(`/${K.heroVideo.src}`)} poster={link(`/${K.heroVideo.poster}`)} autoplay muted loop playsinline preload="auto" aria-label={`${P.title} — portada`}></video>
@@ -706,6 +706,12 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
       rgba(12, 11, 9, 0.04) 68%,
       rgba(12, 11, 9, 0.10) 100%);
   }
+
+  /* portada clara (p. ej. PLANON): título oscuro y apenas un velo suave */
+  .c-hero.is-light .c-hero-scrim { background: linear-gradient(to top, rgba(30, 30, 30, 0.16) 0%, rgba(30, 30, 30, 0) 45%); }
+  .c-hero.is-light .c-hero-kick { color: rgba(30, 30, 30, 0.72); }
+  .c-hero.is-light .c-hero-title { color: #1e1e1e; }
+  .c-hero.is-light .c-hero-scroll { background: linear-gradient(to bottom, transparent, rgba(30, 30, 30, 0.7)); }
 
   .c-hero-cap { position: absolute; left: 0; right: 0; bottom: clamp(34px, 6.5vh, 78px); z-index: 2; }
   .c-hero-kick { color: rgba(255, 255, 255, 0.80); margin-bottom: clamp(12px, 1.8vh, 20px); }
