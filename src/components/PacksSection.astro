@@ -7,6 +7,7 @@
    Contenido placeholder: alcances/tiempos se ajustan con Eve.
    ============================================================ */
 import { site } from '../data/site';
+import { link } from '../lib/link';
 import T from './T.astro';
 
 /* Paquetes reales de Eve (doc "Servicios de diseño", feb 2026),
@@ -181,7 +182,7 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
     <div class="pk-custom rise">
       <p class="pkc-q"><T es="¿Buscás algo distinto?" en="Looking for something different?" /></p>
       <p class="pkc-sub"><T es="Escribime y ponemos tu proyecto en marcha." en="Write me and let's get your project moving." /></p>
-      <a class="pkc-btn" href="#contacto" data-open-contact data-glow-dock>
+      <a class="pkc-btn" href={link('/contacto/')} data-glow-dock>
         <T es="Escribime" en="Write me" />
       </a>
     </div>

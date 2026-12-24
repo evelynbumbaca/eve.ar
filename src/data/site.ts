@@ -59,7 +59,7 @@ export const nav: NavItem[] = [
   { es: 'Packs', en: 'Packs', href: '/#packs' },
   { es: 'Sobre mí', en: 'About', href: '/estudio' },
   { es: 'Tienda', en: 'Shop', href: '/tienda', tagEs: 'Pronto', tagEn: 'Soon' },
-  { es: 'Contacto', en: 'Contact', href: '/#contacto' },
+  { es: 'Contacto', en: 'Contact', href: '/contacto/' },
 ];
 
 /* ---------- filtros de la grilla ---------- */

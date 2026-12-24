@@ -6,6 +6,7 @@
    · Cierre con CTA directo al formulario de contacto.
    CONTENIDO PLACEHOLDER: reemplazar por testimonios reales.
    ============================================================ */
+import { link } from '../lib/link';
 import T from './T.astro';
 
 const items = [
@@ -80,7 +81,7 @@ const items = [
 
     <p class="ts-cta">
       <T es="¿Tu marca es la próxima?" en="Is your brand next?" />
-      <a href="#contacto" data-open-contact>
+      <a href={link('/contacto/')}>
         <T es="Escribime" en="Write me" />
       </a>
     </p>

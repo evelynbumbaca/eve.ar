@@ -1,70 +1,29 @@
 ---
 /* ============================================================
-   SiteFooter — cierre del one-page = sección CONTACTO (#contacto).
-   Un solo CTA "Contactame" que DESPLIEGA el formulario inline
-   (sin backend: compone un mail prellenado, igual que /contacto).
-   Luego redes y base legal.
+   SiteFooter — cierre de cada página (#contacto).
+   Una línea + un botón que lleva a /contacto (ahí está el formulario).
+   Luego mail, redes y base legal. `cta={false}` oculta el bloque
+   (se usa en la propia página de contacto).
    ============================================================ */
 import { social, site } from '../data/site';
+import { link } from '../lib/link';
 import T from './T.astro';
+
+const { cta = true } = Astro.props;
 ---
 
 <footer class="site-foot" id="contacto">
   <div class="wrap">
-    <div class="foot-cta">
-      <p class="foot-kicker mono cap rise"><T es="Contacto" en="Contact" /></p>
-      <p class="foot-line rise rise-delay-1">
-        <T es="Empecemos un proyecto juntos." en="Let's start a project together." />
-      </p>
-      <p class="foot-sub rise rise-delay-2">
-        <T
-          es="Identidad, editorial, experiencia de usuario, diseño de interfaces, packaging, video animado o algo completamente nuevo — cada proyecto empieza con una buena conversación."
-          en="Identity, editorial, user experience, interface design, packaging, animated video or something entirely new — every project starts with a good conversation."
-        />
-      </p>
-      <div class="foot-split">
-      <form class="foot-form rise rise-delay-3" id="foot-form" data-foot-form data-email={site.email} data-form-key={site.formKey} novalidate>
-        <div class="ff-q">
-          <label class="ff-label" for="ff-name"><span class="ff-n mono">01</span><T es="¿Cómo te llamás?" en="What's your name?" /></label>
-          <input id="ff-name" name="name" type="text" autocomplete="name" placeholder="Nombre y apellido" required />
-        </div>
-        <div class="ff-q">
-          <label class="ff-label" for="ff-email"><span class="ff-n mono">02</span><T es="¿A qué mail te respondo?" en="What's your email?" /></label>
-          <input id="ff-email" name="email" type="email" autocomplete="email" placeholder="tu@mail.com" required />
-        </div>
-        <fieldset class="ff-q">
-          <legend class="ff-label"><span class="ff-n mono">03</span><T es="¿Qué necesitás?" en="What do you need?" /></legend>
-          <div class="ff-chips">
-            <label><input type="radio" name="need" value="Pack Esencial" /><span><T es="Pack Esencial" en="Essential pack" /></span></label>
-            <label><input type="radio" name="need" value="Pack Profesional" /><span><T es="Pack Profesional" en="Professional pack" /></span></label>
-            <label><input type="radio" name="need" value="Pack Corporativa" /><span><T es="Pack Corporativa" en="Corporate pack" /></span></label>
-            <label><input type="radio" name="need" value="Auditoría de identidad visual" /><span><T es="Auditoría de identidad" en="Identity audit" /></span></label>
-            <label><input type="radio" name="need" value="Algo a medida" /><span><T es="Algo a medida" en="Something custom" /></span></label>
-            <label><input type="radio" name="need" value="Todavía no lo sé" /><span><T es="Todavía no lo sé" en="Not sure yet" /></span></label>
-          </div>
-        </fieldset>
-        <fieldset class="ff-q">
-          <legend class="ff-label"><span class="ff-n mono">04</span><T es="¿Para cuándo?" en="When do you need it?" /></legend>
-          <div class="ff-chips">
-            <label><input type="radio" name="when" value="Lo antes posible" /><span><T es="Lo antes posible" en="As soon as possible" /></span></label>
-            <label><input type="radio" name="when" value="En 1 o 2 meses" /><span><T es="En 1 o 2 meses" en="In 1–2 months" /></span></label>
-            <label><input type="radio" name="when" value="Más adelante" /><span><T es="Más adelante" en="Later on" /></span></label>
-          </div>
-        </fieldset>
-        <div class="ff-q">
-          <label class="ff-label" for="ff-msg"><span class="ff-n mono">05</span><T es="Contame el proyecto" en="Tell me about the project" /></label>
-          <textarea id="ff-msg" name="message" rows="3" placeholder="De qué se trata, referencias y todo lo que sume." required></textarea>
-        </div>
-        <input class="ff-bot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <div class="ff-foot">
-          <button class="ff-send" type="submit" data-glow-dock>
-            <T es="Enviar mensaje" en="Send message" />
-          </button>
-          <p class="ff-note" data-ff-note aria-live="polite"></p>
-        </div>
-      </form>
+    {cta && (
+      <div class="foot-cta">
+        <p class="foot-line rise">
+          <T es="Empecemos un proyecto juntos." en="Let's start a project together." />
+        </p>
+        <a class="foot-btn rise rise-delay-1" href={link('/contacto/')} data-glow-dock>
+          <T es="Contame tu proyecto" en="Tell me about your project" />
+        </a>
       </div>
-    </div>
+    )}
 
     <div class="foot-grid">
       <p class="foot-place">
@@ -98,66 +57,20 @@ import T from './T.astro';
     padding-block: clamp(56px, 10vh, 120px) clamp(28px, 4vh, 44px);
   }
 
-  .foot-cta { padding-bottom: clamp(44px, 8vh, 90px); }
-  .foot-kicker { color: var(--ink-45); margin-bottom: clamp(16px, 2.5vh, 26px); display: block; }
+  .foot-cta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 20px 40px; padding-bottom: clamp(36px, 6vh, 64px);
+  }
   .foot-line {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: var(--fs-h1);
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    max-width: 22ch;
+    font-family: var(--serif); font-weight: 300; font-size: var(--fs-lead);
+    line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); max-width: 24ch;
   }
-  .foot-sub {
-    margin-top: 18px;
-    font-family: var(--sans);
-    font-size: var(--fs-body);
-    line-height: 1.55;
-    color: var(--ink-80);
-    max-width: 56ch;
+  .foot-btn {
+    display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border-radius: 40px;
+    background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: var(--fs-body);
+    letter-spacing: 0.01em; transition: opacity var(--dur-micro) var(--ease-quint);
   }
-  /* formulario por pasos: preguntas numeradas, grandes y sin cajas (estilo editorial) */
-  .foot-split { margin-top: clamp(32px, 5vh, 56px); }
-  .foot-form { max-width: 960px; }
-  .ff-q { border: 0; padding: 0; margin: 0 0 clamp(34px, 5.5vh, 56px); min-width: 0; transition: opacity 0.35s var(--ease); }
-  .foot-form:focus-within .ff-q:not(:focus-within) { opacity: 0.45; }
-  .ff-label { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); padding: 0; font-family: var(--sans); font-size: var(--fs-q); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
-  .ff-q legend { float: left; width: 100%; }
-  .ff-q legend + .ff-chips { clear: both; }
-  .ff-n { color: var(--ink-50); font-size: 12px; letter-spacing: 0.08em; min-width: 2ch; }
-  .ff-q input[type='text'], .ff-q input[type='email'], .ff-q textarea {
-    display: block; width: 100%; margin-top: 10px; padding: 8px 0 12px calc(2ch + clamp(14px, 2vw, 28px));
-    background: transparent; border: 0; border-bottom: 1px solid var(--ink-18); border-radius: 0;
-    font-family: var(--sans); font-size: var(--fs-q); line-height: 1.35; color: var(--ink);
-    transition: border-color var(--dur-micro) var(--ease-quint);
-  }
-  .ff-q input::placeholder, .ff-q textarea::placeholder { color: var(--ink-50); }
-  .ff-q input:focus, .ff-q textarea:focus { outline: none; border-bottom-color: var(--orange); }
-  .ff-q textarea { resize: vertical; min-height: 4.2em; }
-  .ff-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 0 calc(2ch + clamp(14px, 2vw, 28px)); padding-top: clamp(20px, 3vh, 28px); }
-  .ff-chips label { cursor: pointer; }
-  .ff-chips input { position: absolute; opacity: 0; pointer-events: none; }
-  .ff-chips span {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--ink-18); border-radius: 40px;
-    font-family: var(--sans); font-size: var(--fs-small); line-height: 1.2; color: var(--ink);
-    transition: background var(--dur-micro) var(--ease-quint), color var(--dur-micro) var(--ease-quint), border-color var(--dur-micro) var(--ease-quint);
-  }
-  .ff-chips label:hover span { border-color: var(--ink); }
-  .ff-chips input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .ff-chips input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 3px; }
-  .ff-bot { position: absolute; left: -9999px; opacity: 0; }
-
-  .ff-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 4px; }
-  .ff-send {
-    display: inline-flex; align-items: center; padding: 15px 36px; border-radius: 40px;
-    background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0.01em;
-    transition: opacity var(--dur-micro) var(--ease-quint);
-  }
-  .ff-send:hover { opacity: 0.85; }
-  .ff-send[disabled] { opacity: 0.5; cursor: default; }
-  .ff-note { font-size: var(--fs-small); color: var(--ink-60); min-height: 1em; }
-
+  .foot-btn:hover { opacity: 0.85; }
   .foot-grid {
     display: flex;
     flex-wrap: wrap;
@@ -197,87 +110,5 @@ import T from './T.astro';
     color: var(--ink-50);
   }
 
-  @media (max-width: 560px) {
-    .ff-q input[type='text'], .ff-q input[type='email'], .ff-q textarea { padding-left: 0; }
-    .ff-chips { margin-left: 0; }
-  }
 </style>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>('[data-foot-form]');
-
-  if (form) {
-    // CTA de otras secciones ("Escribime" en packs): scrollea al formulario
-    document.addEventListener('click', (e) => {
-      const t = (e.target as HTMLElement).closest('[data-open-contact]');
-      if (!t) return;
-      e.preventDefault();
-      document.getElementById('contacto')?.scrollIntoView({
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start',
-      });
-      history.pushState(null, '', '#contacto');
-    });
-
-    // envío: con formKey (web3forms) manda directo al mail de Eve;
-    // sin clave, compone un mail en el cliente (fallback).
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const name = (data.get('name') || '').toString().trim();
-      const from = (data.get('email') || '').toString().trim();
-      const msg = (data.get('message') || '').toString().trim();
-      const need = (data.get('need') || '').toString();
-      const when = (data.get('when') || '').toString();
-      const full = `${msg}\n\nQué necesita: ${need || '—'}\nPara cuándo: ${when || '—'}`;
-      const note = form.querySelector<HTMLElement>('[data-ff-note]');
-      const send = form.querySelector<HTMLButtonElement>('.ff-send');
-      const say = (t: string) => { if (note) note.textContent = t; };
-
-      if (data.get('botcheck')) return;
-      if (!name || !/^\S+@\S+\.\S+$/.test(from) || !msg) {
-        say('Completá nombre, mail y proyecto · Please fill in name, email and project');
-        return;
-      }
-
-      const key = form.dataset.formKey || '';
-      if (key) {
-        try {
-          send?.setAttribute('disabled', '');
-          say('Enviando… · Sending…');
-          const res = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              access_key: key,
-              subject: `Proyecto — ${name}`,
-              name,
-              email: from,
-              message: full,
-              need,
-              when,
-            }),
-          });
-          const out = await res.json();
-          if (out.success) {
-            form.reset();
-            say('¡Mensaje enviado! Te respondo pronto · Message sent!');
-          } else {
-            say('No se pudo enviar; probá de nuevo · Could not send, try again');
-          }
-        } catch {
-          say('No se pudo enviar; probá de nuevo · Could not send, try again');
-        } finally {
-          send?.removeAttribute('disabled');
-        }
-        return;
-      }
-
-      const email = form.dataset.email || '';
-      const subject = encodeURIComponent(`Proyecto — ${name}`);
-      const body = encodeURIComponent(`${full}\n\n— ${name} (${from})`);
-      location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-      say('Abriendo tu cliente de correo… · Opening your email client…');
-    });
-  }
-</script>
