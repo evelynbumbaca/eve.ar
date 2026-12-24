@@ -1,0 +1,46 @@
+---
+/* ============================================================
+   CardMotion — respuesta de las cajas al mouse (solo compu).
+   · [data-tilt] (fotos de trabajos): se inclinan hasta 2,5° hacia el cursor y la
+     imagen de adentro se corre unos px al revés, con inercia.
+   · [data-edge] (packs): guarda dónde está el cursor para la línea de luz del borde.
+   En táctil o con "reducir movimiento" no hace nada.
+   ============================================================ */
+---
+
+<script>
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const MAX = 2.5, SHIFT = 7, ZOOM = 0.05;
+    type S = { x: number; y: number; z: number; tx: number; ty: number; tz: number };
+    const live = new Map<HTMLElement, S>();
+    let raf = 0;
+    const frame = () => {
+      live.forEach((s, el) => {
+        s.x += (s.tx - s.x) * 0.09; s.y += (s.ty - s.y) * 0.09; s.z += (s.tz - s.z) * 0.09;
+        const done = !s.tz && Math.abs(s.x) < 0.004 && Math.abs(s.y) < 0.004 && s.z < 0.004;
+        const set = (k: string, v: string) => (done ? el.style.removeProperty(k) : el.style.setProperty(k, v));
+        set('--ry', `${(s.x * MAX).toFixed(3)}deg`); set('--rx', `${(-s.y * MAX).toFixed(3)}deg`);
+        set('--px', `${(-s.x * SHIFT).toFixed(2)}px`); set('--py', `${(-s.y * SHIFT).toFixed(2)}px`);
+        set('--zoom', (1 + s.z * ZOOM).toFixed(4));
+        if (done) live.delete(el);
+      });
+      raf = live.size ? requestAnimationFrame(frame) : 0;
+    };
+    document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+      const box = el.closest('a') || el;
+      box.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect(), c = (v: number) => Math.max(-1, Math.min(1, v));
+        const s = live.get(el) || { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 };
+        s.tx = c(((e as PointerEvent).clientX - r.left) / r.width * 2 - 1);
+        s.ty = c(((e as PointerEvent).clientY - r.top) / r.height * 2 - 1);
+        s.tz = 1; live.set(el, s);
+        if (!raf) raf = requestAnimationFrame(frame);
+      }, { passive: true });
+      box.addEventListener('pointerleave', () => { const s = live.get(el); if (s) s.tx = s.ty = s.tz = 0; });
+    });
+    document.querySelectorAll<HTMLElement>('[data-edge]').forEach((el) => el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect(), k = r.width / el.offsetWidth || 1;
+      el.style.setProperty('--mx', `${((e.clientX - r.left) / k).toFixed(0)}px`); el.style.setProperty('--my', `${((e.clientY - r.top) / k).toFixed(0)}px`);
+    }, { passive: true }));
+  }
+</script>

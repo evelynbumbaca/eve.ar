@@ -128,7 +128,7 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
 
     <div class="pk-grid">
       {packs.map((p, i) => (
-        <article class:list={['pack', 'rise', `rise-delay-${i + 1}`, { 'is-featured': p.featured }]}>
+        <article class:list={['pack', 'rise', `rise-delay-${i + 1}`, { 'is-featured': p.featured }]} data-edge>
           {p.featured && (
             <span class="pk-tag mono cap"><T es="El más elegido" en="Most chosen" /></span>
           )}
@@ -162,7 +162,9 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
               </ul>
             </div>
           </details>
-          <p class="pk-time mono"><span data-es={p.time.es} data-en={p.time.en}>{p.time.es}</span></p>
+          <p class="pk-time mono">
+            {[0, 1].map((k) => <span data-es={p.time.es.split(' · ')[k]} data-en={p.time.en.split(' · ')[k]}>{p.time.es.split(' · ')[k]}</span>)}
+          </p>
           <div class="pk-ctas">
             <a class="pk-wa" href={wa(p)} target="_blank" rel="noopener noreferrer" data-glow-dock>
               <T es="Contratar" en="Book" />
@@ -205,7 +207,7 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
     margin-top: 16px;
     font-family: var(--sans);
     font-size: var(--fs-body);
-    line-height: 1.5;
+    line-height: 1.65;
     color: var(--ink-80);
     max-width: 52ch;
   }
@@ -222,10 +224,24 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
     border: 1px solid var(--line);
     border-radius: 4px;
     padding: clamp(20px, 2.2vw, 32px);
-    background: color-mix(in oklab, var(--paper) 72%, transparent);
-    transition: border-color var(--dur-ui) var(--ease-quint), transform var(--dur-ui) var(--ease-out);
+    background: var(--paper); /* opaca: la luz de fondo no se mete detrás del texto */
+    transition: opacity 0.45s var(--ease-out), border-color var(--dur-ui) var(--ease-quint), transform 0.55s var(--ease-out), translate 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
   }
-  .pack:hover { border-color: var(--ink-45); transform: translateY(-3px); }
+  /* con el mouse: la caja se levanta apenas y una línea fina de luz recorre el borde siguiendo al cursor (--mx/--my: CardMotion) */
+  .pack::after {
+    content: ''; position: absolute; inset: -1px; z-index: 7; padding: 1.5px; border-radius: 5px; pointer-events: none;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--orange), transparent 72%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; transition: opacity 0.5s var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pack:hover { translate: 0 -6px; box-shadow: 0 26px 50px -30px rgba(22, 21, 15, 0.28); }
+    .pack.is-featured:hover { box-shadow: 0 34px 64px -26px rgba(22, 21, 15, 0.3); }
+    .pack:hover::after { opacity: 1; }
+    .pack:has(.pk-full.show) { z-index: 4; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pack:hover { translate: none; } }
   /* el destacado manda: escala leve + sombra editorial */
   .pack.is-featured {
     border-color: var(--ink);
@@ -233,7 +249,6 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
   }
   @media (min-width: 901px) {
     .pack.is-featured { transform: scale(1.025); }
-    .pack.is-featured:hover { transform: scale(1.025) translateY(-3px); }
   }
 
   .pk-tag {
@@ -250,9 +265,9 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
     font-family: var(--serif);
     font-weight: 400;
     font-size: clamp(1.9rem, 3.2vw, 2.9rem);
-    line-height: 1.02;
+    line-height: 1.1;
     letter-spacing: -0.025em;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     display: flex; flex-direction: column; gap: 6px;
   }
   .pk-name-pre { color: var(--ink-45); font-size: 12px !important; letter-spacing: 0.14em; }
@@ -260,8 +275,9 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
     font-family: var(--sans);
     font-size: var(--fs-body);
     color: var(--ink-60);
-    margin-bottom: clamp(12px, 2vh, 16px);
-    min-height: 2.6em;
+    line-height: 1.6; text-wrap: balance;
+    margin-bottom: clamp(16px, 2.5vh, 24px);
+    min-height: 3.2em;
   }
 
   /* precio: ARS protagonista + USD en mono (una sola regla debajo:
@@ -300,15 +316,16 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
   .pk-items li {
     font-family: var(--sans);
     font-size: var(--fs-body);
+    line-height: 1.6; text-wrap: pretty;
     color: var(--ink-80);
-    padding-block: 9px;
+    padding-block: 13px;
     border-top: 1px solid var(--ink-12);
-    display: flex; gap: 8px;
+    display: flex; gap: 12px;
   }
-  .pk-get { color: var(--orange); font-size: 12px !important; letter-spacing: 0.14em; margin-bottom: 4px; }
+  .pk-get { color: var(--orange); font-size: 12px !important; letter-spacing: 0.14em; margin-bottom: 12px; }
   /* lo bueno que te llevás: cada ítem se enciende de a uno, con su rombo naranja */
   .pk-items li::before {
-    content: ''; flex: none; width: 8px; height: 8px; margin-top: 0.55em; border-radius: 50%;
+    content: ''; flex: none; width: 8px; height: 8px; margin-top: calc(0.8em - 4px); border-radius: 50%;
     background: var(--orange); transform: scale(1);
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -346,30 +363,31 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
   .pk-full[open] summary span[aria-hidden] { display: inline-block; transform: rotate(45deg); }
   .pk-sheet-t { display: none; }
   .pk-close { display: none; } /* solo existe en la ventana de desktop */
-  .pk-full ul { list-style: none; margin-top: 8px; }
+  .pk-full ul { list-style: none; margin-top: 16px; }
   .pk-full li {
     font-family: var(--sans);
-    font-size: 14px;
-    color: var(--ink-60);
-    padding-block: 6px;
-    border-top: 1px solid var(--ink-06);
-    display: flex; gap: 8px;
+    font-size: 15px;
+    line-height: 1.6; text-wrap: pretty;
+    color: var(--ink-80);
+    padding-block: 11px;
+    border-top: 1px solid var(--ink-12);
+    display: flex; gap: 12px;
   }
   .pk-full li::before { content: '·'; color: var(--ink-50); }
 
   @media (hover: hover) and (pointer: fine) {
-    /* la ventana negra cubre SOLO su tarjeta (no estira la fila);
+    /* la ventana negra cubre su tarjeta (no estira la fila); si la lista es más larga, la ventana baja lo
+       que haga falta (--grow, por JS) y el botón la acompaña: el texto nunca se corta ni se scrollea adentro;
        SUBE al entrar el mouse y BAJA al salir (clase .show por JS) */
     .pk-sheet {
       position: absolute;
-      inset: 0;
+      inset: 0 0 calc(-1 * var(--grow, 0px)) 0;
       z-index: 5;
       background: var(--ink);
       color: var(--paper);
       border-radius: 4px;
       padding: clamp(20px, 2.2vw, 30px);
-      padding-bottom: 96px; /* aire para el botón Contratar que queda encima */
-      overflow: auto;
+      padding-bottom: 108px; /* aire para el botón Contratar que queda encima */
       opacity: 0;
       transform: translateY(18px);
       pointer-events: none;
@@ -385,7 +403,7 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
       color: color-mix(in srgb, var(--paper) 55%, transparent);
       font-size: 12px !important;
       letter-spacing: 0.12em;
-      margin-bottom: 6px;
+      margin-bottom: 0;
     }
     /* cierre manual */
     .pk-close {
@@ -403,11 +421,12 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
       transition: background var(--dur-micro) var(--ease-quint), color var(--dur-micro) var(--ease-quint);
     }
     .pk-close:hover { background: var(--paper); color: var(--ink); }
-    .pk-full li { color: color-mix(in srgb, var(--paper) 88%, transparent); border-top-color: color-mix(in srgb, var(--paper) 16%, transparent); }
+    .pk-full li { font-size: 14px; padding-block: 8px; color: color-mix(in srgb, var(--paper) 88%, transparent); border-top-color: color-mix(in srgb, var(--paper) 16%, transparent); }
     .pk-full li::before { color: color-mix(in srgb, var(--paper) 45%, transparent); }
     @media (prefers-reduced-motion: reduce) { .pk-sheet { transition: opacity 0.2s ease; transform: none; } }
 
     /* el botón Contratar y el cartelito viven SIEMPRE sobre la ventana */
+    .pack:has(.pk-full.show) .pk-ctas { translate: 0 var(--grow, 0px); }
     .pack:has(.pk-full.show) .pk-wa {
       background: var(--paper);
       color: var(--ink);
@@ -419,9 +438,9 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
     }
   }
 
-  .pk-time { color: var(--ink-45); margin-bottom: clamp(16px, 3vh, 24px); }
+  .pk-time { display: grid; color: var(--ink-60); line-height: 1.7; margin-bottom: clamp(16px, 3vh, 24px); }
 
-  .pk-ctas { margin-top: auto; display: flex; justify-content: flex-start; position: relative; z-index: 6; }
+  .pk-ctas { margin-top: auto; display: flex; justify-content: flex-start; position: relative; z-index: 6; transition: translate 0.34s var(--ease-out); }
   .pk-wa {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 12px 34px;
@@ -498,13 +517,20 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
   if (fine) {
     document.querySelectorAll<HTMLDetailsElement>('.pk-full').forEach((d) => {
       let t = 0;
-      const card = d.closest('.pack') || d;
+      const card = (d.closest('.pack') || d) as HTMLElement;
+      const sheet = d.querySelector<HTMLElement>('.pk-sheet');
       const summary = d.querySelector('summary');
       const closeBtn = d.querySelector('[data-sheet-close]');
 
       const up = () => {
         clearTimeout(t);
         d.open = true; // contenido en el DOM (accesible) antes de animar
+        // ¿la lista es más alta que la tarjeta? la ventana crece justo eso
+        if (sheet) {
+          const list = sheet.querySelector('ul')!;
+          const need = list.offsetTop + list.offsetHeight + parseFloat(getComputedStyle(sheet).paddingBottom);
+          card.style.setProperty('--grow', `${Math.max(0, Math.ceil(need - card.clientHeight))}px`);
+        }
         requestAnimationFrame(() => d.classList.add('show'));
       };
       const down = () => {
@@ -515,6 +541,8 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
 
       // sube SOLO al pasar por el texto "Ver alcance completo"
       summary?.addEventListener('mouseenter', up);
+      // clic la deja abierta; con teclado (Enter) abre y cierra
+      summary?.addEventListener('click', (e) => { e.preventDefault(); if (e.detail === 0 && d.classList.contains('show')) down(); else up(); });
       // baja al sacar el mouse de la TARJETA…
       card.addEventListener('mouseleave', down);
       // …o manualmente con la ✕

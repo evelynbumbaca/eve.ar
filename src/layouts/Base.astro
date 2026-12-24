@@ -4,6 +4,7 @@ import Topbar from '../components/Topbar.astro';
 import MenuOverlay from '../components/MenuOverlay.astro';
 import PageTransition from '../components/PageTransition.astro';
 import GlowLayer from '../components/GlowLayer.astro';
+import CardMotion from '../components/CardMotion.astro';
 import { ui } from '../i18n/ui';
 import { link } from '../lib/link';
 
@@ -64,6 +65,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <body>
     <a class="skip-link" href="#top" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
     <GlowLayer />
+    <CardMotion />
     <Topbar />
     <MenuOverlay />
     <PageTransition />

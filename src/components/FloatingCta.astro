@@ -2,7 +2,7 @@
 /* ============================================================
    FloatingCta — invitación flotante, abajo y casi fantasma.
    Aparece cuando terminás de ver la lista de casos de estudio, te acompaña
-   y se va al llegar al contacto. Si la cerrás, no vuelve en esa visita.
+   se esconde sobre los packs (tienen su propio botón y taparía el texto) y se va al llegar al contacto. Si la cerrás, no vuelve en esa visita.
    ============================================================ */
 import { site } from '../data/site';
 import T from './T.astro';
@@ -25,15 +25,13 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Hola Eve! Quiero arranca
     display: flex; align-items: center; gap: 6px clamp(12px, 1.8vw, 22px);
     padding: 8px 10px 8px clamp(18px, 2vw, 26px);
     border-radius: 999px; border: 1px solid var(--ink-12);
-    background: color-mix(in srgb, var(--paper) 58%, transparent);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    background: var(--paper); /* opaco: lo de atrás no se mezcla con el texto */
     box-shadow: 0 10px 34px -18px rgba(22, 21, 15, 0.35);
     opacity: 0; visibility: hidden; pointer-events: none;
     transform: translate(-50%, 0);
     transition: opacity 0.6s var(--ease-out), background 0.4s var(--ease-quint), transform 0.8s var(--ease-out), visibility 0s 0.6s;
   }
-  .fcta.show { opacity: 0.55; visibility: visible; pointer-events: auto; transition-delay: 0s; }
-  .fcta.show:hover, .fcta.show:focus-within { opacity: 1; background: color-mix(in srgb, var(--paper) 90%, transparent); }
+  .fcta.show { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
   /* un instante antes de aparecer */
   .fcta:not(.show) { transform: translate(-50%, 22px); }
 
@@ -78,8 +76,10 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Hola Eve! Quiero arranca
       const vh = innerHeight;
       const reached = foot.getBoundingClientRect().top < vh * 0.85;      // terminó la lista de casos
       const atContact = contact.getBoundingClientRect().top < vh * 0.7;  // ya está el formulario
+      const pr = packs?.getBoundingClientRect();
+      const onPacks = !!pr && pr.top < vh && pr.bottom > vh * 0.8;       // hay packs detrás del cartel
       const pastPacks = !!packs && packs.getBoundingClientRect().top < vh * 0.5;
-      el.classList.toggle('show', reached && !atContact);
+      el.classList.toggle('show', reached && !atContact && !onPacks);
       el.classList.toggle('no-packs', pastPacks);
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(update); };

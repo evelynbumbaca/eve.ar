@@ -9,7 +9,7 @@ const { project: p } = Astro.props;
 ---
 
 <a class="card" href={link(`/trabajos/${p.id}`)} data-cat={p.cat}>
-  <div class="card-frame reveal" data-glow-dock style={`aspect-ratio:${p.ratio}`}>
+  <div class="card-frame reveal" data-tilt style={`aspect-ratio:${p.ratio}`}>
     {p.hero
       ? <img class="card-img revfill" src={link(`/${p.hero}`)} alt={`${p.title} — portada`} loading="lazy" decoding="async" />
       : <span class="card-img ph revfill" data-label={`${p.title} — cover`}></span>}
@@ -35,13 +35,14 @@ const { project: p } = Astro.props;
   .card { display: block; }
   .card.is-hidden { display: none; }
 
-  .card-frame { position: relative; width: 100%; overflow: hidden; }
+  /* con el mouse: la caja se inclina apenas hacia el cursor y la imagen se corre al revés (profundidad). Valores: CardMotion */
+  .card-frame { position: relative; width: 100%; overflow: hidden; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .card-frame > * { translate: var(--px, 0px) var(--py, 0px); scale: var(--zoom, 1); }
   .card-img {
     width: 100%;
     height: 100%;
     transition: transform 0.5s var(--ease-out);
   }
-  .card:hover .card-img { transform: scale(1.03); }
   img.card-img, .card-vid { display: block; object-fit: cover; }
   .card-vid { width: 100%; height: 100%; background: none; transition: opacity 0.45s var(--ease-out, ease); }
   .card:hover .card-alt.card-vid, .card.playing .card-alt.card-vid { animation: none; opacity: 1; }
