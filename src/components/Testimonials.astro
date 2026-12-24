@@ -105,7 +105,7 @@ const items = [
   .ts-stars { display: inline-flex; gap: 5px; color: var(--orange); font-size: 13px; letter-spacing: 0; line-height: 1; }
   .ts-stars i, .ts-stars.big i { font-style: normal; display: inline-block; }
   .ts-stars.big { font-size: clamp(15px, 1.6vw, 19px); gap: 6px; }
-  .ts-score-sub { color: var(--ink-45); font-size: 10px !important; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ts-score-sub { color: var(--ink-45); font-size: 11px !important; letter-spacing: 0.1em; text-transform: uppercase; }
 
   /* ---------- una frase gigante por vez ---------- */
   .ts-stage { position: relative; padding-block: clamp(8px, 2vh, 24px) 0; }
@@ -115,7 +115,7 @@ const items = [
   .ts-quote {
     position: relative; max-width: 30ch; margin-inline: auto;
     font-family: var(--serif); font-weight: 300;
-    font-size: clamp(1.8rem, 4.4vw, 4rem); line-height: 1.12; letter-spacing: -0.025em;
+    font-size: var(--fs-lead); line-height: 1.12; letter-spacing: -0.025em;
     color: var(--ink); text-wrap: balance;
   }
   .ts-who { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; color: var(--ink-45); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -139,7 +139,7 @@ const items = [
   /* ---------- cierre con CTA ---------- */
   .ts-cta {
     margin-top: clamp(40px, 7vh, 72px); text-align: center;
-    font-family: var(--serif); font-weight: 300; font-size: clamp(1.15rem, 1.8vw, 1.6rem); letter-spacing: -0.01em; color: var(--ink-60);
+    font-family: var(--serif); font-weight: 300; font-size: var(--fs-q); letter-spacing: -0.01em; color: var(--ink-60);
     display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 10px 14px;
   }
   .ts-cta a { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: opacity var(--dur-micro) var(--ease-quint); }

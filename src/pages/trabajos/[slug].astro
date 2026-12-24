@@ -810,13 +810,13 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
     padding-bottom: clamp(40px, 8vh, 96px);
     /* Escala tipográfica del caso. Base 17 px, razón ~1.25, fluida entre 360 y 1440 px.
        Piso de 14 px para todo texto legible. Interlineado: 1.6 cuerpo, 1.4 UI, 1.25 títulos, 1.1 h2. */
-    --t-xs: 0.875rem;                                  /* 14 · etiquetas y pies */
+    --t-xs: 0.75rem;                                  /* 14 · etiquetas y pies */
     --t-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14–15 · UI de esquemas */
-    --t-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);   /* 16–17 · texto de tarjetas */
-    --t-p: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);    /* 17–19 · párrafo de sección */
-    --t-title: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);  /* 20–24 · títulos de tarjeta */
-    --t-lead: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem); /* 22–30 · introducción */
-    --t-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);         /* 32–56 · título de sección */
+    --t-body: clamp(1rem, 0.5rem + 0.55vw, 1.2rem);   /* 16–17 · texto de tarjetas */
+    --t-p: clamp(1.0625rem, 0.55rem + 0.7vw, 1.3rem);    /* 17–19 · párrafo de sección */
+    --t-title: clamp(1.25rem, 0.75rem + 1vw, 1.65rem);  /* 20–24 · títulos de tarjeta */
+    --t-lead: clamp(1.4rem, 0.6rem + 1.5vw, 2.3rem); /* 22–30 · introducción */
+    --t-h2: clamp(2.4rem, 1.2rem + 3.6vw, 5rem);         /* 32–56 · título de sección */
     --t-num: clamp(3.5rem, 2.4rem + 4.5vw, 6rem);        /* cifras grandes */
     --t-num-m: clamp(2.5rem, 2rem + 2vw, 3.75rem);       /* cifras medianas */
   }
@@ -859,7 +859,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
   .c-hero-kick { color: rgba(255, 255, 255, 0.80); margin-bottom: clamp(12px, 1.8vh, 20px); }
   .c-hero-title {
     font-family: var(--serif); font-weight: 400;
-    font-size: clamp(3rem, 1.8rem + 5.5vw, 6.5rem);
+    font-size: clamp(3rem, 0.3rem + 5.6vw, 7rem);
     line-height: 1; letter-spacing: -0.03em;
     color: #fff; text-wrap: balance; max-width: 15ch;
   }
@@ -920,7 +920,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
 
   .c-quote {
     font-family: var(--serif); font-weight: 300; font-style: italic;
-    font-size: clamp(26px, 4vw, 48px); line-height: 1.16; letter-spacing: -0.015em;
+    font-size: clamp(1.5rem, 2.8vw, 3rem); line-height: 1.16; letter-spacing: -0.015em;
     text-wrap: balance; padding: clamp(72px, 13vh, 160px) 0; max-width: 20ch; margin: 0 auto; text-align: center;
   }
 
@@ -1009,7 +1009,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
 
   /* funcionalidades + MVP */
   .k-subhead {
-    font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.3vw, 2rem);
+    font-family: var(--serif); font-weight: 400; font-size: var(--t-lead);
     line-height: 1.15; letter-spacing: -0.02em; color: var(--ink);
     margin: clamp(48px, 8vh, 96px) 0 clamp(16px, 2.4vh, 26px);
   }
@@ -1197,7 +1197,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
   .k-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(32px, 5vh, 56px); }
   .k-split .frame { line-height: 0; border-radius: var(--k-r, 16px); }
   .k-split .frame > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: var(--k-r, 16px); }
-  .k-split p { font-family: var(--serif); font-size: clamp(1.05rem, 1.55vw, 1.35rem); line-height: 1.36; letter-spacing: -0.005em; }
+  .k-split p { font-family: var(--serif); font-size: var(--t-p); line-height: 1.36; letter-spacing: -0.005em; }
   .k-break { margin-top: clamp(80px, 15vh, 180px); }
   .k-break .frame { line-height: 0; }
   .k-break .frame { border-radius: var(--k-r, 16px); }
@@ -1254,7 +1254,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
   .in-track { stroke: color-mix(in srgb, var(--tone) 18%, transparent); }
   .in-arc { stroke: var(--tone); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: var(--off, 0); }
   .in-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-weight: 300; font-size: clamp(1.7rem, 2.6vw, 2.3rem); letter-spacing: -0.03em; color: var(--ink); }
-  .in-txt { font-family: var(--sans); font-size: clamp(1rem, 1.25vw, 1.15rem); color: var(--ink-80); margin-bottom: 16px; }
+  .in-txt { font-family: var(--sans); font-size: var(--t-body); color: var(--ink-80); margin-bottom: 16px; }
   .in-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .in-pill { background: #fff; border-radius: 99px; padding: 11px 22px; font-family: var(--sans); font-size: clamp(0.92rem, 1.1vw, 1.02rem); box-shadow: 0 8px 22px -14px rgba(30, 30, 60, 0.4); }
   .in-pair i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--tone); color: #fff; font-style: normal; font-size: 18px; line-height: 1; }
@@ -1311,13 +1311,13 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
   /* ---------- lista de funciones en grilla numerada ---------- */
   .k-feat.is-grid .fl { background: none; border: 0; padding: 0; }
   .k-feat.is-grid .fl ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4vw, 56px); counter-reset: ft; }
-  .k-feat.is-grid .fl li { counter-increment: ft; display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--ink-12); font-size: clamp(1rem, 1.2vw, 1.1rem); }
+  .k-feat.is-grid .fl li { counter-increment: ft; display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--ink-12); font-size: var(--t-body); }
   .k-feat.is-grid .fl li::before { content: counter(ft, decimal-leading-zero); position: static; flex: none; width: 38px; height: 38px; margin: 0; border-radius: 50%; background: var(--lk-sage, #bcdc92); transform: none; display: grid; place-items: center; font: 500 12px var(--mono); color: #2d4a14; }
   @media (max-width: 700px) { .k-feat.is-grid .fl ul { grid-template-columns: 1fr; } }
 
   .k-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 32px; margin-top: clamp(40px, 7vh, 80px); }
   .k-links a {
-    font-family: var(--serif); font-size: clamp(0.95rem, 1.15vw, 1.1rem); line-height: 1;
+    font-family: var(--serif); font-size: var(--t-body); line-height: 1;
     border-bottom: 1px solid var(--ink-35); padding-bottom: 3px;
     transition: opacity 0.25s var(--ease), border-color 0.25s var(--ease);
   }

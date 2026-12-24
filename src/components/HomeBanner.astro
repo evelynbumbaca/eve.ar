@@ -141,7 +141,7 @@ const works = projects.slice(0, 6);
   .bn-desc { padding-top: clamp(6px, 2vh, 18px); }
   .bn-desc-text {
     font-family: var(--sans);
-    font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+    font-size: var(--fs-body);
     line-height: 1.5;
     color: var(--ink-80);
     max-width: 42ch;
@@ -170,7 +170,7 @@ const works = projects.slice(0, 6);
   .bn-filters { display: flex; flex-wrap: wrap; gap: clamp(14px, 2.2vw, 32px); }
   .bn-filter {
     font-family: var(--sans);
-    font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+    font-size: var(--fs-q);
     color: var(--ink-35);
     transition: color var(--dur-micro) var(--ease-quint);
   }
@@ -224,14 +224,14 @@ const works = projects.slice(0, 6);
   .bn-cell-ph-title {
     display: block;
     font-family: var(--serif);
-    font-size: clamp(1.15rem, 1.7vw, 1.7rem);
+    font-size: var(--fs-q);
     line-height: 1.08;
     letter-spacing: -0.01em;
     color: var(--ink);
   }
   .bn-cell-ph-meta {
     display: block; margin-top: 7px;
-    font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
     text-transform: uppercase; color: var(--ink-45);
   }
 
@@ -247,7 +247,7 @@ const works = projects.slice(0, 6);
   .bn-cell:focus-visible .bn-cell-cap { opacity: 1; transform: translateY(0); }
   .bn-cell-title { font-family: var(--serif); font-size: 1.05rem; color: #fff; line-height: 1.1; }
   .bn-cell-disc {
-    font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
     color: rgba(255,255,255,0.8);
   }
 
@@ -282,7 +282,7 @@ const works = projects.slice(0, 6);
     display: inline-flex; align-items: baseline; gap: 10px;
     font-family: var(--sans);
     font-weight: 500;
-    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    font-size: var(--fs-q);
     letter-spacing: -0.005em;
     color: var(--ink);
     border-bottom: 1px solid var(--ink-35);
