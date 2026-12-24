@@ -16,6 +16,7 @@ import { link } from '../lib/link';
 
   <div class="meta">
     <span><T es="Diseñadora multimedia & UX/UI" en="Multimedia & UX/UI designer" /></span>
+    <i class="meta-sep" aria-hidden="true"></i>
     <span>{site.email}</span>
   </div>
 </div>
@@ -100,6 +101,12 @@ import { link } from '../lib/link';
   :global(body.menu-open) .overlay .meta { opacity: 0.7; }
   /* celu: las dos líneas del pie van juntas en una fila; si el celu es muy angosto, la segunda pasa abajo */
   @media (max-width: 640px) {
-    .overlay .meta { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; font-size: 12px; letter-spacing: 0; }
+    .overlay .meta { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 8px 0; font-size: 12px; letter-spacing: 0; }
+    .overlay .meta-sep { display: none; }
+  }
+  /* rayita entre los dos textos cuando entran en una sola fila */
+  .overlay .meta-sep { display: none; }
+  @media (min-width: 389px) and (max-width: 640px) {
+    .overlay .meta-sep { display: block; width: 1px; height: 12px; background: currentColor; opacity: 0.45; align-self: center; }
   }
 </style>
