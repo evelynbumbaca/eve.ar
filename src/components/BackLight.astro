@@ -3,6 +3,7 @@
    BackLight — luz naranja muy suave que acompaña al mouse, SOLO en el fondo.
    Se apaga despacio al llegar a un botón, una foto o una zona de cajas (OFF):
    ahí responde la propia pieza (ver HoverMotion). Nunca dibuja halos.
+   En los packs sigue prendida y pasa POR DEBAJO: las cajas y la píldora son opacas.
    En táctil o con "reducir movimiento" no existe.
    ============================================================ */
 ---
@@ -23,7 +24,7 @@
   const ball = document.querySelector<HTMLElement>('[data-backlight]');
   if (ball && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const POWER = 0.5;
-    const OFF = '[data-btn], a.card, .pk-grid, .grid, .shop-grid, .portrait, .fcta, '
+    const OFF = '[data-btn], a.card, .grid, .shop-grid, .portrait, .fcta, '
       + '.case :is(.frame, .k-gal-grid, .dk-card, .k-pe, .k-stat, .k-fbox, .k-facts, .lk-panel, .lk-card, .lk-sc, .lk-b)';
     let mx = 0, my = 0, x = 0, y = 0, o = 0, vis = false, off = false, raf = 0;
     const frame = () => {
@@ -42,7 +43,8 @@
       kick();
     }, { passive: true });
     document.addEventListener('pointerover', (e) => {
-      const now = !!(e.target as Element).closest?.(OFF);
+      const t = e.target as Element;
+      const now = !t.closest?.('.pk-grid') && !!t.closest?.(OFF); // en los packs no se apaga: pasa por debajo de las cajas
       if (now !== off) { off = now; kick(); }
     }, { passive: true });
     document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) { vis = false; kick(); } });
