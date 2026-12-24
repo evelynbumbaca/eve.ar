@@ -6,24 +6,19 @@ import { get } from './comun';
 interface Props { c: CaseContent; year: string }
 const { c, year } = Astro.props;
 const os = get(c, 'os').items;
-const be = get(c, 'links')?.items.find((l) => l.href.includes('behance'));
+/* el punto queda pegado a la palabra anterior: nunca empieza un renglón */
+const pt = (t: string) => t.replaceAll(' · ', '\u00a0· ');
 ---
 <section class="cz-s cz-res">
   <div class="cz-w">
     <dl class="cz-datos rise">
-      <div><dt><T es="Contexto" en="Context" /></dt><dd><T es={c.meta.context.es} en={c.meta.context.en} /></dd></div>
-      <div><dt><T es="Servicios" en="Services" /></dt><dd><T es="Diseño UX/UI · App" en="UX/UI Design · App" /></dd></div>
+      <div><dt><T es="Contexto" en="Context" /></dt><dd><T es={pt(c.meta.context.es)} en={pt(c.meta.context.en)} /></dd></div>
+      <div><dt><T es="Servicios" en="Services" /></dt><dd><T es={pt("Diseño UX/UI · App")} en={pt("UX/UI Design · App")} /></dd></div>
       <div><dt><T es="Año" en="Year" /></dt><dd>{year}</dd></div>
-      <div><dt><T es="Rol" en="Role" /></dt><dd><T es={c.meta.role.es} en={c.meta.role.en} /></dd></div>
-      <div><dt><T es="Herramientas" en="Tools" /></dt><dd>{c.meta.tools}</dd></div>
+      <div><dt><T es="Rol" en="Role" /></dt><dd><T es={pt(c.meta.role.es)} en={pt(c.meta.role.en)} /></dd></div>
+      <div><dt><T es="Herramientas" en="Tools" /></dt><dd>{pt(c.meta.tools)}</dd></div>
     </dl>
-    <div class="cz-ficha">
-      <p class="cz-lead rise"><T es={c.intro.es} en={c.intro.en} /></p>
-      <div class="cz-acc rise">
-        <a class="cz-btn cz-neg" href="#s-proto"><T es="Probar el prototipo" en="Try the prototype" /></a>
-        {be && <a class="cz-lk" href={be.href} target="_blank" rel="noopener noreferrer"><T es={be.es} en={be.en} /></a>}
-      </div>
-    </div>
+    <p class="cz-frase rise"><T es={c.intro.es} en={c.intro.en} /></p>
     <div class="cz-3 cz-cajas">
       {os.map((o) => <div class="rise"><h2><T es={o.label.es} en={o.label.en} /></h2><p><T es={o.es} en={o.en} /></p></div>)}
     </div>

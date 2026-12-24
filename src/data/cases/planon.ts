@@ -9,7 +9,7 @@ const PROTO = 'https://www.figma.com/proto/I25wA24CPHxd3vePVhK5Vz/Prototipo-APP-
 
 export const planon: CaseContent = {
   /* colores del proyecto: lavanda de la investigación + verde salvia de la app */
-  heroImage: `${P}/hero.jpg`,
+  heroImage: `${P}/portada.jpg`,
   heroLight: true,
   theme: { wine: '#4B4FA0', coral: '#6E9C3F', cream: '#F6F8EE', night: '#1E1F2E', sage: '#BCDC92', lav: '#B7BCE3' },
   meta: {

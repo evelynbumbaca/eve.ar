@@ -29,6 +29,7 @@ export interface Project {
   /* video corto del proyecto (WebM + MP4 de respaldo): se reproduce al frente de la pila,
      al pasar el mouse y en el archivo de trabajos. Se descarga recién cuando va a sonar. */
   heroLoop?: { webm: string; mp4: string };
+  giro?: { img: string; mp4: string }; // versión apaisada para las tarjetas que giran en el inicio
 }
 
 /* ---------- identidad ---------- */
@@ -37,7 +38,6 @@ export const site = {
   domain: 'eve.ar',
   location: { es: 'Buenos Aires, Argentina', en: 'Buenos Aires, Argentina' },
   email: 'bumbacaevelyn@gmail.com',
-  whatsapp: 'https://wa.me/5491141666617',
   // TODO: pegar la access key de web3forms.com (gratis) para que el formulario
   // envíe directo al mail; mientras esté vacía, compone un mail en el cliente.
   formKey: 'feede08f-89d9-4fe2-a4ec-7c5cb9406641',
@@ -78,8 +78,8 @@ export const projects: Project[] = [
   { id: 'mercado-norte', cat: 'branding', year: '2025', title: 'Mercado Norte', disc: { es: 'Identidad de Marca', en: 'Brand Identity' }, ratio: '4 / 5' },
   { id: 'black-lounge', cat: 'branding', year: '2025', title: 'Black Lounge Studio', disc: { es: 'Rebranding · Identidad', en: 'Rebranding · Identity' }, ratio: '4 / 5', hero: 'projects/black-lounge/cover.jpg', heroLoop: { webm: 'projects/black-lounge/loop.webm', mp4: 'projects/black-lounge/loop.mp4' } },
   { id: 'magnolia', cat: 'branding', year: '2023', title: 'Magnolia', disc: { es: 'Identidad de Marca', en: 'Brand Identity' }, ratio: '4 / 5', hero: 'projects/magnolia/cover.jpg', heroLoop: { webm: 'projects/magnolia/loop.webm', mp4: 'projects/magnolia/loop.mp4' } },
-  { id: 'lookap', cat: 'uxui', year: '2021', title: 'Lookap', disc: { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' }, ratio: '4 / 5', hero: 'projects/lookap/cover.jpg', heroLoop: { webm: 'projects/lookap/loop.webm', mp4: 'projects/lookap/loop.mp4' } },
-  { id: 'planon', cat: 'uxui', year: '2022', title: 'PLANON', disc: { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' }, ratio: '4 / 5', hero: 'projects/planon/cover.jpg', heroLoop: { webm: 'projects/planon/loop.webm', mp4: 'projects/planon/loop.mp4' } },
+  { id: 'lookap', cat: 'uxui', year: '2021', title: 'Lookap', disc: { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' }, ratio: '4 / 5', hero: 'projects/lookap/cover.jpg', giro: { img: 'projects/lookap/giro.jpg', mp4: 'projects/lookap/giro.mp4' }, heroLoop: { webm: 'projects/lookap/loop.webm', mp4: 'projects/lookap/loop.mp4' } },
+  { id: 'planon', cat: 'uxui', year: '2022', title: 'PLANON', disc: { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' }, ratio: '4 / 5', hero: 'projects/planon/cover.jpg', giro: { img: 'projects/planon/giro.jpg', mp4: 'projects/planon/giro.mp4' }, heroLoop: { webm: 'projects/planon/loop.webm', mp4: 'projects/planon/loop.mp4' } },
   { id: 'marcas-en-movimiento', cat: 'motion', year: '2025', title: 'Marcas en Movimiento', disc: { es: 'Motion · Animación de logos', en: 'Motion · Logo animation' }, ratio: '4 / 5' },
   { id: 'revista-sur', cat: 'editorial', year: '2024', title: 'Revista Sur', disc: { es: 'Editorial', en: 'Editorial' }, ratio: '4 / 5' },
   { id: 'cafe-tostado', cat: 'packaging', year: '2024', title: 'Café Tostado', disc: { es: 'Packaging', en: 'Packaging' }, ratio: '4 / 5' },

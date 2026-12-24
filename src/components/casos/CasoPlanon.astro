@@ -7,7 +7,6 @@ import Investigacion from './Investigacion.astro';
 import Proceso from './Proceso.astro';
 import Paleta from './Paleta.astro';
 import Siguiente from './Siguiente.astro';
-import PortadaPlanon from './PortadaPlanon.astro';
 import Barra from './Barra.astro';
 import { planon as C } from '../../data/cases/planon';
 import { get } from './comun';
@@ -27,7 +26,13 @@ const vistas = [{ es: 'Hoy', en: 'Today' }, { es: 'Hora', en: 'Hourly' }, { es: 
 const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sacar entrada', en: 'Get tickets', c: '#a8e7ef' }, { es: 'Dónde ver', en: 'Where to watch', c: '#ef6a55' }, { es: 'Ver receta', en: 'See recipe', c: '#ffc64b' }];
 ---
 <div class="cz cz-planon">
-  <PortadaPlanon />
+  <header class="cz-hero">
+    <video class="cz-hv" autoplay muted loop playsinline aria-hidden="true" style={`--foto:url(${link(`/${P}/portada.jpg`)});--foto-celu:url(${link(`/${P}/portada-celu.jpg`)})`}>
+      <source src={link(`/${P}/portada-celu.mp4`)} type="video/mp4" media="(max-aspect-ratio: 1/1)" />
+      <source src={link(`/${P}/portada.mp4`)} type="video/mp4" />
+    </video>
+    <div class="cz-w"><h1>PLANON</h1></div>
+  </header>
 
   <Ficha c={C} year={year} />
 

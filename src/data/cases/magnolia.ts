@@ -98,8 +98,8 @@ export const magnolia: CaseContent = {
     { t: 'h', n: '02', es: 'Aplicaciones', en: 'Applications' },
     {
       t: 'p',
-      es: 'La papelería pone el contacto al frente: la tarjeta lleva un QR que abre directo el chat de WhatsApp para pedir presupuesto. El sistema sigue en remeras, objetos y piezas impresas como el flyer.',
-      en: 'The stationery puts contact first: the business card carries a QR code that opens the WhatsApp chat directly to ask for a quote. The system carries on to t-shirts, objects and printed pieces like the flyer.',
+      es: 'La papelería pone el contacto al frente: la tarjeta lleva un QR que abre directo el chat para pedir presupuesto. El sistema sigue en remeras, objetos y piezas impresas como el flyer.',
+      en: 'The stationery puts contact first: the business card carries a QR code that opens the chat directly to ask for a quote. The system carries on to t-shirts, objects and printed pieces like the flyer.',
     },
     {
       t: 'gallery',

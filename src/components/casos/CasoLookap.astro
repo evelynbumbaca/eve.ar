@@ -89,7 +89,7 @@ const max = Math.max(...seg.map((r) => r.s));
     </div>
   </section>
 
-  <Proto url={get(C, 'proto').url} title="Prototipo de Lookap en Figma" es="Sacá una foto, armá un look y compartilo." en="Take a photo, build a look and share it." />
+  <Proto be={get(C, 'links').items.find((l) => l.href.includes('behance'))} url={get(C, 'proto').url} title="Prototipo de Lookap en Figma" es="Sacá una foto, armá un look y compartilo." en="Take a photo, build a look and share it." />
 
   <Proceso c={C} id="s-06" cards={[
     { n: '90%', es: 'agrupó conectar con otros usuarios y encuestas en historias.', en: 'grouped connecting with other users and polls in stories.' },

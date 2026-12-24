@@ -100,6 +100,27 @@ import T from './T.astro';
   const form = document.querySelector<HTMLFormElement>('[data-cform]');
 
   if (form) {
+    /* los botones de la página traen hasta acá, con el pack ya elegido */
+    const elegir = (pack: string) => {
+      const r = [...form.querySelectorAll<HTMLInputElement>('input[name="need"]')].find((i) => i.value === pack);
+      const msg = form.querySelector<HTMLTextAreaElement>('[name="message"]');
+      if (!r) return;
+      r.checked = true;
+      if (msg && (!msg.value || msg.dataset.auto === msg.value)) {
+        const en = document.documentElement.lang === 'en';
+        msg.value = msg.dataset.auto = en ? `Hi Eve! I’d like to book the ${r.nextElementSibling?.textContent?.trim()}.` : `¡Hola Eve! Quiero contratar el ${pack}.`;
+      }
+    };
+    document.querySelectorAll<HTMLAnchorElement>('a[data-form]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      elegir(a.dataset.form || '');
+      const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: Math.round(form.getBoundingClientRect().top + scrollY - 110), behavior: calmo ? 'auto' : 'smooth' });
+      form.querySelector<HTMLInputElement>('[name="name"]')?.focus({ preventScroll: true });
+    }, true));
+    elegir(new URLSearchParams(location.search).get('pack') || '');
+
     // envío: con formKey (web3forms) manda directo al mail de Eve;
     // sin clave, compone un mail en el cliente (fallback).
     form.addEventListener('submit', async (e) => {
@@ -121,6 +142,13 @@ import T from './T.astro';
         return;
       }
 
+      /* si el envío directo falla, se abre el mail con todo escrito */
+      const porMail = () => {
+        const subject = encodeURIComponent(`Proyecto — ${name}`);
+        const body = encodeURIComponent(`${full}\n\n— ${name} (${from})`);
+        location.href = `mailto:${form.dataset.email || ''}?subject=${subject}&body=${body}`;
+        say('Te abro el mail con todo escrito: solo falta enviarlo · Opening your email, just hit send');
+      };
       const key = form.dataset.formKey || '';
       if (key) {
         try {
@@ -144,21 +172,17 @@ import T from './T.astro';
             form.reset();
             say('¡Mensaje enviado! Te respondo pronto · Message sent!');
           } else {
-            say('No se pudo enviar; probá de nuevo · Could not send, try again');
+            porMail();
           }
         } catch {
-          say('No se pudo enviar; probá de nuevo · Could not send, try again');
+          porMail();
         } finally {
           send?.removeAttribute('disabled');
         }
         return;
       }
 
-      const email = form.dataset.email || '';
-      const subject = encodeURIComponent(`Proyecto — ${name}`);
-      const body = encodeURIComponent(`${full}\n\n— ${name} (${from})`);
-      location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-      say('Abriendo tu cliente de correo… · Opening your email client…');
+      porMail();
     });
   }
 </script>
