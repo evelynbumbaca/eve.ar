@@ -8,20 +8,25 @@
 import { social, site } from '../data/site';
 import { link } from '../lib/link';
 import T from './T.astro';
+import ContactForm from './ContactForm.astro';
 
 const { cta = true, big = false } = Astro.props;
 ---
 
-<footer class:list={['site-foot', { nocta: !cta }]} id="contacto">
+<footer class:list={['site-foot', { nocta: !cta, big }]} id="contacto">
   <div class="wrap">
     {cta && (
       <div class:list={['foot-cta', { big }]}>
         <p class="foot-line rise">
           <T es="Trabajemos juntos." en="Let's work together." />
         </p>
-        <a class="foot-btn rise rise-delay-1" href={link('/contacto/')} data-glow-dock>
-          <T es="Contame tu proyecto" en="Tell me about your project" />
-        </a>
+        {big ? (
+          <div class="foot-form-wrap"><ContactForm /></div>
+        ) : (
+          <a class="foot-btn rise rise-delay-1" href={link('/contacto/')} data-glow-dock>
+            <T es="Contame tu proyecto" en="Tell me about your project" />
+          </a>
+        )}
       </div>
     )}
 
@@ -54,8 +59,9 @@ const { cta = true, big = false } = Astro.props;
   .site-foot {
     border-top: 1px solid var(--line);
     margin-top: clamp(40px, 8vh, 100px);
-    padding-block: clamp(56px, 10vh, 120px) clamp(28px, 4vh, 44px);
+    padding-block: clamp(28px, 5vh, 56px) clamp(28px, 4vh, 44px);
   }
+  .site-foot.big { padding-top: clamp(44px, 8vh, 96px); }
 
   .foot-cta {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -66,7 +72,8 @@ const { cta = true, big = false } = Astro.props;
     line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); max-width: 24ch;
   }
   /* en el home el cierre va grande: título y botón apilados */
-  .foot-cta.big { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: clamp(24px, 4vh, 40px); padding-bottom: clamp(44px, 8vh, 90px); }
+  .foot-cta.big { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: clamp(28px, 5vh, 52px); padding-bottom: clamp(36px, 6vh, 64px); }
+  .foot-form-wrap { width: 100%; }
   .foot-cta.big .foot-line { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.02em; max-width: 22ch; }
   .foot-btn {
     display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border-radius: 40px;
@@ -74,7 +81,8 @@ const { cta = true, big = false } = Astro.props;
     letter-spacing: 0.01em; transition: opacity var(--dur-micro) var(--ease-quint);
   }
   .foot-btn:hover { opacity: 0.85; }
-  .site-foot.nocta .foot-grid { border-top: 0; padding-top: 0; }
+  /* fuera del home no hay raya larga en el medio: no interrumpe */
+  .site-foot:not(.big) .foot-grid { border-top: 0; padding-top: 0; }
   .foot-grid {
     display: flex;
     flex-wrap: wrap;
