@@ -1,0 +1,50 @@
+---
+/* ============================================================
+   BackLight — luz naranja muy suave que acompaña al mouse, SOLO en el fondo.
+   Se apaga despacio al llegar a un botón, una foto o una zona de cajas (OFF):
+   ahí responde la propia pieza (ver HoverMotion). Nunca dibuja halos.
+   En táctil o con "reducir movimiento" no existe.
+   ============================================================ */
+---
+
+<div class="backlight" aria-hidden="true"><i data-backlight></i></div>
+
+<style>
+  .backlight { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; } /* bajo <main> (z:1) */
+  .backlight i {
+    position: absolute; left: 0; top: 0; width: 40vmax; aspect-ratio: 1; border-radius: 50%; opacity: 0;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--orange) 82%, transparent), transparent);
+    filter: blur(40px); will-change: transform, opacity;
+  }
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .backlight { display: none; } }
+</style>
+
+<script>
+  const ball = document.querySelector<HTMLElement>('[data-backlight]');
+  if (ball && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const POWER = 0.5;
+    const OFF = '[data-btn], a.card, .pk-grid, .grid, .shop-grid, .portrait, .fcta, '
+      + '.case :is(.frame, .k-gal-grid, .dk-card, .k-pe, .k-stat, .k-fbox, .k-facts, .lk-panel, .lk-card, .lk-sc, .lk-b)';
+    let mx = 0, my = 0, x = 0, y = 0, o = 0, vis = false, off = false, raf = 0;
+    const frame = () => {
+      const to = vis && !off ? POWER : 0, half = ball.offsetWidth / 2;
+      x += (mx - x) * 0.18; y += (my - y) * 0.18; o += (to - o) * (to ? 0.06 : 0.14);
+      const still = Math.abs(mx - x) < 0.3 && Math.abs(my - y) < 0.3 && Math.abs(to - o) < 0.004;
+      if (still) o = to;
+      ball.style.transform = `translate3d(${(x - half).toFixed(1)}px, ${(y - half).toFixed(1)}px, 0)`;
+      ball.style.opacity = o.toFixed(3);
+      raf = still ? 0 : requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('pointermove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (!vis) { vis = true; if (o < 0.01) { x = mx; y = my; } }
+      kick();
+    }, { passive: true });
+    document.addEventListener('pointerover', (e) => {
+      const now = !!(e.target as Element).closest?.(OFF);
+      if (now !== off) { off = now; kick(); }
+    }, { passive: true });
+    document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) { vis = false; kick(); } });
+  }
+</script>

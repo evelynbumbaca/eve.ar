@@ -103,7 +103,8 @@ const products = [
     gap: clamp(20px, 2.4vw, 36px) clamp(16px, 1.8vw, 24px);
   }
   .shop-grid.is-soon .product { user-select: none; }
-  .shop-grid.is-soon .product-frame { opacity: 0.6; filter: grayscale(0.7); } /* solo la imagen: el texto se lee bien */
+  .shop-grid.is-soon .product-frame { background: var(--paper); } /* opaca: la luz del fondo no la atraviesa */
+  .shop-grid.is-soon .ph { opacity: 0.6; filter: grayscale(0.7); }
   .product-frame { width: 100%; aspect-ratio: 1 / 1; }
   .product-frame .ph { width: 100%; height: 100%; }
   .product-meta { padding-top: 16px; }
