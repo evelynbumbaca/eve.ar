@@ -63,12 +63,6 @@ import T from './T.astro';
           <p class="ff-note" data-ff-note aria-live="polite"></p>
         </div>
       </form>
-
-      <aside class="foot-direct rise rise-delay-3">
-        <p class="fd-label mono cap"><T es="Contacto directo" en="Direct contact" /></p>
-        <a class="fd-link" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="fd-link" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </aside>
       </div>
     </div>
 
@@ -82,6 +76,7 @@ import T from './T.astro';
         </svg>
         Buenos Aires, Argentina
       </p>
+      <a class="foot-mail" href={`mailto:${site.email}`}>{site.email}</a>
       <nav class="foot-social" aria-label="Redes">
         {social.map((s) => (
           <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
@@ -123,16 +118,16 @@ import T from './T.astro';
     max-width: 56ch;
   }
   /* formulario por pasos: preguntas numeradas, grandes y sin cajas (estilo editorial) */
-  .foot-split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); margin-top: clamp(32px, 5vh, 56px); align-items: start; }
-  .foot-form { max-width: 860px; }
-  .ff-q { border: 0; border-top: 1px solid var(--line); padding: clamp(18px, 2.6vh, 28px) 0 clamp(20px, 3vh, 32px); margin: 0; min-width: 0; transition: opacity 0.35s var(--ease); }
+  .foot-split { margin-top: clamp(32px, 5vh, 56px); }
+  .foot-form { max-width: 960px; }
+  .ff-q { border: 0; padding: 0; margin: 0 0 clamp(34px, 5.5vh, 56px); min-width: 0; transition: opacity 0.35s var(--ease); }
   .foot-form:focus-within .ff-q:not(:focus-within) { opacity: 0.45; }
   .ff-label { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); padding: 0; font-family: var(--sans); font-size: var(--fs-q); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
   .ff-q legend { float: left; width: 100%; }
   .ff-q legend + .ff-chips { clear: both; }
   .ff-n { color: var(--ink-35); font-size: 11px; letter-spacing: 0.08em; min-width: 2ch; }
   .ff-q input[type='text'], .ff-q input[type='email'], .ff-q textarea {
-    display: block; width: 100%; margin-top: 14px; padding: 6px 0 10px calc(2ch + clamp(14px, 2vw, 28px));
+    display: block; width: 100%; margin-top: 10px; padding: 8px 0 12px calc(2ch + clamp(14px, 2vw, 28px));
     background: transparent; border: 0; border-bottom: 1px solid var(--ink-18); border-radius: 0;
     font-family: var(--sans); font-size: var(--fs-q); line-height: 1.35; color: var(--ink);
     transition: border-color var(--dur-micro) var(--ease-quint);
@@ -140,12 +135,12 @@ import T from './T.astro';
   .ff-q input::placeholder, .ff-q textarea::placeholder { color: var(--ink-35); }
   .ff-q input:focus, .ff-q textarea:focus { outline: none; border-bottom-color: var(--orange); }
   .ff-q textarea { resize: vertical; min-height: 4.2em; }
-  .ff-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0 calc(2ch + clamp(14px, 2vw, 28px)); }
+  .ff-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 0 calc(2ch + clamp(14px, 2vw, 28px)); padding-top: clamp(20px, 3vh, 28px); }
   .ff-chips label { cursor: pointer; }
   .ff-chips input { position: absolute; opacity: 0; pointer-events: none; }
   .ff-chips span {
-    display: inline-block; padding: 10px 18px; border: 1px solid var(--ink-18); border-radius: 40px;
-    font-family: var(--sans); font-size: var(--fs-body); line-height: 1.2; color: var(--ink);
+    display: inline-block; padding: 9px 16px; border: 1px solid var(--ink-18); border-radius: 40px;
+    font-family: var(--sans); font-size: clamp(0.875rem, 1vw, 0.95rem); line-height: 1.2; color: var(--ink);
     transition: background var(--dur-micro) var(--ease-quint), color var(--dur-micro) var(--ease-quint), border-color var(--dur-micro) var(--ease-quint);
   }
   .ff-chips label:hover span { border-color: var(--ink); }
@@ -153,7 +148,7 @@ import T from './T.astro';
   .ff-chips input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 3px; }
   .ff-bot { position: absolute; left: -9999px; opacity: 0; }
 
-  .ff-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border-top: 1px solid var(--line); padding-top: clamp(22px, 3.4vh, 34px); }
+  .ff-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 4px; }
   .ff-send {
     display: inline-flex; align-items: center; padding: 15px 36px; border-radius: 40px;
     background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0.01em;
@@ -162,11 +157,6 @@ import T from './T.astro';
   .ff-send:hover { opacity: 0.85; }
   .ff-send[disabled] { opacity: 0.5; cursor: default; }
   .ff-note { font-size: var(--fs-small); color: var(--ink-60); min-height: 1em; }
-
-  .foot-direct { display: grid; gap: 10px; align-content: start; padding-top: clamp(18px, 2.6vh, 28px); border-top: 1px solid var(--line); }
-  .fd-label { color: var(--ink-45); margin-bottom: 8px; }
-  .fd-link { font-family: var(--sans); font-size: var(--fs-q); line-height: 1.3; color: var(--ink); width: fit-content; transition: opacity 0.2s var(--ease); overflow-wrap: anywhere; }
-  .fd-link:hover { opacity: 0.55; }
 
   .foot-grid {
     display: flex;
@@ -183,6 +173,8 @@ import T from './T.astro';
     font-family: var(--sans); font-size: var(--fs-small); letter-spacing: 0.02em;
   }
   .foot-place .flag { display: block; flex: none; border-radius: 2px; }
+  .foot-mail { font-family: var(--sans); font-size: var(--fs-small); letter-spacing: 0.02em; transition: opacity 0.2s var(--ease); }
+  .foot-mail:hover { opacity: 0.55; }
   .foot-social { display: flex; flex-wrap: wrap; gap: 18px; }
   .foot-social a {
     font-family: var(--sans);
@@ -204,10 +196,6 @@ import T from './T.astro';
     color: var(--ink-35);
   }
 
-  @media (max-width: 860px) {
-    .foot-split { grid-template-columns: 1fr; }
-    .foot-direct { order: -1; border-top: 0; padding-top: 0; }
-  }
   @media (max-width: 560px) {
     .ff-q input[type='text'], .ff-q input[type='email'], .ff-q textarea { padding-left: 0; }
     .ff-chips { margin-left: 0; }
