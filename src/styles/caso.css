@@ -335,11 +335,9 @@
 .p-a { background: #fff9ed; color: #16150f; } .p-b { background: #f0b08c; color: #16150f; } .p-c { background: #ce6c3f; color: #16150f; } .p-d { background: #a92f3c; color: #fff; }
 
 /* siguiente caso */
-.cz-sig { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: clamp(44px, 5vw, 84px) var(--lado); font-size: var(--t-body); }
+.cz-sig { background: var(--paper); color: var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: clamp(44px, 5vw, 84px) var(--lado); font-size: var(--t-body); }
 .cz-sig b { font-weight: 400; font-size: var(--t-hero); line-height: 0.95; letter-spacing: -0.05em; transition: translate 0.5s var(--ease); }
 .cz-sig:hover b { translate: -1.5% 0; }
-.cz-sig-planon { background: #484697; color: #fff; }
-.cz-sig-lookap { background: #b9572c; color: #fff; }
 
 /* comparar */
 .cz-ba { border-radius: var(--r); position: relative; aspect-ratio: 1660 / 860; overflow: hidden; }
