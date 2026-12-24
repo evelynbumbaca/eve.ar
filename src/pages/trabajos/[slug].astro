@@ -291,7 +291,6 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
                 </div>
                 <figcaption>
                   <span data-es={b.es} data-en={b.en}>{b.es}</span>
-                  <span class="mono">FIG {pad(b.n)}</span>
                 </figcaption>
               </figure>
             );
@@ -309,7 +308,6 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
                 </div>
                 <figcaption>
                   <span data-es={b.es} data-en={b.en}>{b.es}</span>
-                  <span class="mono">FIG {pad(b.n)}</span>
                 </figcaption>
               </figure>
             );
@@ -558,7 +556,6 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
                 </div>
                 <figcaption>
                   <span data-es={b.es} data-en={b.en}>{b.es}</span>
-                  <span class="mono">FIG {pad(b.n)}</span>
                 </figcaption>
               </figure>
             );
@@ -573,7 +570,6 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
                 </div>
                 <figcaption>
                   <span data-es={b.es} data-en={b.en}>{b.es}</span>
-                  <span class="mono">FIG {pad(b.n)}</span>
                 </figcaption>
               </figure>
             );
@@ -643,7 +639,6 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
             <div class="frame reveal"><span class="ph revfill" data-label={s.es}></span></div>
             <figcaption>
               <span data-es={s.es} data-en={s.en}>{s.es}</span>
-              <span class="mono">FIG {String(i + 1).padStart(2, '0')}</span>
             </figcaption>
           </figure>
         ))}
@@ -1158,15 +1153,8 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
   .k-sound .s-off, .k-sound[aria-pressed='true'] .s-on, .k-sound .w { display: none; }
   .k-sound[aria-pressed='true'] .s-off, .k-sound[aria-pressed='true'] .w { display: inline; }
   .k-sound[aria-pressed='true'] .x { display: none; }
-  .k-photo figcaption {
-    position: absolute; right: 14px; bottom: 14px; z-index: 2; margin: 0;
-    max-width: calc(100% - 28px); align-items: center; justify-content: flex-start; gap: 14px;
-    padding: 8px 14px; border-radius: 999px; color: var(--ink);
-    background: rgba(250, 249, 245, 0.84); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  }
-  .k-photo.k-bleed figcaption { right: var(--pad); bottom: 18px; padding-inline: 14px; }
-  /* lámina (fig ancho): el nombre va debajo, como en las galerías */
-  .k-photo.k-board figcaption { position: static; max-width: none; padding: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink-60); margin-top: 18px; justify-content: space-between; }
+  /* pie de foto: texto chico debajo de la imagen (no tapa la foto) */
+  .k-photo figcaption { position: static; margin: 14px 0 0; max-width: none; padding: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink-60); justify-content: flex-start; }
   @media (prefers-reduced-motion: no-preference) {
     .case .k-photo figcaption {
       opacity: 0; transform: translateY(10px); filter: blur(5px);
