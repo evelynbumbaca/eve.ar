@@ -1,0 +1,47 @@
+---
+/* Entradas al scrollear: cada pieza llega con su propio movimiento y las que van juntas, una detrás de otra.
+   Se rearman cuando quedan abajo de la pantalla, así se repiten al volver a pasar. */
+---
+<script is:inline>
+  (function () {
+    var cz = document.querySelector('.cz');
+    if (!cz || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var T = [
+      ['h', 'h2:not(.cz-cajas h2)'],
+      ['p', '.cz-lead, .cz-frase, .cz-pt p, .cz-btn, .cz-lk, .cz-datos > div'],
+      ['c', '.cz-cajas > div, .cz-card, .cz-concl, .cz-caja, .cz-sub, .cz-seg, .cz-tipo, .cz-plan, .cz-kit, .cz-marco, .cz-ba, .cz-pbox, .cz-agenda img'],
+      ['t', '.cz-tel'],
+      ['k', '.cz-chips li, .cz-val, .cz-lista > div'],
+      ['x', '.cz-col, .cz-bar span'],
+      ['s', '.cz-story img'],
+      ['w', '.cz-marca > img']
+    ], L = [];
+    T.forEach(function (t) {
+      cz.querySelectorAll(t[1]).forEach(function (e) {
+        if (e.dataset.e) return;
+        e.dataset.e = t[0]; L.push(e);
+        var i = [].indexOf.call(e.parentNode.children, e);
+        e.style.setProperty('--i', Math.min(i, 7));
+      });
+    });
+    function contar(e) {
+      var fin = parseInt(e.dataset.n), t0 = 0;
+      function paso(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / 1100); e.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))) + '%'; if (p < 1) requestAnimationFrame(paso); }
+      requestAnimationFrame(paso);
+    }
+    cz.querySelectorAll('.cz-num').forEach(function (n) { n.dataset.n = parseInt(n.textContent); });
+    cz.classList.add('cz-anim');
+    var entra = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var e = x.target;
+        if (!x.isIntersecting || e.classList.contains('ve')) return;
+        e.classList.add('ve');
+        var n = e.matches('.cz-sub') && e.querySelector('.cz-num'); if (n) contar(n);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    var sale = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (!x.isIntersecting && x.boundingClientRect.top > innerHeight) x.target.classList.remove('ve'); });
+    }, { rootMargin: '0px 0px 15% 0px' });
+    L.forEach(function (e) { entra.observe(e); sale.observe(e); });
+  })();
+</script>

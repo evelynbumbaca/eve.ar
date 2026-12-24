@@ -18,8 +18,8 @@ export const planon: CaseContent = {
     tools: 'Figma · Illustrator · Photoshop · After Effects',
   },
   intro: {
-    es: '¿Llueve y se te arruinaron los planes del finde? ¿O simplemente te aburrís? PLANON es todo lo que necesitás: las mejores ideas para divertirte y que todos los días sean un buen día. Combina las mejores funcionalidades de las apps de clima y las de planes para el finde.',
-    en: 'Rain ruined your weekend plans? Or simply bored? PLANON is all you need: the best ideas to have fun and make every day a good day. It brings together the best of weather apps and weekend planners.',
+    es: '¿Llueve y se te arruinaron los planes del finde? PLANON combina las mejores funcionalidades de las apps de clima y las de planes para el finde.',
+    en: 'Rain ruined your weekend plans? PLANON brings together the best of weather apps and weekend planners.',
   },
   blocks: [
     {
@@ -27,18 +27,18 @@ export const planon: CaseContent = {
       items: [
         {
           label: { es: 'Problema', en: 'Problem' },
-          es: 'La variación del clima, principalmente en Argentina, hace que dependamos 100% de chequear el pronóstico, tanto para salir ese mismo día como para hacer planes de fin de semana. No existe una app que te indique propuestas según el clima, y tampoco una que te ofrezca opciones para hacer en casa.',
+          es: 'En Argentina dependemos del pronóstico para salir o para hacer planes de fin de semana. No existe una app que te indique propuestas según el clima, ni que te ofrezca opciones para hacer en casa.',
           en: 'In Argentina the weather changes so much that we rely on the forecast to go out or plan the weekend. No app tells you what to do based on the day, or gives you options for staying in.',
         },
         {
           label: { es: 'Objetivo', en: 'Objective' },
-          es: 'Brindar un servicio meteorológico que no solo te indique el estado del clima, sino que además te dé diferentes propuestas para hacer, priorizando las actividades más sustentables y saludables.',
+          es: 'Un servicio meteorológico que no solo te indique el clima, sino que te dé propuestas para hacer, priorizando las más sustentables y saludables.',
           en: 'A weather service that doesn’t just report the forecast but suggests what to do, prioritizing sustainable and healthy activities.',
         },
         {
           label: { es: 'Solución', en: 'Solution' },
-          es: 'Una app que combina el clima con entretenimiento. Te ofrece planes basados en tus afinidades, para salir al aire libre o para quedarte en casa a ver una película, leer, jugar o cocinar alguna receta. Los podés guardar y agendar en un calendario con el pronóstico extendido.',
-          en: 'An app that crosses the forecast with your tastes: outdoor plans when the day allows, and films, music, books or recipes when it doesn’t. Save them and schedule them in a calendar that already shows each day’s weather.',
+          es: 'Una app que combina el clima con entretenimiento. Te ofrece planes según tus gustos, para salir o quedarte en casa, y los agendás en un calendario con el pronóstico extendido.',
+          en: 'An app that combines weather and entertainment. It offers plans based on your tastes, to go out or stay in, and you schedule them in a calendar with the extended forecast.',
         },
       ],
     },

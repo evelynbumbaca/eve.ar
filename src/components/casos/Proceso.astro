@@ -1,5 +1,5 @@
 ---
-/* Todo el proceso, a la vista: card sorting, funciones, MVP y arquitectura. */
+/* Todo el proceso, a la vista: un recuadro por tema. */
 import T from '../T.astro';
 import type { CaseContent } from '../../data/cases/types';
 import { get, flat } from './comun';
@@ -10,11 +10,13 @@ const fea = get(c, 'features'), m = get(c, 'sitemap');
 <section class="cz-s cz-dark cz-proc" id={id}>
   <div class="cz-w">
     <h2 class="rise"><T es="Proceso" en="Process" /></h2>
-    <slot />
-    <div class="cz-fila rise"><h3>Card sorting</h3><div class="cz-3">{cards.map((k) => <div><p class="cz-num">{k.n}</p><p><T es={k.es} en={k.en} /></p></div>)}</div></div>
-    <div class="cz-fila rise"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></div>
-    <div class="cz-fila rise"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul class="cz-chips cz-lleno">{fea.mvp.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></div>
-    <div class="cz-fila rise"><h3><T es={m.es} en={m.en} /></h3><div class="cz-map">{m.branches.map((b) => <div><h4><T es={b.title.es} en={b.title.en} /></h4><ul>{flat(b.kids).map((k) => <li><T es={k.es} en={k.en} /></li>)}</ul></div>)}</div></div>
-    <slot name="fin" />
+    <div class="cz-bento cz-mt">
+      <slot />
+      <article class="cz-caja rise"><h3>Card sorting</h3><div class="cz-subs">{cards.map((k) => <div class="cz-sub"><p class="cz-num">{k.n}</p><p><T es={k.es} en={k.en} /></p></div>)}</div></article>
+      <article class="cz-caja cz-m7 rise"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></article>
+      <article class="cz-caja cz-m5 cz-prio rise"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul class="cz-chips">{fea.mvp.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></article>
+      <article class="cz-caja rise"><h3><T es={m.es} en={m.en} /></h3><div class="cz-mapa">{m.branches.map((b) => <div><h4><T es={b.title.es} en={b.title.en} /></h4>{b.kids.length > 0 && <ul class="cz-chips">{flat(b.kids).map((k) => <li><T es={k.es} en={k.en} /></li>)}</ul>}</div>)}</div></article>
+      <slot name="fin" />
+    </div>
   </div>
 </section>

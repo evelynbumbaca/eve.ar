@@ -1,11 +1,13 @@
 ---
-/* Personas y competencia: retratos grandes y nombres grandes. */
+/* Personas y competencia: una tarjeta por persona y por app; la conclusión, en su propio recuadro. */
 import T from '../T.astro';
 import type { CaseContent } from '../../data/cases/types';
 import { get } from './comun';
 import { link } from '../../lib/link';
 interface Props { c: CaseContent; comp: { es: string; en: string }; pasos?: number[] }
 const { c, comp, pasos } = Astro.props;
+/* el punto queda pegado a la palabra anterior: nunca empieza un renglón */
+const pt = (t: string) => t.replaceAll(' · ', '\u00a0· ');
 const per = get(c, 'personas'), cmp = get(c, 'compare');
 ---
 <section class="cz-s cz-soft" id="s-01">
@@ -13,33 +15,34 @@ const per = get(c, 'personas'), cmp = get(c, 'compare');
     <h2 class="rise"><T es={per.lead!.es} en={per.lead!.en} /></h2>
     <div class="cz-2 cz-mt">
       {per.items.map((p) => (
-        <article class="cz-per rise">
-          <img src={link(`/${p.photo}`)} alt="" width="360" height="360" loading="lazy" decoding="async" />
-          <div>
-            <h3>{p.name}</h3>
-            <p class="cz-dato"><T es={p.role.es} en={p.role.en} /><br /><T es={p.meta.es} en={p.meta.en} /></p>
+        <article class="cz-card rise">
+          <header class="cz-quien">
+            <img src={link(`/${p.photo}`)} alt="" width="288" height="288" loading="lazy" decoding="async" />
+            <div><h3>{p.name}</h3><p><T es={p.role.es} en={p.role.en} /></p><p class="cz-gris"><T es={pt(p.meta.es)} en={pt(p.meta.en)} /></p></div>
+          </header>
+          <dl class="cz-lista">
             {(['why', 'motivation', 'frustration'] as const).map((k) => (
-              <div><h4><T es={per.labels[k].es} en={per.labels[k].en} /></h4><p><T es={p[k].es} en={p[k].en} /></p></div>
+              <div><dt><T es={per.labels[k].es} en={per.labels[k].en} /></dt><dd><T es={p[k].es} en={p[k].en} /></dd></div>
             ))}
-          </div>
+          </dl>
         </article>
       ))}
     </div>
   </div>
 </section>
 
-<section class="cz-s">
+<section class="cz-s cz-tint">
   <div class="cz-w">
     <h2 class="rise">Benchmarking</h2>
-    <div class="cz-gap cz-mt">
+    <div class="cz-3 cz-mt">
       {cmp.items.map((i, k) => (
-        <div class="rise">
+        <article class="cz-card cz-comp rise">
           <h3>{i.name}</h3>
-          {i.vals.map((v, n) => <div><h4><T es={cmp.rows[n].es} en={cmp.rows[n].en} /></h4><p><T es={v.es} en={v.en} /></p>
-            {pasos && n === 1 && <p><T es={`${pasos[k]} ${pasos[k] > 1 ? 'pasos' : 'paso'} para el uso principal`} en={`${pasos[k]} ${pasos[k] > 1 ? 'steps' : 'step'} for the main use`} />.</p>}</div>)}
-        </div>
+          {i.vals.map((v, n) => <div class:list={['cz-val', n ? 'menos' : 'mas']}><h4><T es={cmp.rows[n].es} en={cmp.rows[n].en} /></h4><p><T es={v.es} en={v.en} /></p></div>)}
+          {pasos && <p class="cz-pie"><b>{pasos[k]}</b> <T es={`${pasos[k] > 1 ? 'pasos' : 'paso'} para el uso principal`} en={`${pasos[k] > 1 ? 'steps' : 'step'} for the main use`} /></p>}
+        </article>
       ))}
-      <p class="cz-lead cz-remate rise"><T es={comp.es} en={comp.en} /></p>
     </div>
+    <div class="cz-concl rise"><h3><T es="Conclusión" en="Conclusion" /></h3><p><T es={comp.es} en={comp.en} /></p></div>
   </div>
 </section>

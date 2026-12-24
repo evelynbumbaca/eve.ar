@@ -8,6 +8,7 @@ import Proceso from './Proceso.astro';
 import Paleta from './Paleta.astro';
 import Siguiente from './Siguiente.astro';
 import Barra from './Barra.astro';
+import Entrada from './Entrada.astro';
 import { lookap as C } from '../../data/cases/lookap';
 import { get } from './comun';
 import { link } from '../../lib/link';
@@ -15,7 +16,7 @@ import '../../styles/caso.css';
 
 const { year } = Astro.props;
 const P = 'projects/lookap', S = `${P}/pantallas`;
-const steps = get(C, 'steps'), split = get(C, 'split'), fid = get(C, 'fidelity');
+const steps = get(C, 'steps'), fid = get(C, 'fidelity');
 const bars = get(C, 'bars'), met = get(C, 'metrics'), fin = get(C, 'finding');
 const dec = get(C, 'os', 1).items;
 const seg = met.rows.map((r) => ({ ...r, s: parseInt(r.time) })).sort((a, b) => a.s - b.s);
@@ -71,7 +72,7 @@ const max = Math.max(...seg.map((r) => r.s));
   </section>
 
   <section class="cz-marca cz-soft" id="s-04"><img class="rise" src={link(`/${P}/logo-lookap.svg`)} alt="Logo de Lookap" width="462" height="189" /></section>
-  <Paleta c={C} fuente="Roboto" partes={[5, 3, 2]} es={split.es} en={split.en} />
+  <Paleta c={C} fuente="Roboto" partes={[5, 3, 2]} />
 
   <section class="cz-s cz-tint">
     <div class="cz-w">
@@ -96,22 +97,20 @@ const max = Math.max(...seg.map((r) => r.s));
     { n: '80%', es: 'agrupó hacer combinaciones y combinaciones guardadas.', en: 'grouped making combinations and saved combinations.' },
   ]}>
     <Fragment slot="fin">
-      <div class="cz-fila rise"><h3><T es={steps.es} en={steps.en} /></h3><ol class="cz-chips cz-pasos">{steps.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ol></div>
-      <div class="cz-fila rise"><h3><T es="Pruebas" en="Testing" /></h3>
-        <div>
-          <ul class="cz-leg">{bars.legend.map((l) => <li><i class={`p-${l.key}`}></i><T es={l.label.es} en={l.label.en} /></li>)}</ul>
-          <div class="cz-test">
-            {met.rows.map((r, i) => (
-              <div>
-                <h4><T es={r.task.es} en={r.task.en} /></h4>
-                <div class="cz-bar">{bars.items[i].parts.map((p) => <span class={`p-${p.key}`} style={`width:${p.pct}%`}>{p.pct}%</span>)}</div>
-                <p>{r.time} · {r.steps} <T es="pasos" en="steps" /></p>
-              </div>
-            ))}
-          </div>
+      <article class="cz-caja rise"><h3><T es={steps.es} en={steps.en} /></h3><ol class="cz-subs cz-flujo">{steps.items.map((i) => <li class="cz-sub"><T es={i.es} en={i.en} /></li>)}</ol></article>
+      <article class="cz-caja cz-m7 rise"><h3><T es="Pruebas" en="Testing" /></h3>
+        <ul class="cz-leg">{bars.legend.map((l) => <li><i class={`p-${l.key}`}></i><T es={l.label.es} en={l.label.en} /></li>)}</ul>
+        <div class="cz-test">
+          {met.rows.map((r, i) => (
+            <div>
+              <h4><T es={r.task.es} en={r.task.en} /></h4>
+              <p>{r.time} · {r.steps} <T es="pasos" en="steps" /></p>
+              <div class="cz-bar">{bars.items[i].parts.map((p) => <span class={`p-${p.key}`} style={`width:${p.pct}%`}>{p.pct}%</span>)}</div>
+            </div>
+          ))}
         </div>
-      </div>
-      <div class="cz-fila rise"><h3><T es={fin.changed.title.es} en={fin.changed.title.en} /></h3><div class="cz-3">{fin.changed.items.map((x) => <div><h4><T es={x.from.es} en={x.from.en} /></h4><p class="cz-cap"><T es={x.to.es} en={x.to.en} /></p></div>)}</div></div>
+      </article>
+      <article class="cz-caja cz-m5 rise"><h3><T es={fin.changed.title.es} en={fin.changed.title.en} /></h3><div class="cz-subs cz-pila">{fin.changed.items.map((x) => <div class="cz-sub"><h4><T es={x.from.es} en={x.from.en} /></h4><p class="cz-cap"><T es={x.to.es} en={x.to.en} /></p></div>)}</div></article>
     </Fragment>
   </Proceso>
 
@@ -119,3 +118,4 @@ const max = Math.max(...seg.map((r) => r.s));
   <Siguiente id="planon" nombre="PLANON" />
 </div>
 <Barra />
+<Entrada />
