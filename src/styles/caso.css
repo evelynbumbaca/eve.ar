@@ -50,7 +50,7 @@
 /* portada */
 .cz-hero { min-height: 100svh; display: flex; align-items: flex-end; background-size: cover; background-position: 50% 47%; position: relative; }
 .cz-hero { overflow: hidden; }
-.cz-hv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 47%; }
+.cz-hv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
 .cz-hero::before { z-index: 1; content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(14, 8, 5, 0.78)); }
 .cz-hero .cz-w { position: relative; z-index: 2; padding-bottom: clamp(36px, 5vw, 76px); overflow: clip; }
 .cz-hero { color: #fff; }
@@ -62,14 +62,14 @@
 
 /* presentación */
 /* resumen: datos y problema / objetivo / solución en cajas de línea negra */
-.cz-datos { display: grid; grid-template-columns: 1.15fr 1fr 0.6fr 1.75fr 1.5fr; gap: 20px var(--g); padding: clamp(18px, 1.6vw, 24px) 0; border: solid var(--ink-12); border-width: 1px 0; }
-.cz .cz-datos dt { color: var(--ink-60); font-size: var(--t-xs); margin-bottom: 4px; }
-.cz .cz-datos dd { font-size: var(--t-body); line-height: 1.45; }
-.cz .cz-frase { font-size: var(--t-lead); line-height: 1.32; letter-spacing: -0.018em; max-width: 30em; margin: var(--cab) 0; text-wrap: pretty; }
+.cz-datos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-inline: max(var(--pad), (100vw - var(--sbw, 0px) - 1800px) / 2) !important; padding: clamp(22px, 3vh, 34px) 0 !important; border: solid var(--line); border-width: 1px 0; }
+.cz .cz-datos dt { color: var(--ink-60); font-size: var(--t-xs); font-weight: 500; letter-spacing: 0.01em; margin-bottom: 7px; }
+.cz .cz-datos dd { font-size: var(--t-p); line-height: 1.45; }
+.cz .cz-frase { font-size: var(--t-lead); font-weight: 300; line-height: 1.35; letter-spacing: -0.01em; max-width: 34ch; margin: clamp(48px, 9vh, 110px) 0 var(--sp-near); }
 .cz-cajas > div { border: 1px solid var(--ink); padding: var(--in); }
-.cz .cz-cajas h2 { display: flex; align-items: center; gap: 10px; font-size: var(--t-xs); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+.cz .cz-cajas h2 { display: flex; align-items: center; gap: 10px; font-size: var(--t-xs); font-weight: 500; line-height: 1.5; letter-spacing: 0.01em; }
 .cz-cajas h2::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
-.cz-cajas p { margin-top: 12px; }
+.cz .cz-cajas p { margin-top: 12px; line-height: 1.6; }
 .cz-cap > span { display: block; }
 .cz-cap > span::first-letter { text-transform: uppercase; }
 
@@ -265,8 +265,8 @@
   .k-nav.cz-barra { display: none; }
 }
 @media (max-width: 860px) {
-  .cz { --lado: 22px; }
-  .cz-datos { grid-template-columns: 1fr 1fr; }
+  .cz { --lado: var(--pad); }
+  .cz-datos { grid-template-columns: 1fr 1fr; gap: 16px 24px; }
   :is(.cz-top, .cz-2, .cz-3, .cz-dec > .cz-w) { grid-template-columns: minmax(0, 1fr); }
   .cz :is(.cz-top, .cz-2, .cz-3, .cz-dec > .cz-w) > :nth-child(n) { grid-column: 1; grid-row: auto; }
   .cz-comp { display: grid; grid-template-rows: none; }

@@ -1,5 +1,5 @@
 ---
-/* Personas y competencia: una tarjeta por persona y por app; la conclusión, en su propio recuadro. */
+/* Primero qué hay hoy (con su conclusión) y después para quién es: una tarjeta por app y por persona. */
 import T from '../T.astro';
 import type { CaseContent } from '../../data/cases/types';
 import { get } from './comun';
@@ -10,7 +10,23 @@ const { c, comp, pasos } = Astro.props;
 const pt = (t: string) => t.replaceAll(' · ', '\u00a0· ');
 const per = get(c, 'personas'), cmp = get(c, 'compare');
 ---
-<section class="cz-s cz-soft" id="s-01">
+<section class="cz-s cz-tint" id="s-01">
+  <div class="cz-w">
+    <h2 class="rise">Benchmarking</h2>
+    <div class="cz-3 cz-mt">
+      {cmp.items.map((i, k) => (
+        <article class="cz-card cz-comp rise">
+          <h3>{i.name}</h3>
+          {i.vals.map((v, n) => <div class:list={['cz-val', n ? 'menos' : 'mas']}><h4><T es={cmp.rows[n].es} en={cmp.rows[n].en} /></h4><p><T es={v.es} en={v.en} /></p></div>)}
+          {pasos && <p class="cz-pie"><b>{pasos[k]}</b> <T es={`${pasos[k] > 1 ? 'pasos' : 'paso'} para el uso principal`} en={`${pasos[k] > 1 ? 'steps' : 'step'} for the main use`} /></p>}
+        </article>
+      ))}
+    </div>
+    <div class="cz-concl rise"><h3><T es="Conclusión" en="Conclusion" /></h3><p><T es={comp.es} en={comp.en} /></p></div>
+  </div>
+</section>
+
+<section class="cz-s cz-soft">
   <div class="cz-w">
     <h2 class="rise"><T es={per.lead!.es} en={per.lead!.en} /></h2>
     <div class="cz-2 cz-mt">
@@ -28,21 +44,5 @@ const per = get(c, 'personas'), cmp = get(c, 'compare');
         </article>
       ))}
     </div>
-  </div>
-</section>
-
-<section class="cz-s cz-tint">
-  <div class="cz-w">
-    <h2 class="rise">Benchmarking</h2>
-    <div class="cz-3 cz-mt">
-      {cmp.items.map((i, k) => (
-        <article class="cz-card cz-comp rise">
-          <h3>{i.name}</h3>
-          {i.vals.map((v, n) => <div class:list={['cz-val', n ? 'menos' : 'mas']}><h4><T es={cmp.rows[n].es} en={cmp.rows[n].en} /></h4><p><T es={v.es} en={v.en} /></p></div>)}
-          {pasos && <p class="cz-pie"><b>{pasos[k]}</b> <T es={`${pasos[k] > 1 ? 'pasos' : 'paso'} para el uso principal`} en={`${pasos[k] > 1 ? 'steps' : 'step'} for the main use`} /></p>}
-        </article>
-      ))}
-    </div>
-    <div class="cz-concl rise"><h3><T es="Conclusión" en="Conclusion" /></h3><p><T es={comp.es} en={comp.en} /></p></div>
   </div>
 </section>

@@ -23,6 +23,6 @@
     ver();
     /* los videos solo corren cuando están a la vista */
     var V = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { threshold: 0.1 });
-    document.querySelectorAll('.cz-vid, .cz-hv').forEach(function (v) { V.observe(v); });
+    document.querySelectorAll('.cz-vid, video.cz-hv').forEach(function (v) { V.observe(v); });
   })();
 </script>

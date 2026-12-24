@@ -24,11 +24,13 @@ const max = Math.max(...seg.map((r) => r.s));
 ---
 <div class="cz cz-lookap">
   <header class="cz-hero">
-    <video class="cz-hv" src={link(`/${P}/portada.mp4`)} poster={link(`/${P}/portada.jpg`)} autoplay muted loop playsinline aria-hidden="true"></video>
+    <img class="cz-hv" src={link(`/${P}/mockup-jeans.jpg`)} alt="Lookap en el celular, apoyado sobre un jean" width="1611" height="2000" />
     <div class="cz-w"><h1>Lookap</h1></div>
   </header>
 
   <Ficha c={C} year={year} />
+
+  <div class="cz-w cz-marco"><video class="cz-vid" src={link(`/${P}/app-recorrido.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por Lookap"></video></div>
 
   <Investigacion c={C} comp={{ es: 'Ninguna reunía organización, combinaciones y una interfaz simple.', en: 'None brought together organization, combinations and a simple interface.' }} />
 
@@ -114,7 +116,6 @@ const max = Math.max(...seg.map((r) => r.s));
     </Fragment>
   </Proceso>
 
-  <video class="cz-vid" src={link(`/${P}/app-recorrido.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por Lookap"></video>
   <Siguiente id="planon" nombre="PLANON" />
 </div>
 <Barra />

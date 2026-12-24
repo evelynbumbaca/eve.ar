@@ -10,14 +10,14 @@ const os = get(c, 'os').items;
 const pt = (t: string) => t.replaceAll(' · ', '\u00a0· ');
 ---
 <section class="cz-s cz-res">
-  <div class="cz-w">
-    <dl class="cz-datos rise">
+  <dl class="cz-datos rise">
       <div><dt><T es="Contexto" en="Context" /></dt><dd><T es={pt(c.meta.context.es)} en={pt(c.meta.context.en)} /></dd></div>
       <div><dt><T es="Servicios" en="Services" /></dt><dd><T es={pt("Diseño UX/UI · App")} en={pt("UX/UI Design · App")} /></dd></div>
       <div><dt><T es="Año" en="Year" /></dt><dd>{year}</dd></div>
       <div><dt><T es="Rol" en="Role" /></dt><dd><T es={pt(c.meta.role.es)} en={pt(c.meta.role.en)} /></dd></div>
       <div><dt><T es="Herramientas" en="Tools" /></dt><dd>{pt(c.meta.tools)}</dd></div>
-    </dl>
+  </dl>
+  <div class="cz-w">
     <p class="cz-frase rise"><T es={c.intro.es} en={c.intro.en} /></p>
     <div class="cz-3 cz-cajas">
       {os.map((o) => <div class="rise"><h2><T es={o.label.es} en={o.label.en} /></h2><p><T es={o.es} en={o.en} /></p></div>)}
