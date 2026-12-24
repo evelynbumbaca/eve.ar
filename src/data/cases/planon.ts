@@ -55,7 +55,7 @@ export const planon: CaseContent = {
       t: 'facts',
       items: [
         { n: '3', es: 'apps analizadas', en: 'apps analyzed' },
-        { n: '2', es: 'user personas', en: 'user personas' },
+        { n: '2', es: 'arquetipos', en: 'archetypes' },
         { n: '3', es: 'vistas del clima', en: 'weather views' },
         { n: '4', es: 'tipos de plan', en: 'kinds of plan' },
       ],
@@ -114,7 +114,7 @@ export const planon: CaseContent = {
     },
     {
       t: 'personas',
-      lead: { es: 'User personas', en: 'User personas' },
+      lead: { es: 'Arquetipos', en: 'Archetypes' },
       labels: {
         why: { es: '¿Qué busca?', en: 'What is he/she after?' },
         motivation: { es: 'Motivaciones', en: 'Motivations' },
@@ -174,19 +174,16 @@ export const planon: CaseContent = {
       lead: { es: 'Lo que debe tener la app', en: 'What the app should have' },
       title: { es: 'MVP', en: 'MVP' },
       items: [
-        { es: 'Sugerir planes según el clima y tus gustos', en: 'Suggest plans based on the weather and your tastes' },
-        { es: 'Mostrar el pronóstico extendido', en: 'Show the extended forecast' },
         { es: 'Guardar planes', en: 'Save plans' },
-        { es: 'Agendar planes', en: 'Schedule plans' },
         { es: 'Borrar planes', en: 'Delete plans' },
-        { es: 'Buscar por ciudad', en: 'Search by city' },
+        { es: 'Buscar clima por ciudad', en: 'Search weather by city' },
         { es: 'Avisos de alertas meteorológicas y planes agendados', en: 'Weather alerts and scheduled-plan notifications' },
       ],
-      mvpTitle: { es: 'Prioridad', en: 'Priority' },
+      mvpTitle: { es: 'MVP', en: 'MVP' },
       mvp: [
-        { es: 'Clima + planes sugeridos en el inicio', en: 'Weather + suggested plans on the home screen' },
-        { es: 'Calendario con el clima de cada día', en: 'Calendar with each day’s weather' },
-        { es: 'Pocos pasos y en español', en: 'Few steps, in Spanish' },
+        { es: 'Sugerir planes según el clima y tus gustos', en: 'Suggest plans based on the weather and your tastes' },
+        { es: 'Mostrar el pronóstico extendido', en: 'Show the extended forecast' },
+        { es: 'Agendar planes', en: 'Schedule plans' },
       ],
     },
 
@@ -199,24 +196,25 @@ export const planon: CaseContent = {
       root: 'PLANON',
       rootLogo: `${P}/logo.svg`,
       branches: [
-        { title: { es: 'Clima', en: 'Weather' }, kids: [{ es: 'Clima actual', en: 'Current' }, { es: 'Por hora', en: 'Hourly' }, { es: 'Por día', en: 'Daily' }, { es: 'Buscar por lugar', en: 'Search by place' }] },
+        { title: { es: 'Clima', en: 'Weather' }, kids: [{ es: 'Clima actual', en: 'Current' }, { es: 'Por hora', en: 'Hourly' }, { es: 'Por día', en: 'Daily' }] },
+        { title: { es: 'Buscador', en: 'Search' }, kids: [{ es: 'Buscar clima por lugar', en: 'Search weather by place' }] },
         {
           title: { es: 'Planes', en: 'Plans' },
           kids: [
-            { es: 'Para escuchar', en: 'To listen', kids: [{ es: 'Ir a escuchar', en: 'Go listen' }] },
-            { es: 'Para hacer', en: 'To do', kids: [{ es: 'Ver detalles', en: 'See details', kids: [{ es: 'Más info en un sitio externo', en: 'More info on an external site' }] }] },
+            { es: 'Planes musicales', en: 'Music plans', kids: [{ es: 'Ir a escuchar', en: 'Go listen' }] },
+            { es: 'Planes generales', en: 'General plans', kids: [{ es: 'Ver detalles', en: 'See details', kids: [{ es: 'Más info en un sitio externo', en: 'More info on an external site' }] }] },
           ],
         },
         { title: { es: 'Guardados', en: 'Saved' }, kids: [{ es: 'Planes guardados', en: 'Saved plans' }, { es: 'Buscar planes', en: 'Search plans', kids: [{ es: 'Filtrar por categoría', en: 'Filter by category' }] }] },
         {
           title: { es: 'Agenda', en: 'Calendar' },
           kids: [
-            { es: 'Mes con pronóstico', en: 'Month with forecast', kids: [{ es: 'Buscar por ciudad', en: 'Search by city' }] },
+            { es: 'Calendario mensual con pronóstico', en: 'Monthly calendar with forecast', kids: [{ es: 'Buscar por ciudad', en: 'Search by city' }] },
             { es: 'Planes agendados', en: 'Scheduled plans', kids: [{ es: 'Agregar un plan', en: 'Add a plan' }] },
           ],
         },
-        { title: { es: 'Avisos', en: 'Alerts' }, kids: [{ es: 'Alertas del clima', en: 'Weather alerts' }, { es: 'Planes agendados', en: 'Scheduled plans' }] },
-        { title: { es: 'Ajustes', en: 'Settings' }, kids: [{ es: 'Perfil', en: 'Profile' }, { es: 'Preferencias', en: 'Preferences' }, { es: 'Código QR', en: 'QR code' }, { es: 'Cerrar sesión', en: 'Log out' }] },
+        { title: { es: 'Notificaciones', en: 'Notifications' }, kids: [{ es: 'Alertas del clima', en: 'Weather alerts' }, { es: 'Planes agendados', en: 'Scheduled plans' }] },
+        { title: { es: 'Configuración', en: 'Settings' }, kids: [{ es: 'Perfil', en: 'Profile' }, { es: 'Preferencias', en: 'Preferences' }, { es: 'Código QR', en: 'QR code' }, { es: 'Cerrar sesión', en: 'Log out' }] },
       ],
     },
     {
@@ -272,7 +270,10 @@ export const planon: CaseContent = {
           { es: 'Título 1', en: 'Heading 1', size: 35, weight: 700 },
           { es: 'Botón', en: 'Button', size: 18, weight: 500 },
           { es: 'Título 2', en: 'Heading 2', size: 16, weight: 500 },
-          { es: 'Texto', en: 'Body', size: 14, weight: 400 },
+          { es: 'Título 3', en: 'Heading 3', size: 14, weight: 700 },
+          { es: 'Texto 1', en: 'Text 1', size: 14, weight: 500 },
+          { es: 'Texto 2', en: 'Text 2', size: 14, weight: 400 },
+          { es: 'Texto 3', en: 'Text 3', size: 12, weight: 500 },
         ],
       },
     },

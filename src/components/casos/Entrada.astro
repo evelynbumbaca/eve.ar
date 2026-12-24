@@ -8,16 +8,16 @@
     if (!cz || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var T = [
       ['h', 'h2:not(.cz-cajas h2)'],
-      ['p', '.cz-lead, .cz-frase, .cz-pt p, .cz-btn, .cz-lk, .cz-datos > div'],
-      ['c', '.cz-cajas > div, .cz-card, .cz-concl, .cz-caja, .cz-sub, .cz-seg, .cz-tipo, .cz-kit, .cz-ba, .cz-pbox, .cz-agenda img'],
+      ['p', '.cz-lead, .cz-frase, .cz-datos > div'],
+      ['c', '.cz-cajas > div, .cz-card, .cz-concl, .cz-caja, .cz-sub, .cz-seg, .cz-tipo, .cz-icono, .cz-kit, .cz-ba, .cz-pbox, .cz-agenda img'],
       ['t', '.cz-tel'],
       ['f', '.cz-etapa'],
       ['b', '.cz-franja'],
       ['m', '.cz-globos > *'],
-      ['j', '.cz-par, .cz-prio li'],
-      ['k', '.cz-chips li, .cz-val, .cz-lista > div'],
+      ['j', '.cz-par'],
+      ['k', '.cz-chips li, .cz-val, .cz-lista > div, .cz-tam li, .cz-tramo > p'],
       ['x', '.cz-col, .cz-bar span'],
-      ['s', '.cz-story img'],
+      ['s', '.cz-story img, .cz-mvp li'],
       ['w', '.cz-marca > img']
     ], L = [];
     T.forEach(function (t) {

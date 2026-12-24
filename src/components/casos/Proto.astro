@@ -1,8 +1,8 @@
 ---
-/* Prototipo de Figma para usar dentro de la página + botón para abrirlo aparte. */
+/* Prototipo de Figma para usar directamente dentro de la página. */
 import T from '../T.astro';
-interface Props { url: string; title: string; es: string; en: string; be?: { es: string; en: string; href: string } }
-const { url, title, es, en, be } = Astro.props;
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
 const u = new URL(url);
 u.hostname = 'embed.figma.com';
 u.searchParams.set('embed-host', 'eve.ar');
@@ -11,22 +11,7 @@ if (nodo) u.searchParams.set('node-id', nodo.replace(':', '-'));
 ---
 <section class="cz-s cz-proto" id="s-proto">
   <div class="cz-w">
-    <div class="cz-pt">
-      <h2 class="rise"><T es="Probalo" en="Try it" /></h2>
-      <p class="rise"><T es={es} en={en} /></p>
-      <a class="cz-btn rise" href={url} target="_blank" rel="noopener noreferrer"><T es="Abrir en otra página" en="Open in a new page" /></a>
-      {be && <a class="cz-lk rise" href={be.href} target="_blank" rel="noopener noreferrer"><T es={be.es} en={be.en} /></a>}
-    </div>
-    <div class="cz-pbox"><iframe src={u.toString()} title={title} loading="lazy" allowfullscreen></iframe>
-      <button class="cz-usar" type="button"><T es="Usar el prototipo" en="Use the prototype" /></button>
-    </div>
+    <h2 class="rise"><T es="Probá el prototipo" en="Try the prototype" /></h2>
+    <div class="cz-pbox"><iframe src={u.toString()} title={title} loading="lazy" allowfullscreen></iframe></div>
   </div>
 </section>
-
-<script is:inline>
-  /* el prototipo se activa con un toque y se suelta al salir: así nunca traba el scroll de la página */
-  document.querySelectorAll('.cz-pbox').forEach(function (b) {
-    b.querySelector('button').addEventListener('click', function () { b.classList.add('on'); b.querySelector('iframe').focus(); });
-    new IntersectionObserver(function (e) { if (!e[0].isIntersecting) b.classList.remove('on'); }).observe(b);
-  });
-</script>

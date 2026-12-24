@@ -1,19 +1,23 @@
 ---
-/* Color y tipografía, en recuadros; en el slot va el UI kit si el caso lo tiene. */
+/* Color, ícono y tipografía con sus tamaños; en el slot va el UI kit si el caso lo tiene. */
 import T from '../T.astro';
 import type { CaseContent } from '../../data/cases/types';
 import { get } from './comun';
-interface Props { c: CaseContent; fuente: string; partes: number[] }
-const { c, fuente, partes } = Astro.props;
+import { link } from '../../lib/link';
+interface Props { c: CaseContent; partes: number[] }
+const { c, partes } = Astro.props;
 const b = get(c, 'brand');
 const osc = (h: string) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) < 140; };
 ---
 <section class="cz-s">
   <div class="cz-w cz-ident">
     <div class="cz-pal">{b.swatches.map((s, i) => <div class="cz-col" style={`background:${s.hex};color:${osc(s.hex) ? '#fff' : '#16150f'};flex:${partes[i]}`}><b><T es={s.name.es} en={s.name.en} /></b><span>{s.hex}</span></div>)}</div>
-    <div class="cz-tipo rise">
-      <p class="cz-aa" aria-hidden="true">Aa</p>
-      <div><h3 class="cz-letra">{fuente}</h3><p class="cz-letra cz-abc" aria-hidden="true">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br />abcdefghijklmnñopqrstuvwxyz<br />0123456789</p></div>
+    <div class="cz-par2">
+      <div class="cz-icono"><img src={link(`/${b.icon}`)} alt="Ícono de la app" width="640" height="640" loading="lazy" decoding="async" /></div>
+      <div class="cz-tipo">
+        <div><p class="cz-aa" aria-hidden="true">Aa</p><h3 class="cz-letra">{b.font.name}</h3></div>
+        <ul class="cz-letra cz-tam">{b.font.specs.map((s) => <li style={`font-weight:${s.weight}`}><span style={`font-size:${s.size}px`}><T es={s.es} en={s.en} /></span><em>{s.size} pt</em></li>)}</ul>
+      </div>
     </div>
     <slot />
   </div>

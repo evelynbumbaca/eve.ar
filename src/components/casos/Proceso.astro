@@ -1,10 +1,12 @@
 ---
-/* El proceso contado con piezas: tarjetas que se juntan, lista que se tilda y mapa que se dibuja. */
+/* El proceso contado con piezas: tarjetas que se juntan, lo prioritario con sus pantallas y mapa que se dibuja. */
 import T from '../T.astro';
 import type { CaseContent, Bilingual, TreeNode } from '../../data/cases/types';
 import { get } from './comun';
-interface Props { c: CaseContent; id: string; pares: { n: string; a: Bilingual; b: Bilingual }[] }
-const { c, id, pares } = Astro.props;
+import { link } from '../../lib/link';
+interface Props { c: CaseContent; id: string; pares: { n: string; a: Bilingual; b: Bilingual }[]; mvp: { src: string; y?: number }[]; junto?: boolean }
+/* junto: las funciones y el MVP son una sola lista */
+const { c, id, pares, mvp, junto } = Astro.props;
 const fea = get(c, 'features'), m = get(c, 'sitemap');
 const chat = Astro.slots.has('default');
 const niveles = (k: TreeNode[], d = 0): { es: string; en: string; d: number }[] => k.flatMap((x) => [{ es: x.es, en: x.en, d }, ...niveles(x.kids ?? [], d + 1)]);
@@ -19,8 +21,8 @@ const niveles = (k: TreeNode[], d = 0): { es: string; en: string; d: number }[] 
           <div class="cz-par"><p class="cz-num">{k.n}</p><div class="cz-dos"><span><T es={k.a.es} en={k.a.en} /></span><span><T es={k.b.es} en={k.b.en} /></span></div></div>
         ))}</div>
       </article>
-      <article class="cz-caja cz-m7 cz-func"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></article>
-      <article class="cz-caja cz-m5 cz-prio"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul>{fea.mvp.map((i) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path d="M7 12.5l3.4 3.4L17.2 9" pathLength="1" /></svg><T es={i.es} en={i.en} /></li>)}</ul></article>
+      {!junto && <article class="cz-caja cz-func"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></article>}
+      <article class="cz-caja cz-prio"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul class="cz-mvp">{fea.mvp.map((i, k) => <li><div class="cz-mira"><img src={link(`/${mvp[k].src}`)} alt="" style={`object-position:50% ${mvp[k].y ?? 0}%`} loading="lazy" decoding="async" /></div><p><T es={i.es} en={i.en} /></p></li>)}</ul>{junto && <ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul>}</article>
       <article class="cz-caja cz-arbol" style={`--n:${m.branches.length}`}><h3><T es={m.es} en={m.en} /></h3>
         <p class="cz-raiz">{m.root}</p>
         <div class="cz-ramas">{m.branches.map((b) => (

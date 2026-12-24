@@ -1,10 +1,11 @@
 ---
 /* Pantalla de la app en un celular: siempre entera, siempre la misma proporción. */
 import { link } from '../../lib/link';
-interface Props { src: string; alt?: string; es?: string; en?: string }
-const { src, alt = '', es, en } = Astro.props;
+interface Props { src: string; alt?: string; es?: string; en?: string; toque?: [number, number] }
+/* toque: dónde late el círculo, en % de la pantalla */
+const { src, alt = '', es, en, toque } = Astro.props;
 ---
 <figure class="cz-tel rise">
-  <div class="cz-cel"><img src={link(`/${src}`)} alt={alt} width="428" height="926" loading="lazy" decoding="async" /></div>
+  <div class="cz-cel"><img src={link(`/${src}`)} alt={alt} width="428" height="926" loading="lazy" decoding="async" />{toque && <i class="cz-toque" style={`left:${toque[0]}%;top:${toque[1]}%`}></i>}</div>
   {es && <figcaption data-es={es} data-en={en}>{es}</figcaption>}
 </figure>

@@ -31,9 +31,11 @@ const max = Math.max(...seg.map((r) => r.s));
 
   <Ficha c={C} year={year} />
 
-  <video class="cz-vid" src={link(`/${P}/app-recorrido.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por Lookap"></video>
+  <video class="cz-vid" src={link(`/${P}/app-hd.mp4`)} poster={link(`/${P}/app-hd.jpg`)} autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por Lookap"></video>
 
   <Investigacion c={C} comp={{ es: 'Ninguna reunía organización, combinaciones y una interfaz simple.', en: 'None brought together organization, combinations and a simple interface.' }} />
+
+  <video class="cz-vid" src={link(`/${P}/percha.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Una percha de madera en un perchero"></video>
 
   <section class="cz-dec cz-color" id="s-02">
     <div class="cz-w">
@@ -54,7 +56,7 @@ const max = Math.max(...seg.map((r) => r.s));
   <section class="cz-dec cz-soft cz-inv">
     <div class="cz-w">
       <div><h2 class="rise"><T es="Ahora se comparte desde cada sección" en="Now you can share from every section" /></h2><p class="cz-lead rise"><T es="Sumé el ícono de compartir en el ropero, los chats, las encuestas y el perfil." en="I added the share icon to the closet, chats, polls and profile." /></p></div>
-      <div class="cz-anillo"><Tel src={`${S}/social.webp`} alt="Publicación en Lookap con el ícono de compartir" /></div>
+      <Tel src={`${S}/social.webp`} alt="Publicación en Lookap con el ícono de compartir" toque={[90.5, 82.9]} />
     </div>
   </section>
 
@@ -63,19 +65,25 @@ const max = Math.max(...seg.map((r) => r.s));
   <section class="cz-s cz-dark">
     <div class="cz-w">
       <div class="cz-top"><h2 class="rise"><T es="De la foto al look compartido" en="From the photo to the shared look" /></h2><p class="cz-lead rise"><T es="El recorrido completo, con las pantallas del prototipo." en="The full journey, with the prototype screens." /></p></div>
-      <div class="cz-tels" style="--n:6">
-        <Tel src={`${S}/login.webp`} alt="Pantalla de ingreso" es="Ingresás" en="Log in" />
-        <Tel src={`${S}/camara.webp`} alt="Cámara" es="Sacás la foto" en="Take the photo" />
-        <Tel src={`${S}/corte.webp`} alt="Blazer recortado, sin fondo" es="Se recorta la prenda" en="It gets cut out" />
-        <Tel src={`${S}/tag.webp`} alt="Blazer negro con etiquetas" es="La etiquetás" en="Tag it" />
-        <Tel src={`${S}/combi.webp`} alt="Combinación Paseo por el parque" es="Armás el look" en="Build the look" />
-        <Tel src={`${S}/chats.webp`} alt="Lista de chats" es="Lo compartís" en="Share it" />
+      <div class="cz-tramos">
+        <div class="cz-tramo"><p><T es="Guardás cada prenda" en="Save each garment" /></p><div>
+          <Tel src={`${S}/camara.webp`} alt="Cámara" es="Sacás la foto" en="Take the photo" />
+          <Tel src={`${S}/corte.webp`} alt="Blazer recortado, sin fondo" es="Se recorta la prenda" en="It gets cut out" />
+          <Tel src={`${S}/tag.webp`} alt="Blazer negro con etiquetas" es="La etiquetás" en="Tag it" />
+        </div></div>
+        <div class="cz-tramo"><p><T es="Combinás lo que ya tenés" en="Combine what you already have" /></p><div>
+          <Tel src={`${S}/closet.webp`} alt="Ropero con blusas y polleras" es="Elegís del ropero" en="Pick from the closet" />
+          <Tel src={`${S}/combi.webp`} alt="Combinación Paseo por el parque: blusa roja, pollera de jean y sandalias" es="Armás el look" en="Build the look" />
+          <Tel src={`${S}/chats.webp`} alt="Lista de chats" es="Lo compartís" en="Share it" />
+        </div></div>
       </div>
     </div>
   </section>
 
+  <div class="cz-duo"><img src={link(`/${P}/ctx-armario.jpg`)} alt="Lookap en el celular, frente a un perchero con ropa" width="1125" height="1398" loading="lazy" decoding="async" /><img src={link(`/${P}/ctx-flatlay.jpg`)} alt="Lookap sobre la cama, entre un suéter, una camisa y un jean" width="1611" height="2000" loading="lazy" decoding="async" /></div>
+
   <section class="cz-marca cz-soft" id="s-04"><img class="rise" src={link(`/${P}/logo-lookap.svg`)} alt="Logo de Lookap" width="462" height="189" /></section>
-  <Paleta c={C} fuente="Roboto" partes={[5, 3, 2]} />
+  <Paleta c={C} partes={[5, 3, 2]} />
 
   <section class="cz-s cz-tint">
     <div class="cz-w">
@@ -96,12 +104,12 @@ const max = Math.max(...seg.map((r) => r.s));
     </div>
   </section>
 
-  <Proto be={get(C, 'links').items.find((l) => l.href.includes('behance'))} url={get(C, 'proto').url} title="Prototipo de Lookap en Figma" es="Sacá una foto, armá un look y compartilo." en="Take a photo, build a look and share it." />
+  <Proto url={get(C, 'proto').url} title="Prototipo de Lookap en Figma" />
 
   <Proceso c={C} id="s-06" pares={[
     { n: '90%', a: { es: 'Conectar con otros usuarios', en: 'Connect with other users' }, b: { es: 'Encuestas en historias', en: 'Polls in stories' } },
     { n: '80%', a: { es: 'Hacer combinaciones', en: 'Make combinations' }, b: { es: 'Combinaciones guardadas', en: 'Saved combinations' } },
-  ]}>
+  ]} mvp={[{ src: `${S}/tag.webp`, y: 34 }, { src: `${S}/combi.webp`, y: 35 }, { src: `${S}/chats.webp`, y: 42 }]}>
     <Fragment slot="fin">
       <article class="cz-caja cz-camino" style={`--n:${steps.items.length}`}><h3><T es={steps.es} en={steps.en} /></h3><ol>{steps.items.map((i, k) => <li style={`--k:${k}`}><T es={i.es} en={i.en} /></li>)}</ol></article>
       <article class="cz-caja cz-m7 cz-prue"><h3><T es="Pruebas" en="Testing" /></h3>

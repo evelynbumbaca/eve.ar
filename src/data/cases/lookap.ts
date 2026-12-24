@@ -288,7 +288,7 @@ export const lookap: CaseContent = {
       es: 'Logo, color y tipografía de la interfaz',
       en: 'Logo, color and interface typography',
       logo: `${P}/logo-lookap.png`,
-      icon: `${P}/icono-lookap.png`,
+      icon: `${P}/icono-lookap-alta.webp`,
       swatches: [
         { name: { es: 'Primario', en: 'Primary' }, tone: 'coral', hex: '#CE6C3F' },
         { name: { es: 'Secundario', en: 'Secondary' }, tone: 'cream', hex: '#FFF9ED' },
@@ -307,6 +307,8 @@ export const lookap: CaseContent = {
           { es: 'Título 2', en: 'Heading 2', size: 18, weight: 500 },
           { es: 'Título 3', en: 'Heading 3', size: 14, weight: 500 },
           { es: 'Botón', en: 'Button', size: 16, weight: 700 },
+          { es: 'Texto 1', en: 'Text 1', size: 14, weight: 400 },
+          { es: 'Texto 2', en: 'Text 2', size: 12, weight: 400 },
         ],
       },
     },

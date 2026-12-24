@@ -87,7 +87,7 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
         <svg viewBox="-2 -2 125.97 78.04" aria-hidden="true"><g fill="currentColor"><path d="M26.26,11.07c0,6.7-4.86,10.75-12.87,10.75H4.93v10H1.6V.27H13.39C21.4.27,26.26,4.32,26.26,11.07Zm-3.33,0c0-5-3.33-7.92-9.63-7.92H4.93V18.9H13.3C19.6,18.9,22.93,16,22.93,11.07Z"/><path d="M33.46.27h3.33V28.89H54.43v2.88h-21Z"/><path d="M86,13.9V31.77H82.73V22.5H62.93v9.27H59.69V13.9C59.69,4.68,64.91,0,72.83,0S86,4.68,86,13.9Zm-3.29,5.72v-6C82.73,6.43,79,3,72.83,3s-9.9,3.46-9.9,10.62v6Z"/><path d="M122,13V31.77h-3.33V13.09c0-6.75-3.55-10.12-9.4-10.12-6.08,0-9.9,3.46-9.9,10.89V31.77H96V.27H99.2V5.58C101.27,1.75,105,0,109.87,0,117.34,0,122,4.54,122,13Z"/><path d="M122,55V73.77h-3.33V55.09c0-6.75-3.55-10.12-9.4-10.12-6.08,0-9.9,3.46-9.9,10.89V73.77H96V42.27H99.2v5.31C101.27,43.75,105,42,109.87,42,117.34,42,122,46.54,122,55Z"/><path d="M73.31,44.81a13.21,13.21,0,0,1,0,26.42H16a13.21,13.21,0,1,1,0-26.42H73.31m0-2.81H16A16,16,0,0,0,0,58H0A16,16,0,0,0,16,74H73.31a16,16,0,0,0,16-16h0a16,16,0,0,0-16-16Z"/></g><circle class="bola" cx="72.9" cy="58" r="10.3"/></svg>
       </button>
   </section>
-  <Paleta c={C} fuente="Montserrat Alternates" partes={[4, 3, 2, 1]}><img class="cz-kit" src={link(`/${P}/ui-kit.jpg`)} alt="UI kit de PLANON: tarjetas de planes, plan musical y botones" width="2000" height="1250" loading="lazy" decoding="async" /></Paleta>
+  <Paleta c={C} partes={[4, 3, 2, 1]}><img class="cz-kit" src={link(`/${P}/ui-kit.jpg`)} alt="UI kit de PLANON: tarjetas de planes, plan musical y botones" width="2000" height="1250" loading="lazy" decoding="async" /></Paleta>
 
   <section class="cz-s cz-noche" id="s-04">
     <div class="cz-w">
@@ -96,13 +96,13 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
     </div>
   </section>
 
-  <Proto url={get(C, 'proto').url} title="Prototipo de PLANON en Figma" es="Mirá el clima y elegí un plan para hoy." en="Check the weather and pick a plan for today." />
+  <Proto url={get(C, 'proto').url} title="Prototipo de PLANON en Figma" />
 
   <Proceso c={C} id="s-06" pares={[
     { n: '100%', a: { es: 'Agregar plan al calendario', en: 'Add plan to calendar' }, b: { es: 'Quitar plan del calendario', en: 'Remove plan from calendar' } },
     { n: '70%', a: { es: 'Planes guardados', en: 'Saved plans' }, b: { es: 'Filtros de búsqueda', en: 'Search filters' } },
     { n: '60%', a: { es: 'Planes sugeridos del día', en: 'Suggested plans of the day' }, b: { es: 'Planes guardados', en: 'Saved plans' } },
-  ]}>
+  ]} mvp={[{ src: `${P}/home-hoy.jpg`, y: 100 }, { src: `${P}/home-dia.jpg`, y: 24 }, { src: `${P}/calendario-celu.webp`, y: 60 }]} junto>
     <article class="cz-caja cz-m5 cz-chat"><h3><T es="Entrevistas" en="Interviews" /></h3><div class="cz-globos">{preg.map((q) => <p><T es={q.es} en={q.en} /></p>)}<span class="cz-escribe" aria-hidden="true"><i></i><i></i><i></i></span></div></article>
     <Fragment slot="fin">
       <article class="cz-caja cz-sb"><h3>Storyboard</h3><div class="cz-story">{story.map((a, i) => <img src={link(`/${P}/story-${i + 1}.webp`)} alt={a} width={i % 3 ? 608 : 832} height="608" loading="lazy" decoding="async" />)}</div></article>
