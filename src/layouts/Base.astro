@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Topbar from '../components/Topbar.astro';
 import MenuOverlay from '../components/MenuOverlay.astro';
+import PageTransition from '../components/PageTransition.astro';
 import GlowLayer from '../components/GlowLayer.astro';
 import { ui } from '../i18n/ui';
 import { link } from '../lib/link';
@@ -49,12 +50,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      /* llegada tras una transición: la página nace tapada para que no parpadee (con red de seguridad) */
+      try {
+        if (sessionStorage.getItem('pt') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          sessionStorage.removeItem('pt');
+          document.documentElement.classList.add('pt-in');
+          setTimeout(function () { document.documentElement.classList.remove('pt-in'); }, 3000);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#top" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
     <GlowLayer />
     <Topbar />
     <MenuOverlay />
+    <PageTransition />
     <slot name="chrome" />
 
     <main id="top">
