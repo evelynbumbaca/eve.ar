@@ -1,12 +1,11 @@
 ---
 /* ============================================================
-   Testimonials — reseñas de clientes que VENDEN:
-   · Valoración agregada protagonista (5,0 + estrellas naranjas).
-   · Una frase gigante por vez (cambia sola, con enfoque), nav propia.
-   · Cierre con CTA directo al formulario de contacto.
+   Testimonials — reseñas de clientes.
+   · Una frase grande por vez, centrada; pasa sola y con flechas.
+   · Una estrella naranja como acento (no es un puntaje).
+   · Sin promedio ni cantidad de estrellas: solo se afirma lo que dijo cada cliente.
    CONTENIDO PLACEHOLDER: reemplazar por testimonios reales.
    ============================================================ */
-import { link } from '../lib/link';
 import T from './T.astro';
 
 const items = [
@@ -39,233 +38,154 @@ const items = [
 
 <section class="testi" id="testimonios" aria-label="Testimonios">
   <div class="wrap">
-    <div class="ts-head">
-      <p class="ts-kicker mono cap rise"><T es="Lo que dicen" en="What they say" /></p>
-      <div class="ts-score" role="img" aria-label="Valoración 5 de 5 estrellas" data-score>
-        <span class="ts-num" aria-hidden="true" data-count>5,0</span>
-        <span class="ts-score-right">
-          <span class="ts-stars big" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
-          <span class="ts-score-sub mono"><T es="Valoración de clientes · 2023–2025" en="Client rating · 2023–2025" /></span>
-        </span>
-      </div>
-    </div>
+    <p class="ts-kicker mono cap rise"><T es="Lo que dicen" en="What they say" /></p>
 
     <div class="ts-stage" data-ts>
+      <svg class="ts-star" data-ts-star viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z" fill="currentColor" /></svg>
+
+      <button type="button" class="ts-btn prev" data-ts-prev aria-label="Anterior · Previous">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+
       <div class="ts-slides">
         {items.map((t, i) => (
-          <figure class:list={['ts-slide', { 'is-on': i === 0 }]} data-ts-slide style={`--i:${i}`}>
+          <figure class:list={['ts-slide', { 'is-on': i === 0 }]} data-ts-slide>
             <blockquote class="ts-quote">
               <span data-es={`“${t.quote.es}”`} data-en={`“${t.quote.en}”`}>“{t.quote.es}”</span>
             </blockquote>
-            <figcaption class="ts-who mono">
-              <span class="ts-stars" aria-label="5 de 5 estrellas · 5 out of 5 stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
-              <span>{t.who} · <span data-es={t.role.es} data-en={t.role.en}>{t.role.es}</span></span>
+            <figcaption class="ts-who">
+              <b>{t.who}</b>
+              <span data-es={t.role.es} data-en={t.role.en}>{t.role.es}</span>
             </figcaption>
           </figure>
         ))}
       </div>
 
-      <div class="ts-nav" role="group" aria-label="Navegación de testimonios · Testimonials navigation">
-        <button type="button" class="ts-btn" data-ts-prev aria-label="Anterior · Previous">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </button>
-        <span class="ts-mid">
-          <p class="ts-count mono"><b data-ts-num>01</b> — {String(items.length).padStart(2, '0')}</p>
-          <span class="ts-bar" aria-hidden="true"><i data-ts-bar></i></span>
-        </span>
-        <button type="button" class="ts-btn" data-ts-next aria-label="Siguiente · Next">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </button>
+      <button type="button" class="ts-btn next" data-ts-next aria-label="Siguiente · Next">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+
+      <div class="ts-bars" role="group" aria-label="Reseñas · Reviews">
+        {items.map((t, i) => (
+          <button type="button" class="ts-bar" data-ts-bar aria-label={`Reseña de ${t.who}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>
+        ))}
       </div>
     </div>
-
-    <p class="ts-cta">
-      <T es="¿Tu marca es la próxima?" en="Is your brand next?" />
-      <a href={link('/contacto/')}>
-        <T es="Escribime" en="Write me" />
-      </a>
-    </p>
   </div>
 </section>
 
 <style>
-  .testi {
-    padding-block: var(--sp-sec);
-    border-top: 1px solid var(--line);
-  }
+  .testi { padding-block: var(--sp-sec); border-top: 1px solid var(--line); }
+  .ts-kicker { color: var(--ink-60); display: block; text-align: center; margin-bottom: 32px; }
 
-  /* ---------- cabecera: valoración protagonista ---------- */
-  .ts-head {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    gap: 16px; margin-bottom: clamp(20px, 3.4vh, 40px);
+  .ts-stage {
+    display: grid; align-items: center; justify-items: center;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    grid-template-areas: '. star .' 'prev slides next' '. bars .';
+    column-gap: clamp(16px, 4vw, 64px);
   }
-  .ts-kicker { color: var(--ink-45); display: block; }
-  .ts-score { display: inline-flex; align-items: center; gap: 16px; }
-  .ts-num { font-family: var(--serif); font-weight: 300; font-size: clamp(3rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.03em; }
-  .ts-score-right { display: grid; gap: 8px; text-align: left; } /* estrellas y texto arrancan en la misma línea */
-  .ts-stars { display: inline-flex; gap: 5px; color: var(--orange); font-size: 14px; letter-spacing: 0; line-height: 1; }
-  .ts-stars i, .ts-stars.big i { font-style: normal; display: inline-block; }
-  .ts-stars.big { font-size: clamp(15px, 1.6vw, 19px); gap: 6px; }
-  .ts-score-sub { color: var(--ink-45); font-size: 12px !important; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ts-star { grid-area: star; width: clamp(28px, 2.6vw, 38px); height: auto; color: var(--orange); margin-bottom: 24px; }
+  .ts-btn.prev { grid-area: prev; }
+  .ts-btn.next { grid-area: next; }
+  .ts-slides { grid-area: slides; display: grid; align-items: center; width: 100%; }
+  .ts-bars { grid-area: bars; }
 
-  /* ---------- una frase gigante por vez ---------- */
-  .ts-stage { position: relative; padding-block: clamp(8px, 2vh, 24px) 0; }
-  .ts-slides { position: relative; display: grid; min-height: clamp(260px, 38vh, 420px); align-items: center; }
-  .ts-slide { --d: 0s; grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(20px, 3.4vh, 36px); visibility: hidden; opacity: 0; }
+  /* ---------- la frase ---------- */
+  .ts-slide { grid-area: 1 / 1; margin: 0; display: grid; justify-items: center; text-align: center; gap: 32px; visibility: hidden; opacity: 0; }
   .ts-slide.is-on { visibility: visible; opacity: 1; }
   .ts-quote {
-    position: relative; max-width: 30ch; margin-inline: auto;
+    margin: 0; max-width: 25ch;
     font-family: var(--serif); font-weight: 300;
-    font-size: var(--fs-lead); line-height: 1.12; letter-spacing: -0.025em;
+    font-size: clamp(1.7rem, 3.4vw, 3.4rem); line-height: 1.14; letter-spacing: -0.03em;
     color: var(--ink); text-wrap: balance;
   }
-  .ts-who { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; color: var(--ink-45); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .ts-who { display: grid; gap: 4px; justify-items: center; font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-60); }
+  .ts-who b { font-weight: 500; font-size: var(--fs-body); color: var(--ink); }
 
-  .ts-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 36px); margin-top: clamp(24px, 4vh, 44px); }
-  .ts-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .ts-count { margin: 0; color: var(--ink-45); font-variant-numeric: tabular-nums; }
-  .ts-count b { color: var(--ink); font-weight: 500; }
-  .ts-bar { position: relative; display: block; width: clamp(90px, 14vw, 200px); height: 1px; background: var(--ink-18); overflow: hidden; }
-  .ts-bar i { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; transform: scaleX(var(--p, 0)); }
-  .ts-arrows { display: inline-flex; gap: 8px; }
+  /* ---------- navegación: una rayita por reseña, la actual se va llenando ---------- */
+  .ts-bars { display: flex; gap: 8px; margin-top: 24px; }
+  .ts-bar { width: clamp(36px, 4vw, 56px); height: 44px; padding: 0; border: 0; background: none; display: grid; align-items: center; cursor: pointer; }
+  .ts-bar::before, .ts-bar i { content: ''; grid-area: 1 / 1; height: 2px; border-radius: 2px; background: var(--ink-18); transition: background var(--dur-micro) var(--ease-quint); }
+  .ts-bar:hover::before { background: var(--ink-45); }
+  .ts-bar i { position: relative; background: var(--ink); transform-origin: left center; transform: scaleX(var(--p, 0)); }
   .ts-btn {
-    width: 44px; height: 44px; padding: 0; border: 1px solid var(--ink-35); border-radius: 50%;
-    display: grid; place-items: center; color: var(--ink);
+    width: 48px; height: 48px; padding: 0; border: 1px solid var(--ink-35); border-radius: 50%;
+    display: grid; place-items: center; color: var(--ink); cursor: pointer;
     transition: background var(--dur-micro) var(--ease-quint), color var(--dur-micro) var(--ease-quint), border-color var(--dur-micro) var(--ease-quint);
   }
   .ts-btn svg { display: block; }
-  .ts-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  @media (hover: hover) { .ts-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); } }
 
-
-  /* ---------- cierre con CTA ---------- */
-  .ts-cta {
-    margin-top: clamp(40px, 7vh, 72px); text-align: center;
-    font-family: var(--serif); font-weight: 300; font-size: var(--fs-q); letter-spacing: -0.01em; color: var(--ink-60);
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 8px 16px;
+  /* celu y tablet: la frase a todo el ancho y las flechas abajo, a los lados de las rayitas */
+  @media (max-width: 860px) {
+    .ts-kicker { margin-bottom: 24px; }
+    .ts-stage { grid-template-columns: 1fr auto 1fr; grid-template-areas: 'star star star' 'slides slides slides' 'prev bars next'; column-gap: 24px; }
+    .ts-star { margin-bottom: 16px; }
+    .ts-slide { gap: 24px; }
+    .ts-bars { margin-top: 0; }
+    .ts-bars, .ts-btn { margin-top: 32px; }
+    .ts-btn.prev { justify-self: end; }
+    .ts-btn.next { justify-self: start; }
   }
-  .ts-cta a { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: opacity var(--dur-micro) var(--ease-quint); }
-  .ts-cta a:hover { opacity: 0.65; }
-  .ts-cta a span { display: inline-block; transition: transform var(--dur-ui) var(--ease-out); }
-  .ts-cta a:hover span { transform: translateX(5px); }
 
   /* ---------- movimiento ---------- */
   @media (prefers-reduced-motion: no-preference) {
     /* la frase entra enfocándose y subiendo; la anterior se va hacia arriba, desenfocada */
-    .ts-slide { transition: opacity 0.7s var(--ease-out), visibility 0s 0.7s; }
+    .ts-slide { transition: opacity 0.5s var(--ease-out), visibility 0s 0.5s; }
     .ts-slide .ts-quote { transform: translateY(26px); filter: blur(10px); transition: transform 1s var(--ease-out), filter 0.8s var(--ease-out); }
     .ts-slide .ts-who { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out); }
-    .ts-slide.is-on { transition: opacity 0.6s var(--ease-out) 0.1s, visibility 0s; }
-    .ts-slide.is-on .ts-quote { transform: none; filter: none; transition-delay: calc(0.1s + var(--d)); }
-    .ts-slide.is-on .ts-who { opacity: 1; transform: none; transition-delay: calc(0.45s + var(--d)); }
+    .ts-slide.is-on { transition: opacity 0.6s var(--ease-out) 0.15s, visibility 0s; }
+    .ts-slide.is-on .ts-quote { transform: none; filter: none; transition-delay: 0.15s; }
+    .ts-slide.is-on .ts-who { opacity: 1; transform: none; transition-delay: 0.4s; }
     .ts-slide.is-out .ts-quote { transform: translateY(-22px); filter: blur(8px); }
-
-    /* estrellas: se encienden de a una cuando la frase aparece */
-    .ts-stars i { color: var(--ink-18); transform: translateY(6px) scale(0.5); }
-    .ts-slide.is-on .ts-stars i {
-      color: var(--orange); transform: none;
-      transition: color 0.3s var(--ease-quint), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-      transition-delay: calc(0.55s + var(--d) + var(--s) * 90ms);
-    }
-    .ts-score.in .ts-stars i { color: var(--orange); transform: none; transition: color 0.3s var(--ease-quint), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(0.35s + var(--s) * 110ms); }
-    .ts-stars i:nth-child(1) { --s: 0; } .ts-stars i:nth-child(2) { --s: 1; } .ts-stars i:nth-child(3) { --s: 2; }
-    .ts-stars i:nth-child(4) { --s: 3; } .ts-stars i:nth-child(5) { --s: 4; }
-
-    .ts-cta { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease-out) 0.2s, transform 0.7s var(--ease-out) 0.2s; }
-    .ts-cta.in { opacity: 1; transform: none; }
-  }
-  @media (max-width: 640px) {
-    .ts-slides { min-height: 0; }
-    .ts-stage { padding-top: 0; }
-    .ts-cta { margin-top: 40px; }
+    /* la estrella gira con rebote en cada cambio */
+    .ts-star { transform: rotate(calc(var(--turn, 0) * 72deg)); transition: transform 0.9s cubic-bezier(0.34, 1.7, 0.5, 1); }
   }
 </style>
 
 <script>
+  /* una reseña por vez: pasa sola cada 7 s; se frena con el mouse encima, y queda quieta cuando la persona elige con flechas, rayitas o deslizando */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const score = document.querySelector<HTMLElement>('[data-score]');
-  const cta = document.querySelector<HTMLElement>('.ts-cta');
-  const num = document.querySelector<HTMLElement>('.ts-num[data-count]');
-
-  /* ---------- 5,0 cuenta al aparecer ---------- */
-  if (!reduce && 'IntersectionObserver' in window) {
-    let raf = 0;
-    const count = () => {
-      if (!num) return;
-      cancelAnimationFrame(raf);
-      const t0 = performance.now(), D = 1300;
-      const tick = (now: number) => {
-        const p = Math.min(1, (now - t0) / D);
-        num.textContent = (5 * (1 - Math.pow(1 - p, 3))).toFixed(1).replace('.', ',');
-        if (p < 1) raf = requestAnimationFrame(tick);
-      };
-      num.textContent = '0,0';
-      raf = requestAnimationFrame(tick);
-    };
-    const watch = (el: HTMLElement | null, onIn?: () => void) => {
-      if (!el) return;
-      new IntersectionObserver((es) => es.forEach((e) => {
-        el.classList.toggle('in', e.isIntersecting);
-        if (e.isIntersecting) onIn?.();
-        else if (el === score && num) { cancelAnimationFrame(raf); num.textContent = '5,0'; }
-      }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }).observe(el);
-    };
-    watch(score, count); watch(cta);
-  } else {
-    score?.classList.add('in'); cta?.classList.add('in');
-  }
-
-  /* ---------- compu: las 3 se muestran juntas (aparecen escalonadas al entrar) · celu: una por vez, rota sola ---------- */
   const stage = document.querySelector<HTMLElement>('[data-ts]');
+  const star = document.querySelector<HTMLElement>('[data-ts-star]');
   const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-ts-slide]'));
-  const numEl = document.querySelector<HTMLElement>('[data-ts-num]');
-  const bar = document.querySelector<HTMLElement>('[data-ts-bar]');
+  const bars = Array.from(document.querySelectorAll<HTMLElement>('[data-ts-bar]'));
   if (stage && slides.length) {
-    const mq = { matches: false };               // siempre de a una, en compu, tablet y celu
     const N = slides.length, DUR = 7;
-    let cur = 0, elapsed = 0, hovering = false, visible = false, raf = 0, last = 0, outT = 0;
-    const setAll = (on: boolean) => slides.forEach((el) => { el.classList.toggle('is-on', on); el.classList.remove('is-out'); });
+    let cur = 0, elapsed = 0, turn = 0, auto = !reduce, hovering = false, visible = false, raf = 0, last = 0, outT = 0;
+    const paint = () => bars.forEach((b, k) => b.style.setProperty('--p', k !== cur ? '0' : auto ? Math.min(1, elapsed / DUR).toFixed(4) : '1'));
     const show = (i: number) => {
-      const prev = cur; cur = (i + N) % N; elapsed = 0;
-      slides.forEach((el, k) => {
-        el.classList.toggle('is-on', k === cur);
-        el.classList.toggle('is-out', k === prev && k !== cur);
-      });
-      clearTimeout(outT); outT = window.setTimeout(() => slides[prev]?.classList.remove('is-out'), 900);
-      if (numEl) numEl.textContent = String(cur + 1).padStart(2, '0');
-      bar?.style.setProperty('--p', '0');
+      const prev = cur, dir = i < cur ? -1 : 1; cur = (i + N) % N; elapsed = 0;
+      if (prev !== cur) {
+        slides.forEach((el, k) => { el.classList.toggle('is-on', k === cur); el.classList.toggle('is-out', k === prev); });
+        clearTimeout(outT); outT = window.setTimeout(() => slides[prev].classList.remove('is-out'), 900);
+        star?.style.setProperty('--turn', String((turn += dir)));
+      }
+      bars.forEach((b, k) => (k === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      paint();
     };
-    const applyMode = () => {
-      if (mq.matches) setAll(reduce || visible);        // compu: todas
-      else { setAll(false); slides[cur].classList.add('is-on'); }   // celu: la actual
-    };
+    const choose = (i: number) => { auto = false; show(i); };
     const frame = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      if (!mq.matches && !hovering && visible && !reduce) {
-        elapsed += dt;
-        bar?.style.setProperty('--p', Math.min(1, elapsed / DUR).toFixed(4));
-        if (elapsed >= DUR) show(cur + 1);
-      }
-      raf = requestAnimationFrame(frame);
+      if (!hovering) { elapsed += dt; if (elapsed >= DUR) show(cur + 1); else paint(); }
+      raf = auto && visible ? requestAnimationFrame(frame) : 0;
     };
-    new IntersectionObserver((es) => es.forEach((e) => {
-      visible = e.isIntersecting;
-      if (mq.matches && !reduce) setAll(visible);       // en compu entran al aparecer y se rearman al salir
-    }), { threshold: 0.2 }).observe(stage);
-    applyMode();
-    stage.addEventListener('pointerenter', () => { hovering = true; });
+    const run = () => { if (auto && visible && !document.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; run(); }), { threshold: 0.2 }).observe(stage);
+    document.addEventListener('visibilitychange', run);
+    stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
     stage.addEventListener('pointerleave', () => { hovering = false; });
     stage.addEventListener('focusin', () => { hovering = true; });
     stage.addEventListener('focusout', () => { hovering = false; });
-    document.querySelector('[data-ts-prev]')?.addEventListener('click', () => show(cur - 1));
-    document.querySelector('[data-ts-next]')?.addEventListener('click', () => show(cur + 1));
-    let x0 = 0;
-    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    document.querySelector('[data-ts-prev]')?.addEventListener('click', () => choose(cur - 1));
+    document.querySelector('[data-ts-next]')?.addEventListener('click', () => choose(cur + 1));
+    bars.forEach((b, k) => b.addEventListener('click', () => choose(k)));
+    let x0 = 0, y0 = 0;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     stage.addEventListener('touchend', (e) => {
-      if (mq.matches) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } });
-    last = performance.now(); raf = requestAnimationFrame(frame);
+    paint();
   }
 </script>
