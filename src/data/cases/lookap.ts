@@ -58,7 +58,7 @@ export const lookap: CaseContent = {
         { n: '5', es: 'personas en las pruebas', en: 'people in the tests' },
       ],
     },
-    { t: 'video', src: `${P}/app-en-uso.mp4`, nocap: true, es: 'App en uso', en: 'App in use' },
+    { t: 'video', src: `${P}/app-en-uso.mp4`, es: 'App en uso', en: 'App in use' },
     {
       t: 'deck',
       es: 'App en contexto',
@@ -389,7 +389,7 @@ export const lookap: CaseContent = {
       },
     },
 
-    { t: 'video', src: `${P}/app-en-uso.mp4`, nocap: true, es: 'App en uso', en: 'App in use' },
+    { t: 'video', src: `${P}/app-en-uso.mp4`, es: 'App en uso', en: 'App in use' },
     {
       t: 'links',
       items: [

@@ -41,7 +41,7 @@ export const magnolia: CaseContent = {
       ],
     },
 
-    { t: 'video', src: `${P}/presentacion.mp4`, poster: `${P}/presentacion-poster.jpg`, sound: true, nocap: true, es: 'Presentación de marca', en: 'Brand reveal' },
+    { t: 'video', src: `${P}/presentacion.mp4`, poster: `${P}/presentacion-poster.jpg`, sound: true, es: 'Presentación de marca', en: 'Brand reveal' },
 
     /* ---------- 01 · Identidad ---------- */
     { t: 'break', kind: 'img', src: `${P}/relieve.jpg`, alt: 'Logo de Magnolia impreso en relieve sobre papel texturado' },
