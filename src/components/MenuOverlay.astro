@@ -15,9 +15,8 @@ import { link } from '../lib/link';
   </nav>
 
   <div class="meta">
-    <span><T es="Buenos Aires — Argentina" en="Buenos Aires — Argentina" /></span>
+    <span><T es="Diseñadora multimedia & UX/UI" en="Multimedia & UX/UI designer" /></span>
     <span>{site.email}</span>
-    <span><T es="Diseño multimedia & UX/UI" en="Multimedia & UX/UI design" /></span>
   </div>
 </div>
 
@@ -63,6 +62,12 @@ import { link } from '../lib/link';
     transition: opacity 0.18s var(--ease), transform 0.6s var(--ease);
   }
   :global(body.menu-open) .overlay nav a { transform: translateY(0); }
+  /* celu: menú grande, ocupa el ancho (los títulos largos pasan a dos líneas) */
+  @media (max-width: 640px) {
+    .overlay nav { gap: 10px; }
+    .overlay nav a { font-size: clamp(42px, 13.2vw, 58px); line-height: 1.04; width: auto; max-width: 100%; opacity: 0.7; }
+    .overlay .meta { flex-direction: column; gap: 12px; }
+  }
   .overlay nav a:hover { opacity: 1; }
   .overlay nav .nav-tag {
     font-size: 12px;
