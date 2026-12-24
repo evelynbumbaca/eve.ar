@@ -23,7 +23,7 @@ const { project: p } = Astro.props;
       : <span class="card-alt ph" data-label={`${p.title} — detalle`} aria-hidden="true"></span>}
   </div>
   <div class="card-meta rise">
-    <h3>{p.title}</h3>
+    <h2>{p.title}</h2>
     <p class="card-disc">
       <span data-es={p.disc.es} data-en={p.disc.en}>{p.disc.es}</span>
       <span class="year">{p.year}</span>
@@ -63,7 +63,7 @@ const { project: p } = Astro.props;
   }
 
   .card-meta { padding-top: 13px; }
-  .card-meta h3 {
+  .card-meta h2 {
     font-family: var(--serif);
     font-weight: 400;
     font-size: var(--fs-q);

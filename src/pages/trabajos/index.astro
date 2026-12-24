@@ -6,7 +6,7 @@ import T from '../../components/T.astro';
 import { projects, filters } from '../../data/site';
 ---
 
-<Base title="Casos de estudio — EVE" description="Casos de estudio de Eve: identidad, editorial, UX/UI, packaging y dirección de arte.">
+<Base title="Casos de estudio — EVE" description="Casos de estudio de Eve, diseñadora multimedia y UX/UI en Buenos Aires: identidad de marca, editorial, producto digital, packaging y dirección de arte.">
   <article class="page trabajos">
     <div class="wrap">
       <h1 class="visually-hidden">Casos de estudio — EVE · Diseñadora Multimedia & UX/UI</h1>
@@ -52,10 +52,11 @@ import { projects, filters } from '../../data/site';
   .chip {
     font-family: var(--sans);
     font-size: var(--fs-body);
-    color: var(--ink-50);
+    min-height: 44px; padding: 0 4px;
+    color: var(--ink-60);
     transition: color var(--dur-micro) var(--ease-quint);
   }
-  .chip:hover { color: var(--ink-60); }
+  .chip:hover { color: var(--ink); }
   .chip.is-on { color: var(--ink); }
 
   /* ritmo de museo: piezas con aire */

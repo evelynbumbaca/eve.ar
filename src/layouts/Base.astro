@@ -17,6 +17,7 @@ const {
 } = Astro.props;
 
 const ogImage = new URL(link('/og.png'), Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -29,6 +30,7 @@ const ogImage = new URL(link('/og.png'), Astro.site).href;
     <meta name="theme-color" content="#faf9f5" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+    <link rel="canonical" href={canonical} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,6 +40,7 @@ const ogImage = new URL(link('/og.png'), Astro.site).href;
     />
 
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_AR" />
@@ -48,6 +51,7 @@ const ogImage = new URL(link('/og.png'), Astro.site).href;
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
+    <a class="skip-link" href="#top" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
     <GlowLayer />
     <Topbar />
     <MenuOverlay />

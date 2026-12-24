@@ -139,7 +139,7 @@ import T from './T.astro';
   .ff-chips label { cursor: pointer; }
   .ff-chips input { position: absolute; opacity: 0; pointer-events: none; }
   .ff-chips span {
-    display: inline-block; padding: 9px 16px; border: 1px solid var(--ink-18); border-radius: 40px;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--ink-18); border-radius: 40px;
     font-family: var(--sans); font-size: var(--fs-small); line-height: 1.2; color: var(--ink);
     transition: background var(--dur-micro) var(--ease-quint), color var(--dur-micro) var(--ease-quint), border-color var(--dur-micro) var(--ease-quint);
   }
@@ -176,6 +176,7 @@ import T from './T.astro';
   .foot-mail { font-family: var(--sans); font-size: var(--fs-small); letter-spacing: 0.02em; transition: opacity 0.2s var(--ease); }
   .foot-mail:hover { opacity: 0.55; }
   .foot-social { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-social a, .foot-mail { display: inline-flex; align-items: center; min-height: 44px; }
   .foot-social a {
     font-family: var(--sans);
     font-size: var(--fs-small);

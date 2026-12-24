@@ -93,3 +93,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 /* i18n: evita parpadeo al intercambiar idioma */
 [data-i18n] { transition: opacity 0.15s var(--ease); }
+
+/* Saltar al contenido: aparece solo al navegar con teclado */
+.skip-link {
+  position: fixed; top: 10px; left: 10px; z-index: 999;
+  padding: 12px 18px; border-radius: 40px; background: var(--ink); color: var(--paper);
+  font-family: var(--sans); font-size: var(--fs-small); text-decoration: none;
+  transform: translateY(-200%); transition: transform 0.2s var(--ease);
+}
+.skip-link:focus-visible { transform: translateY(0); outline: 2px solid var(--orange); outline-offset: 2px; }

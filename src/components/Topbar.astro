@@ -36,6 +36,9 @@ import LogoEve from './LogoEve.astro';
   .topbar a,
   .topbar button { pointer-events: auto; }
 
+  /* áreas de toque de 44px: el dibujo no cambia, solo crece la zona clickeable */
+  .wordmark, .lang, .burger { position: relative; }
+  .wordmark::after, .lang::after, .burger::after { content: ''; position: absolute; inset: -14px -10px; min-height: 44px; }
   .wordmark { color: #fff; /* difference -> legible sobre cualquier fondo */ }
   .wordmark span { display: block; }
   .wordmark :global(svg) { display: block; height: 15px; width: auto; }
