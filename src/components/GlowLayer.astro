@@ -77,7 +77,7 @@
     const frame = () => {
       const fw = freeD();
       let tx = mx, ty = my, tw = fw, th = tw, tr = tw / 2, tb = 40, to = vis ? 0.82 : 0;
-      let k = 0.16;
+      let k = 0.32; // la luz sigue al cursor casi sin demora
       let docked = false;
 
       if (dock && dock.isConnected) {
@@ -86,7 +86,7 @@
           docked = true;
           tx = rc.left + rc.width / 2;
           ty = rc.top + rc.height / 2;
-          k = 0.22; // viaje con destino: más ágil
+          k = 0.32; // viaje con destino: igual de ágil
           // FASE 1: la bola LLENA se contrae detrás del elemento según cercanía real
           const dist = Math.hypot(st.x - tx, st.y - ty);
           const D = Math.max(rc.width, rc.height) / 2 + 70;

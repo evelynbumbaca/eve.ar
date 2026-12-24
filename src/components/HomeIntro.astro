@@ -1,9 +1,13 @@
 ---
 /* ============================================================
    HomeIntro — portada del inicio.
-   · Logo grande al centro + trabajos sueltos alrededor (parallax
-     con el cursor). Con el scroll se juntan en una PILA y van
-     pasando de a uno; cada tarjeta es un link al caso.
+   · Logo grande al centro + trabajos girando en una ÓRBITA inclinada
+     alrededor (el eje sube hacia la derecha): de un lado pasan por
+     detrás de "eve" y del otro cruzan por delante, por debajo del logo.
+     Separación y velocidad parejas; los de atrás, más chicos y un poco
+     desenfocados. La pieza del frente se mueve (su loop o un paneo).
+     Con el scroll se juntan en una PILA y van pasando de a uno; cada
+     tarjeta es un link al caso. La pila reacciona a la velocidad.
    · Primer scroll: el logo grande se contrae y se difumina en su
      lugar; recién cuando desapareció aparece el del menú, y después
      la frase. Un gesto = un paso (también en la pila).
@@ -39,6 +43,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <span class="f-title">{p.title}</span>
             </span>
           )}
+        <span class="grain" aria-hidden="true"></span>
         <span class:list={['ccap', { 'on-photo': !!p.hero }]}>
           <span class="ccap-t">
             {p.hero && <b>{p.title}</b>}
@@ -117,14 +122,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
   }
   .statement {
-    position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding-inline: var(--pad);
+    position: absolute; inset: 0; z-index: 1000; display: grid; place-items: center; padding-inline: var(--pad);
     opacity: 0; pointer-events: none; will-change: transform, opacity;
   }
   .statement p {
     margin: 0; max-width: min(27ch, 88%); text-align: center; text-wrap: balance;
     font-family: var(--serif); font-weight: 300; font-size: clamp(1.2rem, 2.1vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; color: var(--ink);
   }
-  .center { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; }
+  .center { position: absolute; inset: 0; z-index: 500; display: grid; place-items: center; pointer-events: none; }
   .bn-name-slot { margin: 0; }
   .bn-name-slot :global(svg) {
     display: block; height: clamp(58px, 11.5vw, 184px); width: auto; color: var(--ink); overflow: visible;
@@ -136,7 +141,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: 4 / 5;
     margin: calc(var(--cw) * -0.625) 0 0 calc(var(--cw) * -0.5);
     display: block; overflow: hidden; border-radius: 4px; color: #fff; background: #e9e4d9;
-    will-change: transform, opacity;
+    will-change: transform, opacity, filter;
     box-shadow: 0 1px 2px rgba(22, 21, 15, 0.14), 0 22px 50px -16px rgba(22, 21, 15, 0.4);
   }
   .card video { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 0.45s var(--ease-out, ease); pointer-events: none; }
@@ -144,6 +149,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .card img, .card video { display: block; width: 100%; height: 100%; object-fit: cover; transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0) scale(var(--is, 1.08)); will-change: transform; }
   .card::after { content: ''; position: absolute; inset: 0; z-index: 2; background: var(--paper); opacity: var(--dim, 0); pointer-events: none; }
   .card:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+  /* la pieza del frente se mueve: paneo lento sobre la foto (si no tiene loop propio) + grano suave */
+  .grain {
+    position: absolute; inset: -20px; z-index: 2; pointer-events: none; opacity: 0; mix-blend-mode: overlay; transition: opacity 0.5s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .card img { transform-origin: var(--ox, 50%) var(--oy, 50%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .card.panning img { animation: kb var(--dur, 5.5s) cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    .card.panning .grain, .card.playing .grain { opacity: 0.2; animation: grain 0.6s steps(3) infinite; }
+    @keyframes kb { from { transform: scale(1.06) translate(0, 0); } to { transform: scale(var(--ks, 1.16)) translate(var(--kx, -3%), var(--ky, -2%)) rotate(var(--kr, 0deg)); } }
+    @keyframes grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-12px, 8px); } 66% { transform: translate(9px, -11px); } 100% { transform: translate(-5px, 4px); } }
+  }
 
   .ficha {
     position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: clamp(8px, 1.4vw, 16px);
@@ -164,7 +182,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   /* ---------- meta ---------- */
   .meta {
-    position: absolute; z-index: 61; color: var(--ink-60); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    position: absolute; z-index: 1001; color: var(--ink-60); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
     will-change: opacity; pointer-events: none;
   }
   .m-bl { left: var(--pad); bottom: clamp(18px, 3.4vh, 34px); max-width: 62vw; }
@@ -251,7 +269,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
      preload="none": no se descargan hasta que van a sonar. */
   const vids = cards.map((c) => c.querySelector<HTMLVideoElement>('video'));
   const vOn = cards.map(() => false);
-  let hoverIdx = -1, frontIdx = -1, stackOn = false;
+  let hoverIdx = -1, frontIdx = -1, stackOn = false, orbitIdx = -1;
   const touchOnly = !matchMedia('(hover: hover)').matches;
   const setVid = (i: number, on: boolean) => {
     const v = vids[i];
@@ -261,7 +279,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       v.preload = 'auto';
       const pr = v.play();
       const show = () => { if (vOn[i]) cards[i].classList.add('playing'); };
-      if (pr) pr.then(show).catch(() => { vOn[i] = false; }); else show();
+      if (pr) pr.then(show).catch(() => { vOn[i] = false; cards[i].classList.toggle('panning', i === orbitIdx || (stackOn && i === frontIdx)); }); else show();
     } else {
       cards[i].classList.remove('playing');
       v.pause();
@@ -269,7 +287,27 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   };
   /* solo con la pila armada (no en la escena suelta): la tarjeta de adelante, al pasar el mouse;
      en pantallas táctiles, la de adelante directamente */
-  const syncVids = () => vids.forEach((v, i) => { if (v) setVid(i, stackOn && i === frontIdx && (touchOnly || i === hoverIdx)); });
+  const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // la pieza del frente: en la órbita, la que pasa por delante; en la pila, la de adelante.
+  // Si tiene loop propio suena el video; si no, la foto hace un paneo lento.
+  const syncVids = () => cards.forEach((c, i) => {
+    const front = !noMotion && (i === orbitIdx || (stackOn && i === frontIdx));
+    if (vids[i]) setVid(i, !noMotion && (i === orbitIdx || (stackOn && i === frontIdx && (touchOnly || i === hoverIdx))));
+    c.classList.toggle('panning', front && !vOn[i]);
+  });
+  // cada tarjeta tiene su propio paneo
+  const moves = [
+    { kx: '-4%', ky: '-2%', ks: 1.16, kr: '0deg', ox: '30%', oy: '40%', dur: '5.5s' },
+    { kx: '3%', ky: '-3%', ks: 1.18, kr: '0.6deg', ox: '70%', oy: '35%', dur: '6s' },
+    { kx: '0%', ky: '-4%', ks: 1.2, kr: '-1deg', ox: '50%', oy: '60%', dur: '4.5s' },
+    { kx: '-3%', ky: '2%', ks: 1.14, kr: '0deg', ox: '45%', oy: '30%', dur: '6.5s' },
+    { kx: '4%', ky: '1%', ks: 1.17, kr: '0.8deg', ox: '60%', oy: '55%', dur: '5s' },
+    { kx: '-2%', ky: '3%', ks: 1.15, kr: '-0.5deg', ox: '40%', oy: '50%', dur: '6s' },
+  ];
+  cards.forEach((c, i) => {
+    const m = moves[i % moves.length];
+    (['kx', 'ky', 'ks', 'kr', 'ox', 'oy', 'dur'] as const).forEach((k) => c.style.setProperty('--' + k, String(m[k])));
+  });
   cards.forEach((c, i) => {
     if (!vids[i]) return;
     c.addEventListener('mouseenter', () => { hoverIdx = i; syncVids(); });
@@ -288,78 +326,61 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const GS = 1.15;                 // empiezan a juntarse (después de la frase)
     const GATHER = GS + 0.9, STEP = 0.75;
 
-    // posición suelta de cada pieza (fracción del escenario desde el centro), escala, giro y profundidad
-    const loose = [
-      { fx: -0.34, fy: -0.20, s: 0.40, rot: -4, depth: 0.35 },
-      { fx:  0.33, fy: -0.22, s: 0.44, rot:  3, depth: 0.80 },
-      { fx:  0.30, fy:  0.26, s: 0.36, rot: -2, depth: 1.25 },
-      { fx: -0.30, fy:  0.28, s: 0.36, rot:  5, depth: 0.60 },
-      { fx: -0.08, fy:  0.36, s: 0.30, rot: -6, depth: 1.00 },
-      { fx:  0.08, fy: -0.36, s: 0.30, rot:  4, depth: 0.50 },
-    ];
-
-    let W = 0, H = 0, ch = 0, lastNum = 0, exW = 0, exH = 0;
+    let W = 0, H = 0, ch = 0, cw = 320, lw = 300, lh = 110, lastNum = 0;
     const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const smooth = (t: number) => t * t * (3 - 2 * t);
     const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
     let opening = 0;                  // 0 = logo grande · 1 = logo en el menú y frase visible
     const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-    /* escena suelta: cada tarjeta parte de su lugar en `loose` y se separa de las demás y del logo
-       hasta que no se pisan (con aire entre medio). Se calcula al medir, no en cada cuadro. */
-    const loosePos: { x: number; y: number; s: number }[] = [];
-    const layLoose = () => {
-      const SAFE_TOP = 104, SAFE_BOT = 92, PAR = 34, GAP = 30;
-      const k = 0.82 * Math.min(1, Math.max(W * 0.55, 300) / ch, H * 0.62 / ch);
-      const P = cards.map((_, i) => { const L = loose[i % loose.length]; return { x: L.fx * W, y: L.fy * H, s: L.s * k }; });
-      const half = (p: { s: number }) => { const hh = p.s * ch / 2; return [hh * 0.8 + 8, hh + 8]; }; // +8: el giro
-      const clampP = (p: { x: number; y: number; s: number }) => {
-        const [hw, hh] = half(p);
-        const bx = W / 2 - hw - 12 - PAR, by0 = -H / 2 + SAFE_TOP + hh + PAR, by1 = H / 2 - SAFE_BOT - hh - PAR;
-        p.x = Math.max(-bx, Math.min(bx, p.x));
-        p.y = by0 > by1 ? (by0 + by1) / 2 : Math.max(by0, Math.min(by1, p.y));
+    /* ÓRBITA del inicio: los trabajos giran alrededor del logo con el eje inclinado (sube hacia la
+       derecha). La mitad de atrás pasa por detrás de "eve" y arriba; la de adelante cruza por delante,
+       por debajo del logo. Todos a la misma distancia entre sí y a la misma velocidad. */
+    const LOOP = 40;                            // segundos por vuelta
+    const SKEW = -10 * Math.PI / 180, PERSP = 2400;
+    const CROSS = 1.1;                          // cruza apenas por debajo del logo: borde de arriba de la tarjeta del frente, en mitades del alto del logo bajo su centro
+    let TILT = 14 * Math.PI / 180, ORB_R = 600, ORB_F = 1.3, ORB_BW = 120;
+    const ring = (i: number, spin: number) => {
+      const th = (i / N + spin) * Math.PI * 2;
+      const x = ORB_R * Math.cos(th), zr = ORB_R * Math.sin(th);      // zr > 0: hacia adelante
+      const y = zr * Math.sin(TILT), z = zr * Math.cos(TILT);         // la parte de atrás sube
+      const xs = x * Math.cos(SKEW) - y * Math.sin(SKEW);             // eje torcido
+      const ys = x * Math.sin(SKEW) + y * Math.cos(SKEW);
+      const back = Math.max(0, -Math.sin(th));
+      return { x: xs, y: ys, z, ry: -Math.cos(th) * 14, s: (ORB_BW / ORB_F) / cw * (1 - 0.15 * back), c: Math.sin(th), blur: back * 2.2 };
+    };
+    // inclinación: la justa para que la tarjeta del frente cruce por debajo del logo y lo tape poco
+    const fitOrbit = () => {
+      ORB_BW = Math.max(lw * 0.4, 110);                        // ancho de la del frente en pantalla: un poco menos de la mitad de "eve"
+      ORB_R = Math.min(W * 0.42, 620, H * 0.66, W / 2 - ORB_BW * 0.6);   // en celulares, que no se salgan de los costados
+      const half = ORB_BW * 1.25 / 2;                         // tarjetas 4:5
+      const want = lh / 2 * CROSS;
+      const topEdge = (t: number) => {
+        const f = PERSP / (PERSP - ORB_R * Math.cos(t));
+        return ORB_R * Math.sin(t) * Math.cos(SKEW) * f - half;
       };
-      const sgn = (v: number) => (v < 0 ? -1 : 1);
-      for (let it = 0; it < 400; it++) {
-        let moved = false;
-        for (let i = 0; i < P.length; i++) {
-          const a = P[i], [aw, ah] = half(a);
-          const ox = exW + aw - Math.abs(a.x), oy = exH + ah - Math.abs(a.y);
-          if (ox > 0 && oy > 0) { moved = true; if (ox < oy) a.x += sgn(a.x) * ox; else a.y += sgn(a.y) * oy; }
-          for (let j = i + 1; j < P.length; j++) {
-            const b = P[j], [bw, bh] = half(b), dx = b.x - a.x, dy = b.y - a.y;
-            const px = aw + bw + GAP - Math.abs(dx), py = ah + bh + GAP - Math.abs(dy);
-            if (px > 0 && py > 0) {
-              moved = true;
-              if (px < py) { a.x -= sgn(dx) * px / 2; b.x += sgn(dx) * px / 2; }
-              else { a.y -= sgn(dy) * py / 2; b.y += sgn(dy) * py / 2; }
-            }
-          }
-          clampP(a);
-        }
-        if (!moved) break;
-        if (it % 50 === 49) P.forEach((p) => { p.s *= 0.95; });   // si no entran, se achican un poco
-      }
-      P.forEach((p, i) => { loosePos[i] = p; });
+      let lo = 4 * Math.PI / 180, hi = 40 * Math.PI / 180;
+      for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2; if (topEdge(mid) < want) lo = mid; else hi = mid; }
+      TILT = (lo + hi) / 2;
+      ORB_F = PERSP / (PERSP - ORB_R * Math.cos(TILT));
     };
 
     const measure = () => {
       W = stage.clientWidth; H = stage.clientHeight;
       // tarjetas verticales (4:5): el alto manda, y nunca más anchas que la pantalla
       ch = Math.min(H * 0.72, W * 0.86 * 5 / 4, 620);
-      const cw = ch * 0.8;
+      cw = ch * 0.8;
       intro.style.setProperty('--cw', cw.toFixed(1) + 'px');
-      // zona libre alrededor del logo y de la frase (con aire), para que las tarjetas sueltas no los pisen
-      const sp = stmt ? stmt.querySelector('p') : null;
-      exW = Math.max(eve ? eve.offsetWidth : 0, sp ? sp.offsetWidth : 0) / 2 + 56;
-      exH = Math.max(eve ? eve.offsetHeight : 0, sp ? sp.offsetHeight : 0) / 2 + 56;
+      stage.style.perspective = PERSP + 'px';
+      stage.style.perspectiveOrigin = '50% 50%';
+      if (eve) { lw = eve.offsetWidth || lw; lh = eve.offsetHeight || lh; }
       // cada título se ajusta para ocupar todo el ancho (asoma siempre a los costados de la tarjeta)
       bigs.forEach((el) => {
         el.style.fontSize = '100px';
         const w100 = el.offsetWidth || 1;
         el.style.fontSize = Math.min((W * 1.02 / w100) * 100, H * 0.5).toFixed(1) + 'px';
       });
-      layLoose();
+      fitOrbit();
     };
 
     // Objetivos según el scroll (sin suavizar). El suavizado va en el tiempo (frame), así cada
@@ -372,7 +393,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     };
 
     // u = scroll en alturas de pantalla; gd = avance de la pila; q2 = tarjeta al frente; sx, sy = puntero (-1..1)
-    const render = (u: number, gd: number, q2: number, sx: number, sy: number) => {
+    // v = velocidad del scroll (pantallas por segundo); spin = vueltas de la órbita
+    const render = (u: number, gd: number, q2: number, sx: number, sy: number, v = 0, spin = 0) => {
+      const tilt = Math.max(-9, Math.min(9, v * 2.6));          // inclinación por velocidad
       const g = gd * gd * (3 - 2 * gd) * 0.35 + gd * 0.65;  // casi lineal: la respuesta la da el tiempo
       if (stmt) {                     // la frase entra cuando el logo ya se fue, y se va antes de que se junten
         const si = easeOut(clamp01((opening - 0.45) / 0.55)), so = smooth(clamp01((u - 0.95) / 0.3));
@@ -382,37 +405,41 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       const behind = Math.max(0, Math.min(4, N - 1 - q2));
       const front = ch * 0.0425 * behind - H * 0.015;      // la pila se recentra sola
 
+      let oi = -1;
       for (let i = 0; i < N; i++) {
-        const L = loose[i % loose.length];
         const r = i - q2;
         let X: number, Y: number, S: number, R: number, O: number, dim: number, cap: number;
         const w = clamp01(1 - Math.abs(r) * 2.2); // peso del proyecto que está al frente
         if (r >= 0) {            // en la pila: más atrás = más chica, más arriba, más velada
           X = -sx * r * 7; Y = front - r * ch * 0.13 - sy * r * 4;
-          S = Math.max(0.5, 1 - 0.09 * r); R = 0;
+          S = Math.max(0.5, 1 - 0.09 * r); R = tilt * 0.5 * clamp01(1 - r);
           O = 1 - clamp01(r - 3.6); dim = Math.min(0.55, r * 0.13); cap = clamp01(1 - r * 2.2);
         } else {                 // saliendo: cae hacia adelante y se va
           const t = -r, dir = i % 2 ? 1 : -1;      // pasa por delante de cámara, alternando lado
-          X = dir * t * W * 0.16; Y = front - t * H * 0.16; S = 1 + 0.55 * t; R = dir * t * 7;
+          X = dir * t * W * 0.16 + tilt * t * 6; Y = front - t * H * 0.16; S = 1 + 0.55 * t; R = dir * t * 7 + tilt * 1.2 * clamp01(t * 3);
           O = 1 - clamp01((t - 0.12) / 0.5); dim = 0; cap = 1 - clamp01(t * 2.4);
         }
-        // escena suelta: posición ya repartida sin superposiciones (layLoose)
-        const lp = loosePos[i] || { x: 0, y: 0, s: 0.3 };
-        const ls = lp.s, lx = lp.x, ly = lp.y;
-        const x = mix(lx - sx * L.depth * 30, X, g);
-        const y = mix(ly - sy * L.depth * 30, Y, g);
-        const s = mix(ls, S, g), rot = mix(L.rot, R, g), o = mix(1, O, g);
+        // órbita: al juntarse gira un poco más y se acomoda en el centro
+        const ob = ring(i, spin + g * 0.3);
+        const x = mix(ob.x - sx * 10, X, g);
+        const y = mix(ob.y, Y, g);
+        const z = mix(ob.z, 0, g), ry = mix(ob.ry, 0, g);
+        const s = mix(ob.s, S, g), rot = mix(0, R, g), o = mix(1, O, g), bl = ob.blur * (1 - g);
         const el = cards[i];
         const tx = sy * -7 * w * g, ty = sx * 9 * w * g;       // inclinación 3D con el cursor
-        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${ty.toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ry + ty).toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+        el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : '';   // las de atrás, un poco desenfocadas
+        if (g < 0.15 && ob.c > 0.97) oi = i;
         el.style.setProperty('--ix', (-sx * 22 * w * g + (r < 0 ? -r * 40 * (i % 2 ? 1 : -1) : 0)).toFixed(1) + 'px');
         el.style.setProperty('--iy', (-sy * 16 * w * g).toFixed(1) + 'px');
         el.style.setProperty('--is', (1.08 + 0.08 * (1 - w) * g + (r < 0 ? -r * 0.18 : 0)).toFixed(3));
         el.style.opacity = o.toFixed(3);
-        el.style.zIndex = String(50 - Math.round(r * 10));
+        // en la órbita, la mitad de adelante pasa por delante de "eve" (logo en 500) y la de atrás, por detrás
+        el.style.zIndex = String(g < 0.5 ? (ob.c > 0 ? 520 + Math.round(ob.c * 40) : 200 + Math.round(ob.c * 100)) : 700 - Math.round(r * 10));
         el.style.pointerEvents = o < 0.3 ? 'none' : 'auto';
-        el.style.setProperty('--dim', (dim * g).toFixed(3));
-        el.style.setProperty('--cap', (cap * clamp01((g - 0.7) / 0.3)).toFixed(3));
+        el.style.setProperty('--dim', mix((1 - ob.c) / 2 * 0.5, dim, g).toFixed(3));
+        const capRing = clamp01((ob.c - 0.9) / 0.1) * (1 - clamp01(g / 0.3));   // nombre de la que pasa por delante
+        el.style.setProperty('--cap', Math.max(capRing, cap * clamp01((g - 0.7) / 0.3)).toFixed(3));
       }
 
       // títulos gigantes: entran de un lado, cruzan por detrás de la tarjeta y salen por el otro
@@ -426,7 +453,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       if (countEl) countEl.style.opacity = clamp01((g - 0.7) / 0.3).toFixed(3);
       const fi = Math.round(q2), fr = g > 0.85 && Math.abs(fi - q2) < 0.3 ? fi : -1;
       const so = g > 0.85;
-      if (fr !== frontIdx || so !== stackOn) { frontIdx = fr; stackOn = so; syncVids(); }
+      if (fr !== frontIdx || so !== stackOn || oi !== orbitIdx) { frontIdx = fr; stackOn = so; orbitIdx = oi; syncVids(); }
       const n = Math.min(N, Math.round(q2) + 1);
       if (n !== lastNum && numEl) { lastNum = n; numEl.textContent = (n < 10 ? '0' : '') + n; }
     };
@@ -438,6 +465,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     } else {
       let mx = 0, my = 0, sx = 0, sy = 0, su = 0, gd = 0, qd = 0, raf = 0, running = false, last = 0;
       let op = 0, px = -1e5, py = -1e5;
+      let sv = 0, prevSu = 0, spin = 0, spinSpeed = 1, hovering = false;
       const OPEN_DUR = 0.85;                       // segundos que dura la apertura completa
       const openTarget = (u: number) => (u > 0.4 ? 1 : 0);
       const lsx = letters.map(() => 1), lcx: number[] = [], lcy: number[] = [];
@@ -498,8 +526,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         gd += (gatherTarget(u) - gd) * k(6, dt);
         qd += (cardTarget(u) - qd) * k(6.5, dt);
         sx += (mx - sx) * k(5, dt); sy += (my - sy) * k(5, dt);
+        sv += ((su - prevSu) / dt - sv) * k(11, dt); prevSu = su;   // velocidad del scroll
+        spinSpeed += ((hovering ? 0 : 1) - spinSpeed) * k(4, dt);  // con el mouse encima, la órbita se frena
+        const orbitOn = gd < 0.999 && !document.hidden;
+        if (orbitOn) spin += dt / LOOP * spinSpeed;
         renderOpen();
-        render(su, gd, qd, sx, sy);
+        render(su, gd, qd, sx, sy, sv, spin);
         paintLight(dt);
         // letras del logo: se estiran cerca del cursor (solo con puntero fino y el logo en reposo)
         let lettersMoving = false;
@@ -514,7 +546,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           });
         }
         const moving = Math.abs(ot - op) > 0.0005 || lettersMoving || lightBusy || Math.abs(u - su) > 0.0008 || Math.abs(gatherTarget(u) - gd) > 0.0008 || Math.abs(cardTarget(u) - qd) > 0.0008 ||
-                       Math.abs(mx - sx) > 0.002 || Math.abs(my - sy) > 0.002;
+                       Math.abs(mx - sx) > 0.002 || Math.abs(my - sy) > 0.002 || Math.abs(sv) > 0.01 || orbitOn;   // la órbita sigue girando mientras se ve
         if (moving) raf = requestAnimationFrame(frame); else running = false;
       };
       const kick = () => { if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -528,6 +560,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           kick();
         }, { passive: true });
         stage.addEventListener('pointerleave', () => { mx = 0; my = 0; px = py = -1e5; kick(); }, { passive: true });
+        cards.forEach((el) => {
+          el.addEventListener('pointerenter', () => { hovering = true; kick(); });
+          el.addEventListener('pointerleave', () => { hovering = false; kick(); });
+        });
       }
       /* ---------- pasador: un gesto = un paso ----------
          Paradas: arriba de todo, la frase de presentación y cada proyecto al frente. Dentro de esa zona,
@@ -648,7 +684,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); measureLetters(); kick(); }, 120); }, { passive: true });
       document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); running = false; } else kick(); });
       addEventListener('load', () => { measure(); measureLetters(); kick(); }, { once: true });
-      measure(); su = scrollU(); op = opening = openTarget(su); gd = gatherTarget(su); qd = cardTarget(su);
+      measure(); su = prevSu = scrollU(); op = opening = openTarget(su); gd = gatherTarget(su); qd = cardTarget(su);
       renderOpen(); render(su, gd, qd, 0, 0); measureLetters(); kick();
     }
   }
