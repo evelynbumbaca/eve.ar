@@ -42,6 +42,8 @@ import LogoEve from './LogoEve.astro';
   .wordmark { color: #fff; /* difference -> legible sobre cualquier fondo */ }
   .wordmark span { display: block; }
   .wordmark :global(svg) { display: block; height: 15px; width: auto; }
+  /* celu: el logo un poco más grande, a la par del menú */
+  @media (max-width: 640px) { .wordmark :global(svg) { height: 24px; } .topbar { align-items: center; } }
   /* en el home con morph, el wordmark aparece recién cuando el nombre grande "llega" */
   :global(html.morph-on) .wordmark span[data-name-target] { opacity: 0; }
 
