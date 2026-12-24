@@ -41,7 +41,7 @@ export const blackLounge: CaseContent = {
       ],
     },
 
-    { t: 'video', src: `${P}/presentacion.mp4`, poster: `${P}/presentacion-poster.jpg`, sound: true, es: 'Presentación de marca', en: 'Brand reveal' },
+    { t: 'video', src: `${P}/presentacion.mp4`, poster: `${P}/presentacion-poster.jpg`, sound: true, nocap: true, es: 'Presentación de marca', en: 'Brand reveal' },
 
     /* ---------- 01 · Identidad ---------- */
     { t: 'h', n: '01', es: 'Identidad', en: 'Identity' },
@@ -152,8 +152,8 @@ export const blackLounge: CaseContent = {
       es: 'Para la campaña, el lettering sale del logo y se pinta en grande sobre la pared: BLACK, flechas y trazos en rosa alrededor de la dueña del negocio, la misma energía de los afiches llevada a la fotografía.',
       en: 'For the campaign, the lettering breaks out of the logo and is painted large on the wall: BLACK, arrows and strokes in pink around the business owner, the same energy as the posters carried into photography.',
     },
-    { t: 'video', src: `${P}/frascos-neon.mp4`, poster: `${P}/frascos-neon.jpg`, es: 'Spot producto', en: 'Product spot' },
-    { t: 'video', src: `${P}/spray.mp4`, es: 'Spot producto · Lash Shampoo', en: 'Product spot · Lash Shampoo' },
+    { t: 'video', src: `${P}/frascos-neon.mp4`, poster: `${P}/frascos-neon.jpg`, nocap: true, es: 'Spot producto', en: 'Product spot' },
+    { t: 'video', src: `${P}/spray.mp4`, nocap: true, es: 'Spot producto · Lash Shampoo', en: 'Product spot · Lash Shampoo' },
     {
       t: 'gallery',
       es: 'Frascos de Lash Shampoo y Lash Oil',

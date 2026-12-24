@@ -21,8 +21,8 @@ export type Block =
   | { t: 'phones'; es: string; en: string; items: { src: string; alt: string }[] }
   | { t: 'shots'; es: string; en: string; items: { src: string; alt: string; card?: boolean; w: number }[] }
   | { t: 'lohi'; es: string; en: string; low: { src: string; alt: string }; high: { src: string; alt: string }; lowLabel: { es: string; en: string }; highLabel: { es: string; en: string } }
-  | { t: 'fig'; src: string; es: string; en: string; w?: 'wide' | 'narrow' | 'board' }
-  | { t: 'video'; src: string; es: string; en: string; poster?: string; sound?: boolean }
+  | { t: 'fig'; src: string; es: string; en: string; w?: 'wide' | 'narrow' | 'board'; nocap?: boolean }
+  | { t: 'video'; src: string; es: string; en: string; poster?: string; sound?: boolean; nocap?: boolean }
   | { t: 'clips'; es: string; en: string; items: { src: string; alt: string; r?: string }[] }
   | { t: 'gallery'; es: string; en: string; items: { src: string; alt: string }[]; w?: 'col' | 'grid'; r?: string }
   | { t: 'deck'; es: string; en: string; items: { src: string; alt: string; word: Bilingual }[] }

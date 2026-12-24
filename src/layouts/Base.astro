@@ -55,6 +55,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <GlowLayer />
     <Topbar />
     <MenuOverlay />
+    <slot name="chrome" />
 
     <main id="top">
       <slot />
