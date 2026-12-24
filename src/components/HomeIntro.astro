@@ -466,7 +466,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       let mx = 0, my = 0, sx = 0, sy = 0, su = 0, gd = 0, qd = 0, raf = 0, running = false, last = 0;
       let op = 0, px = -1e5, py = -1e5;
       let sv = 0, prevSu = 0, spin = 0, spinSpeed = 1, hovering = false;
-      const OPEN_DUR = 0.85;                       // segundos que dura la apertura completa
+      const OPEN_DUR = 0.65;                       // segundos que dura la apertura completa
       const openTarget = (u: number) => (u > 0.4 ? 1 : 0);
       const lsx = letters.map(() => 1), lcx: number[] = [], lcy: number[] = [];
 
@@ -522,9 +522,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         const ot = openTarget(u);
         op += Math.sign(ot - op) * Math.min(Math.abs(ot - op), dt / OPEN_DUR);
         opening = op;
-        su += (u - su) * k(9, dt);
-        gd += (gatherTarget(u) - gd) * k(6, dt);
-        qd += (cardTarget(u) - qd) * k(6.5, dt);
+        su += (u - su) * k(12, dt);
+        gd += (gatherTarget(u) - gd) * k(9, dt);
+        qd += (cardTarget(u) - qd) * k(9, dt);
         sx += (mx - sx) * k(5, dt); sy += (my - sy) * k(5, dt);
         sv += ((su - prevSu) / dt - sv) * k(11, dt); prevSu = su;   // velocidad del scroll
         spinSpeed += ((hovering ? 0 : 1) - spinSpeed) * k(4, dt);  // con el mouse encima, la órbita se frena
