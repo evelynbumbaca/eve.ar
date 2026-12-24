@@ -14,7 +14,7 @@ import T from './T.astro';
     <div class="foot-cta">
       <p class="foot-kicker mono cap rise"><T es="Contacto" en="Contact" /></p>
       <p class="foot-line rise rise-delay-1">
-        <T es="Contame el proyecto que tenés en mente." en="Tell me about the project on your mind." />
+        <T es="Empecemos un proyecto juntos." en="Let's start a project together." />
       </p>
       <p class="foot-sub rise rise-delay-2">
         <T
@@ -22,28 +22,54 @@ import T from './T.astro';
           en="Identity, editorial, user experience, interface design, packaging, animated video or something entirely new — every project starts with a good conversation."
         />
       </p>
+      <div class="foot-split">
       <form class="foot-form rise rise-delay-3" id="foot-form" data-foot-form data-email={site.email} data-form-key={site.formKey} novalidate>
-        <div class="ff-row">
-          <div class="ff-field">
-            <label for="ff-name"><T es="Nombre" en="Name" /></label>
-            <input id="ff-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required />
-          </div>
-          <div class="ff-field">
-            <label for="ff-email">Email</label>
-            <input id="ff-email" name="email" type="email" autocomplete="email" placeholder="tu@mail.com" required />
-          </div>
+        <div class="ff-q">
+          <label class="ff-label" for="ff-name"><span class="ff-n mono">01</span><T es="¿Cómo te llamás?" en="What's your name?" /></label>
+          <input id="ff-name" name="name" type="text" autocomplete="name" placeholder="Nombre y apellido" required />
         </div>
-        <div class="ff-field">
-          <label for="ff-msg"><T es="Mensaje" en="Message" /></label>
-          <textarea id="ff-msg" name="message" rows="5" placeholder="Contame qué tenés en mente: qué es, para cuándo, y todo lo que sume." required></textarea>
+        <div class="ff-q">
+          <label class="ff-label" for="ff-email"><span class="ff-n mono">02</span><T es="¿A qué mail te respondo?" en="What's your email?" /></label>
+          <input id="ff-email" name="email" type="email" autocomplete="email" placeholder="tu@mail.com" required />
         </div>
+        <fieldset class="ff-q">
+          <legend class="ff-label"><span class="ff-n mono">03</span><T es="¿Qué necesitás?" en="What do you need?" /></legend>
+          <div class="ff-chips">
+            <label><input type="radio" name="need" value="Pack Esencial" /><span><T es="Pack Esencial" en="Essential pack" /></span></label>
+            <label><input type="radio" name="need" value="Pack Profesional" /><span><T es="Pack Profesional" en="Professional pack" /></span></label>
+            <label><input type="radio" name="need" value="Pack Corporativa" /><span><T es="Pack Corporativa" en="Corporate pack" /></span></label>
+            <label><input type="radio" name="need" value="Auditoría de identidad visual" /><span><T es="Auditoría de identidad" en="Identity audit" /></span></label>
+            <label><input type="radio" name="need" value="Algo a medida" /><span><T es="Algo a medida" en="Something custom" /></span></label>
+            <label><input type="radio" name="need" value="Todavía no lo sé" /><span><T es="Todavía no lo sé" en="Not sure yet" /></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="ff-q">
+          <legend class="ff-label"><span class="ff-n mono">04</span><T es="¿Para cuándo?" en="When do you need it?" /></legend>
+          <div class="ff-chips">
+            <label><input type="radio" name="when" value="Lo antes posible" /><span><T es="Lo antes posible" en="As soon as possible" /></span></label>
+            <label><input type="radio" name="when" value="En 1 o 2 meses" /><span><T es="En 1 o 2 meses" en="In 1–2 months" /></span></label>
+            <label><input type="radio" name="when" value="Más adelante" /><span><T es="Más adelante" en="Later on" /></span></label>
+          </div>
+        </fieldset>
+        <div class="ff-q">
+          <label class="ff-label" for="ff-msg"><span class="ff-n mono">05</span><T es="Contame el proyecto" en="Tell me about the project" /></label>
+          <textarea id="ff-msg" name="message" rows="3" placeholder="De qué se trata, referencias y todo lo que sume." required></textarea>
+        </div>
+        <input class="ff-bot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="ff-foot">
-          <p class="ff-note" data-ff-note aria-live="polite"></p>
           <button class="ff-send" type="submit" data-glow-dock>
             <T es="Enviar mensaje" en="Send message" />
           </button>
+          <p class="ff-note" data-ff-note aria-live="polite"></p>
         </div>
       </form>
+
+      <aside class="foot-direct rise rise-delay-3">
+        <p class="fd-label mono cap"><T es="Contacto directo" en="Direct contact" /></p>
+        <a class="fd-link" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="fd-link" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </aside>
+      </div>
     </div>
 
     <div class="foot-grid">
@@ -96,70 +122,51 @@ import T from './T.astro';
     color: var(--ink-80);
     max-width: 56ch;
   }
-  /* formulario directo: tarjeta contenida, campos delimitados */
-  .foot-form {
-    max-width: 680px;
-    margin-top: clamp(28px, 4.5vh, 48px);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: clamp(20px, 2.6vw, 36px);
-    /* translúcido: deja pasar el halo de la luz detrás del botón */
-    background: color-mix(in srgb, #ffffff 55%, transparent);
+  /* formulario por pasos: preguntas numeradas, grandes y sin cajas (estilo editorial) */
+  .foot-split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); margin-top: clamp(32px, 5vh, 56px); align-items: start; }
+  .foot-form { max-width: 860px; }
+  .ff-q { border: 0; border-top: 1px solid var(--line); padding: clamp(18px, 2.6vh, 28px) 0 clamp(20px, 3vh, 32px); margin: 0; min-width: 0; transition: opacity 0.35s var(--ease); }
+  .foot-form:focus-within .ff-q:not(:focus-within) { opacity: 0.45; }
+  .ff-label { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); padding: 0; font-family: var(--sans); font-size: var(--fs-q); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+  .ff-q legend { float: left; width: 100%; }
+  .ff-q legend + .ff-chips { clear: both; }
+  .ff-n { color: var(--ink-35); font-size: 11px; letter-spacing: 0.08em; min-width: 2ch; }
+  .ff-q input[type='text'], .ff-q input[type='email'], .ff-q textarea {
+    display: block; width: 100%; margin-top: 14px; padding: 6px 0 10px calc(2ch + clamp(14px, 2vw, 28px));
+    background: transparent; border: 0; border-bottom: 1px solid var(--ink-18); border-radius: 0;
+    font-family: var(--sans); font-size: var(--fs-q); line-height: 1.35; color: var(--ink);
+    transition: border-color var(--dur-micro) var(--ease-quint);
   }
+  .ff-q input::placeholder, .ff-q textarea::placeholder { color: var(--ink-35); }
+  .ff-q input:focus, .ff-q textarea:focus { outline: none; border-bottom-color: var(--orange); }
+  .ff-q textarea { resize: vertical; min-height: 4.2em; }
+  .ff-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0 calc(2ch + clamp(14px, 2vw, 28px)); }
+  .ff-chips label { cursor: pointer; }
+  .ff-chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .ff-chips span {
+    display: inline-block; padding: 10px 18px; border: 1px solid var(--ink-18); border-radius: 40px;
+    font-family: var(--sans); font-size: var(--fs-body); line-height: 1.2; color: var(--ink);
+    transition: background var(--dur-micro) var(--ease-quint), color var(--dur-micro) var(--ease-quint), border-color var(--dur-micro) var(--ease-quint);
+  }
+  .ff-chips label:hover span { border-color: var(--ink); }
+  .ff-chips input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .ff-chips input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .ff-bot { position: absolute; left: -9999px; opacity: 0; }
 
-  .ff-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(14px, 1.8vw, 24px); }
-  .ff-field { margin-bottom: clamp(14px, 2.2vh, 22px); }
-  .ff-field label {
-    display: block;
-    font-family: var(--sans);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-60);
-    margin-bottom: 8px;
-  }
-  .ff-field input,
-  .ff-field textarea {
-    width: 100%;
-    background: #fff;
-    border: 1px solid var(--ink-18);
-    border-radius: 5px;
-    padding: 12px 14px;
-    font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.45;
-    color: var(--ink);
-    transition: border-color var(--dur-micro) var(--ease-quint), box-shadow var(--dur-micro) var(--ease-quint);
-  }
-  .ff-field input::placeholder,
-  .ff-field textarea::placeholder { color: var(--ink-35); }
-  .ff-field input:focus,
-  .ff-field textarea:focus {
-    outline: none;
-    border-color: var(--ink);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--orange) 18%, transparent);
-  }
-  .ff-field textarea { resize: vertical; }
-
-  .ff-foot {
-    display: flex; flex-wrap: wrap-reverse; align-items: center;
-    justify-content: space-between; gap: 12px 20px;
-    margin-top: 4px;
-  }
+  .ff-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border-top: 1px solid var(--line); padding-top: clamp(22px, 3.4vh, 34px); }
   .ff-send {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 13px 30px;
-    border-radius: 40px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--sans);
-    font-size: 14px;
-    letter-spacing: 0.02em;
+    display: inline-flex; align-items: center; padding: 15px 36px; border-radius: 40px;
+    background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0.01em;
     transition: opacity var(--dur-micro) var(--ease-quint);
   }
   .ff-send:hover { opacity: 0.85; }
   .ff-send[disabled] { opacity: 0.5; cursor: default; }
   .ff-note { font-size: var(--fs-small); color: var(--ink-60); min-height: 1em; }
+
+  .foot-direct { display: grid; gap: 10px; align-content: start; padding-top: clamp(18px, 2.6vh, 28px); border-top: 1px solid var(--line); }
+  .fd-label { color: var(--ink-45); margin-bottom: 8px; }
+  .fd-link { font-family: var(--sans); font-size: var(--fs-q); line-height: 1.3; color: var(--ink); width: fit-content; transition: opacity 0.2s var(--ease); overflow-wrap: anywhere; }
+  .fd-link:hover { opacity: 0.55; }
 
   .foot-grid {
     display: flex;
@@ -197,8 +204,13 @@ import T from './T.astro';
     color: var(--ink-35);
   }
 
+  @media (max-width: 860px) {
+    .foot-split { grid-template-columns: 1fr; }
+    .foot-direct { order: -1; border-top: 0; padding-top: 0; }
+  }
   @media (max-width: 560px) {
-    .ff-row { grid-template-columns: 1fr; gap: 0; }
+    .ff-q input[type='text'], .ff-q input[type='email'], .ff-q textarea { padding-left: 0; }
+    .ff-chips { margin-left: 0; }
   }
 </style>
 
@@ -226,12 +238,16 @@ import T from './T.astro';
       const name = (data.get('name') || '').toString().trim();
       const from = (data.get('email') || '').toString().trim();
       const msg = (data.get('message') || '').toString().trim();
+      const need = (data.get('need') || '').toString();
+      const when = (data.get('when') || '').toString();
+      const full = `${msg}\n\nQué necesita: ${need || '—'}\nPara cuándo: ${when || '—'}`;
       const note = form.querySelector<HTMLElement>('[data-ff-note]');
       const send = form.querySelector<HTMLButtonElement>('.ff-send');
       const say = (t: string) => { if (note) note.textContent = t; };
 
-      if (!name || !from || !msg) {
-        say('Completá todos los campos · Please fill in all fields');
+      if (data.get('botcheck')) return;
+      if (!name || !/^\S+@\S+\.\S+$/.test(from) || !msg) {
+        say('Completá nombre, mail y proyecto · Please fill in name, email and project');
         return;
       }
 
@@ -248,7 +264,9 @@ import T from './T.astro';
               subject: `Proyecto — ${name}`,
               name,
               email: from,
-              message: msg,
+              message: full,
+              need,
+              when,
             }),
           });
           const out = await res.json();
@@ -268,7 +286,7 @@ import T from './T.astro';
 
       const email = form.dataset.email || '';
       const subject = encodeURIComponent(`Proyecto — ${name}`);
-      const body = encodeURIComponent(`${msg}\n\n— ${name} (${from})`);
+      const body = encodeURIComponent(`${full}\n\n— ${name} (${from})`);
       location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       say('Abriendo tu cliente de correo… · Opening your email client…');
     });
