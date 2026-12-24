@@ -115,7 +115,7 @@
 /* onboarding deslizable: un solo celular */
 .cz-carr { position: relative; width: min(100%, 270px); }
 /* mismo fondo que la sección de arriba: no suma otro margen; abajo, lugar para los puntos */
-.cz-onb > .cz-w { padding: 0 0 calc(var(--sec) + 56px); }
+.cz .cz-onb > .cz-w { padding: 0 0 calc(var(--sec) + 56px); }
 .cz-pista { display: flex; height: 100%; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); }
 .cz-pista img { flex: 0 0 100%; min-width: 0; }
 /* fuera del flujo, para que el texto se centre con el celular y no con los puntos */

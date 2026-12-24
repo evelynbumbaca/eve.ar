@@ -46,7 +46,7 @@ const max = Math.max(...seg.map((r) => r.s));
 
   <section class="cz-dec cz-wine" id="s-03">
     <div class="cz-w">
-      <div><h2 class="rise"><T es="Compartir el look fue la tarea más difícil" en="Sharing the look was the hardest task" /></h2><p class="cz-lead rise"><T es="Probé el prototipo con cinco personas. Solo 1 de 5 la completó sin dudas, 3 la completaron a medias y 1 no pudo hacerla." en="I tested the prototype with five people. Only 1 of 5 completed it cleanly, 3 completed it partly and 1 couldn’t do it." /></p></div>
+      <div><h2 class="rise"><T es="Compartir el look fue la tarea más difícil" en="Sharing the look was the hardest task" /></h2><p class="cz-lead rise"><T es="En la prueba del prototipo con cinco personas, solo 1 la completó sin dudas, 3 la completaron a medias y 1 no pudo hacerla." en="In the prototype test with five people, only 1 completed it without hesitation, 3 completed it partially and 1 could not do it." /></p></div>
       <div class="cz-seg rise">
         {seg.map((r) => <div class:list={[{ hot: r.s === max }]}><p><T es={r.task.es} en={r.task.en} /><span>{r.time}</span></p><i style={`width:${(r.s / max) * 100}%`}></i></div>)}
       </div>
@@ -55,7 +55,7 @@ const max = Math.max(...seg.map((r) => r.s));
 
   <section class="cz-dec cz-soft cz-inv">
     <div class="cz-w">
-      <div><h2 class="rise"><T es="Ahora se comparte desde cada sección" en="Now you can share from every section" /></h2><p class="cz-lead rise"><T es="Sumé el ícono de compartir en el ropero, los chats, las encuestas y el perfil." en="I added the share icon to the closet, chats, polls and profile." /></p></div>
+      <div><h2 class="rise"><T es="Ahora se comparte desde cada sección" en="Now you can share from every section" /></h2><p class="cz-lead rise"><T es="El ícono de compartir está en el ropero, los chats, las encuestas y el perfil." en="The share icon is in the closet, the chats, the polls and the profile." /></p></div>
       <Tel src={`${S}/social.webp`} alt="Publicación en Lookap con el ícono de compartir" toque={[90.5, 82.9]} />
     </div>
   </section>
@@ -88,7 +88,7 @@ const max = Math.max(...seg.map((r) => r.s));
   <section class="cz-s cz-tint">
     <div class="cz-w">
       <h2 class="rise"><T es="Prototipo" en="Prototype" /></h2>
-      <p class="cz-lead rise"><T es="Fui subiendo la fidelidad de a poco. Esta es la pantalla de ingreso en cada etapa, del boceto en papel al prototipo con la identidad aplicada." en="I raised the fidelity step by step. This is the login screen at each stage, from the paper sketch to the prototype with the identity applied." /></p>
+      <p class="cz-lead rise"><T es="La pantalla de ingreso en cada etapa, del boceto en papel al prototipo con la identidad aplicada." en="The sign-in screen at each stage, from the paper sketch to the prototype with the identity applied." /></p>
       <ol class="cz-etapas">
         {fid.items.map((f, k) => (
           <li class="cz-etapa">

@@ -383,7 +383,7 @@ export const lookap: CaseContent = {
         en: 'rated sharing the look with friends “so-so”. Taking the photo, combining and opening the profile were easy.',
       },
       changed: {
-        title: { es: 'Lo que cambié', en: 'What I changed' },
+        title: { es: 'Qué cambió', en: 'What changed' },
         items: [
           { from: { es: 'Sacar la foto', en: 'Taking the photo' }, to: { es: 'pasó al centro de la tab bar, por ser la función principal.', en: 'moved to the center of the tab bar, as the main function.' } },
           { from: { es: 'Compartir', en: 'Sharing' }, to: { es: 'sumó su ícono en cada sección del ropero, los chats, las encuestas y el perfil.', en: 'got its icon in every closet section, the chats, the polls and the profile.' } },
