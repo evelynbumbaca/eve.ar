@@ -64,9 +64,9 @@ const { cta = true, big = false } = Astro.props;
   .site-foot.big { padding-top: clamp(44px, 8vh, 96px); }
   /* fuera del home: sin raya arriba; el título queda centrado entre el contenido y la fila de datos */
   .site-foot:not(.big) { border-top: 0; margin-top: 0; padding-top: 0; }
-  /* raya corta y centrada: separa el contenido del cierre sin cortar la página de lado a lado */
+  /* raya larga y centrada, sin llegar a los bordes: separa el contenido del cierre */
   .site-foot:not(.big)::before {
-    content: ''; display: block; width: 64px; height: 1px; background: var(--ink-18);
+    content: ''; display: block; width: min(60%, 760px); height: 1px; background: var(--ink-18);
     margin: clamp(30px, 4.75vh, 55px) auto;
   }
   .site-foot.nocta { padding-top: clamp(40px, 7vh, 80px); }
