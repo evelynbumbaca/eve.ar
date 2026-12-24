@@ -63,7 +63,14 @@ const { cta = true, big = false } = Astro.props;
   }
   .site-foot.big { padding-top: clamp(44px, 8vh, 96px); }
   /* fuera del home: sin raya arriba; el título queda centrado entre el contenido y la fila de datos */
-  .site-foot:not(.big) { border-top: 0; margin-top: 0; padding-top: clamp(60px, 9.5vh, 110px); }
+  .site-foot:not(.big) { border-top: 0; margin-top: 0; padding-top: 0; }
+  /* raya corta y centrada: separa el contenido del cierre sin cortar la página de lado a lado */
+  .site-foot:not(.big)::before {
+    content: ''; display: block; width: 64px; height: 1px; background: var(--ink-18);
+    margin: clamp(30px, 4.75vh, 55px) auto;
+  }
+  .site-foot.nocta { padding-top: clamp(40px, 7vh, 80px); }
+  .site-foot.nocta::before { display: none; }
 
   .foot-cta {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -83,6 +90,10 @@ const { cta = true, big = false } = Astro.props;
     letter-spacing: 0.01em; transition: opacity var(--dur-micro) var(--ease-quint);
   }
   .foot-btn:hover { opacity: 0.85; }
+  @media (max-width: 560px) {
+    .foot-cta:not(.big) { flex-direction: column; align-items: stretch; }
+    .foot-cta:not(.big) .foot-btn { justify-content: center; width: 100%; }
+  }
   /* fuera del home no hay raya larga en el medio: no interrumpe */
   .site-foot:not(.big) .foot-grid { border-top: 0; padding-top: 0; }
   .foot-grid {
