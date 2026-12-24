@@ -173,6 +173,11 @@ const items = [
     .ts-cta { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease-out) 0.2s, transform 0.7s var(--ease-out) 0.2s; }
     .ts-cta.in { opacity: 1; transform: none; }
   }
+  @media (max-width: 640px) {
+    .ts-slides { min-height: 0; }
+    .ts-stage { padding-top: 0; }
+    .ts-cta { margin-top: 40px; }
+  }
 </style>
 
 <script>

@@ -1518,4 +1518,11 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
     .lk-cn { font-size: var(--t-sm); line-height: 1.25; }
     .lk-b.palette .lk-tag { left: 10px; }
   }
+  /* celu: el título de sección se separa sin dejar media pantalla vacía */
+  @media (max-width: 640px) {
+    .k-h { margin-top: 88px; }
+    .c-meta { margin-top: 48px; }
+    .c-intro { margin-top: 48px; }
+    .k-subhead { margin-top: 48px; }
+  }
 </style>

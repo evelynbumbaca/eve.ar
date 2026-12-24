@@ -69,3 +69,19 @@
   --z-overlay: 55;
   --z-chrome: 60;
 }
+
+/* tablet: las medidas en vh crecen de más en pantallas altas */
+@media (max-width: 1024px) {
+  :root { --sp-page: 104px; }
+}
+/* celu: menos aire arriba y entre secciones */
+@media (max-width: 640px) {
+  :root {
+    --section: 64px;
+    --sp-sec: 56px;
+    --sp-page: clamp(64px, 9svh, 84px);   /* misma altura a la que aterriza "Packs" desde el menú */
+    --sp-break: 64px;
+    --sp-block: 48px;
+    --sp-near: 32px;
+  }
+}
