@@ -147,7 +147,8 @@
 .cz-franja .cz-tel { width: min(100%, 250px); transition: scale 0.8s var(--ease-out); }
 .cz .cz-franja figcaption { font-size: var(--t-title); margin-bottom: 22px; }
 @media (hover: hover) and (min-width: 861px) { .cz-franja:hover { flex-grow: 1.55; } }
-.cz-agenda { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); align-items: center; }
+.cz-agenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); align-items: center; }
+.cz .cz-agenda .cz-tel { width: 100%; min-width: 0; max-width: none; margin: 0; }
 .cz-form { width: 100%; height: auto; display: block; box-sizing: border-box; padding: 5% 4% 6%; background: #fff; border-radius: 24px; box-shadow: 0 0 0 clamp(4px, 0.42vw, 7px) #14130f, 0 34px 60px -24px rgba(0, 0, 0, 0.42); }
 
 .cz-foto { height: 76svh; background-size: cover; background-position: 50% 45%; }
