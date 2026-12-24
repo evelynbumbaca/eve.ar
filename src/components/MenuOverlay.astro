@@ -66,7 +66,6 @@ import { link } from '../lib/link';
   @media (max-width: 640px) {
     .overlay nav { gap: 10px; }
     .overlay nav a { font-size: clamp(42px, 13.2vw, 58px); line-height: 1.04; width: auto; max-width: 100%; opacity: 0.7; }
-    .overlay .meta { flex-direction: column; gap: 12px; }
   }
   .overlay nav a:hover { opacity: 1; }
   .overlay nav .nav-tag {
@@ -99,4 +98,8 @@ import { link } from '../lib/link';
     padding-top: 20px;
   }
   :global(body.menu-open) .overlay .meta { opacity: 0.7; }
+  /* celu: las dos líneas del pie van juntas en una fila; si el celu es muy angosto, la segunda pasa abajo */
+  @media (max-width: 640px) {
+    .overlay .meta { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; font-size: 12px; letter-spacing: 0; }
+  }
 </style>
