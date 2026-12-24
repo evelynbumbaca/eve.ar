@@ -781,10 +781,25 @@ const navItems = (Nuevo ? NAV[P.id] : blocks.filter((b) => b.t === 'h')) as { t:
         var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
         var ind = nav.querySelector('.k-ind'), last = -2;
         var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-        function onScroll() {
+        /* la guía aparece al scrollear (o al acercar el mouse al borde) y se va sola */
+        var pasado = false, reloj = 0, borde = false;
+        function esconder() {
+          if (borde || nav.matches(':hover') || nav.querySelector(':focus-visible')) { reloj = setTimeout(esconder, 600); return; }
+          nav.classList.remove('show');
+        }
+        function mostrar() {
+          if (!pasado) return;
+          nav.classList.add('show');
+          clearTimeout(reloj); reloj = setTimeout(esconder, 1100);
+        }
+        window.addEventListener('mousemove', function (e) { borde = e.clientX < 44; if (borde) mostrar(); }, { passive: true });
+        nav.addEventListener('focusin', mostrar);
+        function onScroll(ev) {
           var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
           if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-          nav.classList.toggle('show', y > (hero ? hero.offsetHeight - 90 : 400));
+          pasado = y > (hero ? hero.offsetHeight - 90 : 400);
+          if (!pasado) nav.classList.remove('show');
+          else if (ev) mostrar();
           var cur = -1;
           secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.4) cur = i; });
           links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });

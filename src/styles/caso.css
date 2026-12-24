@@ -50,8 +50,20 @@
 /* presentación */
 .cz-ficha { align-items: end; }
 .cz .cz-ficha > p { font-size: clamp(1.6rem, 2.9vw, 3.1rem); line-height: 1.12; letter-spacing: -0.03em; max-width: none; }
-.cz-ficha dl { display: grid; gap: 14px; justify-items: start; }
-.cz-ficha dt { color: var(--ink-60); font-size: 0.9375rem; }
+/* resumen: datos y problema / objetivo / solución en cajas de línea negra */
+.cz-datos { display: grid; grid-template-columns: 1.1fr 1fr 0.6fr 1.5fr 1.3fr; border: 1px solid var(--ink); }
+.cz-datos > div { padding: clamp(16px, 1.5vw, 26px); }
+.cz-datos > div + div { border-left: 1px solid var(--ink); }
+.cz-datos dt { color: var(--ink-60); font-size: 0.9375rem; margin-bottom: 8px; }
+.cz-datos dd { font-size: 1.0625rem; line-height: 1.42; text-wrap: pretty; }
+.cz-res .cz-ficha { margin: var(--cab) 0; }
+.cz-acc { display: grid; gap: 18px; justify-items: start; }
+.cz-acc .cz-btn { margin: 0; }
+.cz-cajas { row-gap: 16px; }
+.cz-cajas > div { border: 1px solid var(--ink); padding: clamp(22px, 2vw, 36px); }
+.cz .cz-cajas h2 { display: flex; align-items: center; gap: 10px; font-size: clamp(1.25rem, 1.45vw, 1.6rem); line-height: 1.2; letter-spacing: -0.015em; }
+.cz-cajas h2::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.cz-cajas p { margin-top: clamp(14px, 1.3vw, 22px); }
 .cz-2, .cz-3 { row-gap: 40px; }
 .cz-3 > div > h3 + p { margin-top: 14px; max-width: 42ch; }
 .cz-cap > span { display: block; }
@@ -256,6 +268,11 @@
 }
 @media (max-width: 760px) {
   /* celu: 2 columnas; los textos ocupan las dos */
+  .cz-datos { grid-template-columns: 1fr 1fr; }
+  .cz-datos > div + div { border-left: 0; }
+  .cz-datos > div:nth-child(even) { border-left: 1px solid var(--ink); }
+  .cz-datos > div:nth-child(n + 3) { border-top: 1px solid var(--ink); }
+  .cz-datos > div:last-child { grid-column: 1 / -1; }
   :is(.cz-top, .cz-ficha, .cz-2, .cz-3, .cz-gap > div, .cz-dec > .cz-w, .cz-ty, .cz-fila, .cz-fila .cz-2, .cz-fila .cz-3) { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   :is(.cz-top, .cz-ficha, .cz-2, .cz-3, .cz-gap > div, .cz-dec > .cz-w, .cz-ty, .cz-fila) > :nth-child(n) { grid-column: 1; grid-row: auto; }
   .cz-dec > .cz-w > .cz-seg:last-child, .cz-inv > .cz-w > .cz-agenda:last-child { grid-column: 1; }
