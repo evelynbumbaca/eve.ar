@@ -478,6 +478,12 @@ const wa = (p: { fullName: string }) => `${site.whatsapp}?text=${encodeURICompon
     transition: background var(--dur-micro) var(--ease-quint), color var(--dur-micro) var(--ease-quint);
   }
   .pkc-btn:hover { background: var(--ink); color: var(--paper); }
+  /* celu: los botones ocupan todo el ancho de su caja */
+  @media (max-width: 640px) {
+    .pk-ctas { display: block; }
+    .pk-wa { width: 100%; }
+    .pkc-btn { width: 100%; justify-content: center; }
+  }
 
   @media (max-width: 900px) {
     .pk-grid { grid-template-columns: 1fr; max-width: 520px; }
