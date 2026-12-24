@@ -54,18 +54,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </a>
     ))}
 
-    <div class="statement" data-statement>
-      <p data-es="Diseñadora multimedia & UX/UI especializada en motion. Diseño identidades y experiencias con intención, claridad y carácter."
-         data-en="Multimedia & UX/UI designer specialized in motion. I design identities and experiences with intent, clarity and character."
-      >Diseñadora multimedia &amp; UX/UI especializada en motion. Diseño identidades y experiencias con intención, claridad y carácter.</p>
-    </div>
-
     <div class="center">
       <h1 class="bn-name-slot" aria-label="eve" data-eve><LogoEve /></h1>
     </div>
 
-    <p class="meta m-bl mono" data-intro-role data-es="Diseñadora multimedia & UX/UI · motion" data-en="Multimedia & UX/UI designer · motion">Diseñadora multimedia &amp; UX/UI · motion</p>
-    <p class="meta m-bl m-count mono" data-intro-count><span data-es="Caso de estudio" data-en="Case study">Caso de estudio</span> <b data-intro-num>01</b> — {String(works.length).padStart(2, '0')}</p>
+    <p class="meta m-bl mono" data-intro-role data-es="Diseñadora multimedia y UX/UI — Branding & motion graphics" data-en="Multimedia & UX/UI designer — Branding & motion graphics">Diseñadora multimedia y UX/UI — Branding &amp; motion graphics</p>
+    <p class="meta m-br m-count mono" data-intro-count><span data-es="Caso de estudio" data-en="Case study">Caso de estudio</span> <b data-intro-num>01</b> — {String(works.length).padStart(2, '0')}</p>
   </div>
 </section>
 
@@ -102,7 +96,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <style>
   /* altura del tramo: llegada (1 pantalla) + 0,75 por trabajo + colchón */
-  .intro { position: relative; height: calc((var(--n) * 0.75 + 2.35) * 100svh); --cw: 320px; }
+  .intro { position: relative; height: calc((var(--n) * 0.75 + 1.8) * 100svh); --cw: 320px; }
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
   .bigs { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -138,8 +132,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   /* ---------- tarjetas ---------- */
   .card {
-    position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: 4 / 5;
-    margin: calc(var(--cw) * -0.625) 0 0 calc(var(--cw) * -0.5);
+    position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: 4 / 3;
+    margin: calc(var(--cw) * -0.375) 0 0 calc(var(--cw) * -0.5);
     display: block; overflow: hidden; border-radius: 4px; color: #fff; background: #e9e4d9;
     will-change: transform, opacity, filter;
     box-shadow: 0 1px 2px rgba(22, 21, 15, 0.14), 0 22px 50px -16px rgba(22, 21, 15, 0.4);
@@ -185,7 +179,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     position: absolute; z-index: 1001; color: var(--ink-60); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
     will-change: opacity; pointer-events: none;
   }
-  .m-bl { left: var(--pad); bottom: clamp(18px, 3.4vh, 34px); max-width: 62vw; }
+  .m-bl { left: var(--pad); bottom: clamp(18px, 3.4vh, 34px); max-width: 64vw; }
+  .m-br { right: var(--pad); bottom: clamp(18px, 3.4vh, 34px); text-align: right; }
+  @media (max-width: 640px) {
+    .m-bl { max-width: calc(100vw - var(--pad) * 2); line-height: 1.5; }
+    .m-br { left: var(--pad); right: auto; text-align: left; bottom: calc(clamp(18px, 3.4vh, 34px) + 3.6em); }
+  }
   .m-count { opacity: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
   .m-count b { font-weight: 500; }
   @media (prefers-reduced-motion: no-preference) {
@@ -323,7 +322,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const N = cards.length;
-    const GS = 1.15;                 // empiezan a juntarse (después de la frase)
+    const GS = 0.6;                  // empiezan a juntarse (apenas el logo pasa al menú)
     const GATHER = GS + 0.9, STEP = 0.75;
 
     let W = 0, H = 0, ch = 0, cw = 320, lw = 300, lh = 110, lastNum = 0;
@@ -351,9 +350,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     };
     // inclinación: la justa para que la tarjeta del frente cruce por debajo del logo y lo tape poco
     const fitOrbit = () => {
-      ORB_BW = Math.max(lw * 0.4, 110);                        // ancho de la del frente en pantalla: un poco menos de la mitad de "eve"
-      ORB_R = Math.min(W * 0.42, 620, H * 0.66, W / 2 - ORB_BW * 0.6);   // en celulares, que no se salgan de los costados
-      const half = ORB_BW * 1.25 / 2;                         // tarjetas 4:5
+      const small = W < 640;
+      ORB_BW = small ? Math.max(lw * 0.3, 78) : Math.max(lw * 0.46, 120);   // en celu, más chicas                        // ancho de la del frente en pantalla: un poco menos de la mitad de "eve"
+      ORB_R = Math.min(W * 0.42, 620, H * 0.66, W / 2 - ORB_BW * (small ? 0.5 : 0.6));   // en celulares, que no se salgan de los costados
+      const half = ORB_BW * 0.75 / 2;                         // tarjetas 4:3
       const want = lh / 2 * CROSS;
       const topEdge = (t: number) => {
         const f = PERSP / (PERSP - ORB_R * Math.cos(t));
@@ -367,9 +367,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     const measure = () => {
       W = stage.clientWidth; H = stage.clientHeight;
-      // tarjetas verticales (4:5): el alto manda, y nunca más anchas que la pantalla
-      ch = Math.min(H * 0.72, W * 0.86 * 5 / 4, 620);
-      cw = ch * 0.8;
+      // tarjetas horizontales (4:3): nunca más anchas que la pantalla ni más altas que el 60 %
+      cw = Math.min(W * 0.88, 860, H * 0.6 * 4 / 3);
+      ch = cw * 0.75;
       intro.style.setProperty('--cw', cw.toFixed(1) + 'px');
       stage.style.perspective = PERSP + 'px';
       stage.style.perspectiveOrigin = '50% 50%';
@@ -449,7 +449,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         el.style.opacity = (clamp01(1 - a * 1.15) * 0.92 * clamp01((g - 0.6) / 0.4)).toFixed(3);
         el.style.transform = `translate(calc(-50% + ${(r * W * 0.62 - sx * 24).toFixed(1)}px), -50%)`;
       }
-      if (roleEl) roleEl.style.opacity = (1 - clamp01(opening / 0.3)).toFixed(3);
+      if (roleEl) roleEl.style.opacity = '1';
       if (countEl) countEl.style.opacity = clamp01((g - 0.7) / 0.3).toFixed(3);
       const fi = Math.round(q2), fr = g > 0.85 && Math.abs(fi - q2) < 0.3 ? fi : -1;
       const so = g > 0.85;
@@ -569,7 +569,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
          Paradas: arriba de todo, la frase de presentación y cada proyecto al frente. Dentro de esa zona,
          cada gesto (rueda, trackpad, deslizar, teclado) salta a la parada siguiente; la
          animación la hace el suavizado en el tiempo. En los extremos, el scroll sigue normal. */
-      const STMT_REST = 0.82;
       const ZONE_LO = 0;
       const uMax = () => intro.offsetHeight / (H || 1) - 1;
       // parada final: la página sube lo justo para que la fila de abajo quede a la vista
@@ -578,7 +577,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         const bottom = footEl.getBoundingClientRect().bottom + scrollY;
         return Math.max(uMax() + 0.05, (bottom - 0.94 * H - intro.offsetTop) / (H || 1));
       };
-      const rests = () => [0, STMT_REST, ...cards.map((_, i) => GATHER + (i + 0.02) * STEP), afterRest()];
+      const rests = () => [0, ...cards.map((_, i) => GATHER + (i + 0.02) * STEP), afterRest()];
       const inZone = (u: number) => u >= ZONE_LO && u <= afterRest() + 0.05;
       const nextRest = (u: number, dir: number) => {
         const r = rests(), eps = 0.02;
