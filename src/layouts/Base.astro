@@ -3,8 +3,7 @@ import '../styles/global.css';
 import Topbar from '../components/Topbar.astro';
 import MenuOverlay from '../components/MenuOverlay.astro';
 import PageTransition from '../components/PageTransition.astro';
-import GlowLayer from '../components/GlowLayer.astro';
-import CardMotion from '../components/CardMotion.astro';
+import HoverMotion from '../components/HoverMotion.astro';
 import { ui } from '../i18n/ui';
 import { link } from '../lib/link';
 
@@ -64,8 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   </head>
   <body>
     <a class="skip-link" href="#top" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
-    <GlowLayer />
-    <CardMotion />
+    <HoverMotion />
     <Topbar />
     <MenuOverlay />
     <PageTransition />

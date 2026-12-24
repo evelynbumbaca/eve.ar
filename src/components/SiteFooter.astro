@@ -23,7 +23,7 @@ const { cta = true, big = false } = Astro.props;
         {big ? (
           <div class="foot-form-wrap"><ContactForm /></div>
         ) : (
-          <a class="foot-btn rise rise-delay-1" href={link('/contacto/')} data-glow-dock>
+          <a class="foot-btn rise rise-delay-1" href={link('/contacto/')} data-btn>
             <T es="Contame tu proyecto" en="Tell me about your project" />
           </a>
         )}
@@ -87,9 +87,8 @@ const { cta = true, big = false } = Astro.props;
   .foot-btn {
     display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border-radius: 40px;
     background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: var(--fs-body);
-    letter-spacing: 0.01em; transition: opacity var(--dur-micro) var(--ease-quint);
+    letter-spacing: 0.01em;
   }
-  .foot-btn:hover { opacity: 0.85; }
   @media (max-width: 560px) {
     .foot-cta:not(.big) { flex-direction: column; align-items: stretch; }
     .foot-cta:not(.big) .foot-btn { justify-content: center; width: 100%; }

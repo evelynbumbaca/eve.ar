@@ -13,7 +13,9 @@
     transform: translateY(120vh);
     transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1);
     pointer-events: none; will-change: transform;
+    visibility: hidden; /* en reposo no existe: así no aparece al hacer una captura de toda la página */
   }
+  .pt.cover, .pt.lift, html.pt-in .pt { visibility: visible; }
   .pt.cover { transform: translateY(-10vh); pointer-events: auto; }
   .pt.lift { transform: translateY(-125vh); }
   /* la página nueva nace tapada (sin animar) hasta que el script la destapa */

@@ -13,7 +13,7 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Hola Eve! Quiero arranca
 <aside class="fcta" data-fcta aria-label="Invitación a contratar">
   <p class="fc-q"><T es="¿Arrancamos tu proyecto?" en="Shall we start your project?" /></p>
   <a class="fc-packs mono" href="#packs" data-fc-packs><T es="Ver packs" en="See packs" /></a>
-  <a class="fc-btn" href={wa} target="_blank" rel="noopener noreferrer" data-glow-dock>
+  <a class="fc-btn" href={wa} target="_blank" rel="noopener noreferrer" data-btn>
     <T es="Escribime" en="Write me" />
   </a>
   <button class="fc-x" type="button" aria-label="Cerrar · Close" data-fc-close>✕</button>
@@ -42,9 +42,7 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Hola Eve! Quiero arranca
   .fc-btn {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 999px;
     background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase;
-    transition: background var(--dur-micro) var(--ease-quint);
   }
-  .fc-btn:hover { background: var(--orange); }
   .fc-x { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-45); font-size: 12px; transition: color var(--dur-micro) var(--ease-quint), background var(--dur-micro) var(--ease-quint); }
   .fc-x:hover { color: var(--ink); background: var(--ink-06); }
 

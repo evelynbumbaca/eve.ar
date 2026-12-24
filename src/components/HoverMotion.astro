@@ -1,0 +1,109 @@
+---
+/* ============================================================
+   HoverMotion — respuesta al mouse de TODA la web (solo compu).
+   · Botones [data-btn]: se llenan de color desde el punto por donde entra
+     el mouse, y se corren unos px hacia él. Colores: --fill / --fill-ink.
+   · Fotos (IMG): se inclinan apenas hacia el cursor; en las tarjetas, la
+     imagen de adentro se corre al revés (profundidad).
+   · Cajas con texto (BOX): se levantan unos px. Los packs lo hacen por CSS.
+   La portada y la galería de los casos ya tienen su propio movimiento.
+   En táctil o con "reducir movimiento" no hay movimiento, solo el cambio de color.
+   ============================================================ */
+---
+
+<style is:global>
+  [data-btn][data-btn] {
+    position: relative; overflow: hidden; isolation: isolate;
+    translate: var(--tx, 0px) var(--ty, 0px);
+    transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), opacity 0.45s var(--ease-out),
+      transform 0.55s var(--ease-out), translate 0.5s cubic-bezier(0.34, 1.5, 0.5, 1), scale 0.3s var(--ease-out);
+  }
+  /* el círculo de color que crece desde el cursor, por detrás del texto */
+  [data-btn]::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    left: var(--bx, 50%); top: var(--by, 50%); width: var(--bd, 640px); aspect-ratio: 1; border-radius: 50%;
+    background: var(--fill, var(--orange)); transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.6s var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-btn][data-btn]:not([disabled]):hover { color: var(--fill-ink, #fff) !important; }
+    [data-btn]:not([disabled]):hover::before { transform: translate(-50%, -50%) scale(1); }
+  }
+  [data-btn][data-btn]:focus-visible { color: var(--fill-ink, #fff) !important; }
+  [data-btn]:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
+  [data-btn]:not([disabled]):active { scale: 0.97; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-btn][data-btn], [data-btn]::before { transition: none; }
+    [data-btn]:not([disabled]):active { scale: none; }
+  }
+
+  .mo-tilt { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .mo-deep > * { translate: var(--px, 0px) var(--py, 0px); scale: var(--zoom, 1); }
+</style>
+
+<script>
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    /* ---------- botones ---------- */
+    document.querySelectorAll<HTMLElement>('[data-btn]').forEach((b) => {
+      const spot = (e: PointerEvent) => {
+        const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        b.style.setProperty('--bx', `${x.toFixed(0)}px`); b.style.setProperty('--by', `${y.toFixed(0)}px`);
+        b.style.setProperty('--bd', `${(Math.hypot(r.width, r.height) * 2.1).toFixed(0)}px`);
+      };
+      b.addEventListener('pointerenter', spot);
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty('--tx', `${(((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(1)}px`);
+        b.style.setProperty('--ty', `${(((e.clientY - r.top) / r.height - 0.5) * 6).toFixed(1)}px`);
+      }, { passive: true });
+      b.addEventListener('pointerleave', (e) => { spot(e); b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
+    });
+
+    /* ---------- cajas ---------- */
+    const DEEP = '.card-frame, .portrait, .product-frame';                       // fotos con profundidad
+    const IMG = `${DEEP}, .case .frame`;                                          // fotos que se inclinan
+    const BOX = '.case :is(.k-pe, .k-stat, .k-fbox, .k-facts, .lk-panel, .lk-card, .lk-sc, .lk-b)'; // cajas con texto
+    const SHIFT = 7, ZOOM = 0.05, LIFT = 5;
+    type S = { x: number; y: number; z: number; tx: number; ty: number; tz: number; box: boolean; deep: boolean; max: number };
+    const live = new Map<HTMLElement, S>();
+    let raf = 0;
+    const VARS = ['--rx', '--ry', '--px', '--py', '--zoom'];
+    const frame = () => {
+      live.forEach((s, el) => {
+        s.x += (s.tx - s.x) * 0.09; s.y += (s.ty - s.y) * 0.09; s.z += (s.tz - s.z) * 0.09;
+        if (!s.tz && Math.abs(s.x) < 0.004 && Math.abs(s.y) < 0.004 && s.z < 0.004) {
+          VARS.forEach((k) => el.style.removeProperty(k)); el.style.translate = ''; el.classList.remove('mo-tilt', 'mo-deep'); live.delete(el);
+          return;
+        }
+        if (s.box) { el.style.translate = `0 ${(-s.z * LIFT).toFixed(2)}px`; return; }
+        el.style.setProperty('--ry', `${(s.x * s.max).toFixed(3)}deg`); el.style.setProperty('--rx', `${(-s.y * s.max).toFixed(3)}deg`);
+        if (s.deep) {
+          el.style.setProperty('--px', `${(-s.x * SHIFT).toFixed(2)}px`); el.style.setProperty('--py', `${(-s.y * SHIFT).toFixed(2)}px`);
+          el.style.setProperty('--zoom', (1 + s.z * ZOOM).toFixed(4));
+        }
+      });
+      raf = live.size ? requestAnimationFrame(frame) : 0;
+    };
+    const c1 = (v: number) => Math.max(-1, Math.min(1, v));
+    document.querySelectorAll<HTMLElement>(`${IMG}, ${BOX}`).forEach((el) => {
+      if (el.closest('.k-bleed')) return;                                         // fotos borde a borde: quietas
+      const box = el.matches(BOX), deep = el.matches(DEEP), area = el.closest<HTMLElement>('a.card') || el;
+      if (!box && el.parentElement?.closest(BOX)) return;                         // la caja de afuera ya se mueve
+      if (box && el.parentElement?.closest(BOX)) return;
+      area.addEventListener('pointermove', (e) => {
+        let s = live.get(el);
+        const r = el.getBoundingClientRect();
+        if (!s) {
+          // cuanto más grande la caja, menos se inclina: el borde se corre siempre parecido
+          s = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0, box, deep, max: Math.min(2.5, 950 / Math.max(1, r.width)) };
+          live.set(el, s);
+          if (!box) el.classList.add('mo-tilt');
+          if (deep) el.classList.add('mo-deep');
+        }
+        s.tx = c1((e.clientX - r.left) / r.width * 2 - 1); s.ty = c1((e.clientY - r.top) / r.height * 2 - 1); s.tz = 1;
+        if (!raf) raf = requestAnimationFrame(frame);
+      }, { passive: true });
+      area.addEventListener('pointerleave', () => { const s = live.get(el); if (s) s.tx = s.ty = s.tz = 0; });
+    });
+  }
+</script>

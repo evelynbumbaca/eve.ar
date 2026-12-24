@@ -37,7 +37,7 @@ import T from './T.astro';
   </div>
   <input class="ff-bot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <div class="ff-foot">
-    <button class="ff-send" type="submit" data-glow-dock>
+    <button class="ff-send" type="submit" data-btn>
       <T es="Enviar mensaje" en="Send message" />
     </button>
     <p class="ff-note" data-ff-note aria-live="polite"></p>
@@ -81,9 +81,7 @@ import T from './T.astro';
   .ff-send {
     display: inline-flex; align-items: center; padding: 15px 36px; border-radius: 40px;
     background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0.01em;
-    transition: opacity var(--dur-micro) var(--ease-quint);
   }
-  .ff-send:hover { opacity: 0.85; }
   .ff-send[disabled] { opacity: 0.5; cursor: default; }
   .ff-note { font-size: var(--fs-small); color: var(--ink-60); min-height: 1em; }
   @media (max-width: 640px) {
