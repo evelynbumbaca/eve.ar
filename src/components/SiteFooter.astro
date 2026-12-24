@@ -66,7 +66,7 @@ const { cta = true, big = false } = Astro.props;
   .site-foot:not(.big) { border-top: 0; margin-top: 0; padding-top: 0; }
   /* raya larga y centrada, sin llegar a los bordes: separa el contenido del cierre */
   .site-foot:not(.big)::before {
-    content: ''; display: block; width: min(60%, 760px); height: 1px; background: var(--ink-18);
+    content: ''; display: block; width: min(82%, 1100px); height: 1px; background: var(--ink-18);
     margin: clamp(30px, 4.75vh, 55px) auto;
   }
   .site-foot.nocta { padding-top: clamp(40px, 7vh, 80px); }
