@@ -239,7 +239,7 @@
   .cz-per { row-gap: 20px; }
   .cz-per > img { grid-column: 1 / span 3; }
   .cz-per > div { grid-column: 1 / -1; }
-  .cz-tels { column-gap: 28px; }
+  .cz .cz-tels { column-gap: 28px; }
   .cz-tels[style*='--n:6'] > * { grid-column: span 4; }
   .k-nav.cz-barra { display: none; }
 }
@@ -255,8 +255,9 @@
   .cz-dec > .cz-w { row-gap: 44px; }
   .cz-dec :is(.cz-tel, .cz-anillo) { width: min(62vw, 270px); justify-self: center; }
   .cz-dec .cz-anillo .cz-tel { width: 100%; }
-  .cz-tels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  .cz .cz-tels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
   .cz-tels > :nth-child(n), .cz-tels[style*='--n:6'] > *, .cz-tels[style*='--n:3'] > :first-child { grid-column: auto; }
+  .cz .cz-tels[style*='--n:3'] > :last-child { grid-column: 1 / -1; width: calc(50% - 12px); justify-self: center; }
   .cz-col4 { grid-template-columns: 1fr 1fr; }
   .cz-col4 .cz-tel { max-width: none; }
   .cz-tel figcaption { margin-bottom: 16px; }
