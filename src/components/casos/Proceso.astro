@@ -3,9 +3,10 @@
 import T from '../T.astro';
 import type { CaseContent, Bilingual, TreeNode } from '../../data/cases/types';
 import { get } from './comun';
+import Tel from './Tel.astro';
 import { link } from '../../lib/link';
-interface Props { c: CaseContent; id: string; pares: { n: string; a: Bilingual; b: Bilingual }[]; mvp: { src: string; y?: number }[]; junto?: boolean }
-/* junto: las funciones y el MVP son una sola lista */
+interface Props { c: CaseContent; id: string; pares: { n: string; a: Bilingual; b: Bilingual }[]; mvp: { src: string; libre?: boolean }[]; junto?: boolean }
+/* mvp: pantallas siempre enteras (libre = pieza que no tiene forma de celular) · junto: las funciones y el MVP son una sola lista */
 const { c, id, pares, mvp, junto } = Astro.props;
 const fea = get(c, 'features'), m = get(c, 'sitemap');
 const chat = Astro.slots.has('default');
@@ -22,7 +23,7 @@ const niveles = (k: TreeNode[], d = 0): { es: string; en: string; d: number }[] 
         ))}</div>
       </article>
       {!junto && <article class="cz-caja cz-func"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></article>}
-      <article class="cz-caja cz-prio"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul class="cz-mvp">{fea.mvp.map((i, k) => <li><div class="cz-mira"><img src={link(`/${mvp[k].src}`)} alt="" style={`object-position:50% ${mvp[k].y ?? 0}%`} loading="lazy" decoding="async" /></div><p><T es={i.es} en={i.en} /></p></li>)}</ul>{junto && <ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul>}</article>
+      <article class="cz-caja cz-prio"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul class="cz-mvp">{fea.mvp.map((i, k) => <li><div class="cz-mira">{mvp[k].libre ? <img src={link(`/${mvp[k].src}`)} alt="" loading="lazy" decoding="async" /> : <Tel src={mvp[k].src} />}</div><p><T es={i.es} en={i.en} /></p></li>)}</ul>{junto && <ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul>}</article>
       <article class="cz-caja cz-arbol" style={`--n:${m.branches.length}`}><h3><T es={m.es} en={m.en} /></h3>
         <p class="cz-raiz">{m.root}</p>
         <div class="cz-ramas">{m.branches.map((b) => (

@@ -109,7 +109,7 @@ const max = Math.max(...seg.map((r) => r.s));
   <Proceso c={C} id="s-06" pares={[
     { n: '90%', a: { es: 'Conectar con otros usuarios', en: 'Connect with other users' }, b: { es: 'Encuestas en historias', en: 'Polls in stories' } },
     { n: '80%', a: { es: 'Hacer combinaciones', en: 'Make combinations' }, b: { es: 'Combinaciones guardadas', en: 'Saved combinations' } },
-  ]} mvp={[{ src: `${S}/tag.webp`, y: 34 }, { src: `${S}/combi.webp`, y: 35 }, { src: `${S}/chats.webp`, y: 42 }]}>
+  ]} mvp={[{ src: `${S}/tag.webp` }, { src: `${S}/combi.webp` }, { src: `${S}/chats.webp` }]}>
     <Fragment slot="fin">
       <article class="cz-caja cz-camino" style={`--n:${steps.items.length}`}><h3><T es={steps.es} en={steps.en} /></h3><ol>{steps.items.map((i, k) => <li style={`--k:${k}`}><T es={i.es} en={i.en} /></li>)}</ol></article>
       <article class="cz-caja cz-m7 cz-prue"><h3><T es="Pruebas" en="Testing" /></h3>

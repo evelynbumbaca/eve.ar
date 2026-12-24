@@ -263,16 +263,17 @@
 .cz-planon .cz-prio { background: #a8e7ef; }
 .cz-prio .cz-chips { margin-top: var(--g); }
 .cz-mvp { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); }
-.cz .cz-mvp li { background: #fff; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.cz .cz-mvp li { background: #fff; border-radius: 18px; overflow: hidden; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 .cz-mvp li p { padding: 20px clamp(18px, 1.7vw, 26px) 24px; font-size: var(--t-title); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
-.cz-mira { background: var(--main); padding: clamp(20px, 2.2vw, 34px) 0 0; display: grid; justify-items: center; overflow: hidden; }
+.cz-mira { background: var(--main); padding: clamp(24px, 2.6vw, 40px) 20px; display: grid; place-items: center; }
 .cz-mvp li:nth-child(2) .cz-mira { background: var(--p5); }
 .cz-mvp li:nth-child(3) .cz-mira { background: var(--dark); }
 .cz-planon .cz-mvp li:nth-child(1) .cz-mira { background: #b7bce3; }
 .cz-planon .cz-mvp li:nth-child(2) .cz-mira { background: #fc9347; }
 .cz-planon .cz-mvp li:nth-child(3) .cz-mira { background: #484697; }
-.cz-mira img { display: block; width: 70%; aspect-ratio: 1 / 1.02; object-fit: cover; border-radius: 16px 16px 0 0; background: #fff; box-shadow: 0 18px 40px -10px rgba(20, 8, 6, 0.45); transform: translateY(6px); transition: transform 0.7s var(--ease-out); }
-@media (hover: hover) { .cz-mvp li:hover img { transform: translateY(0) scale(1.05); } }
+.cz-mira .cz-tel { width: min(64%, 224px); transition: scale 0.7s var(--ease-out); }
+.cz-mira > img { display: block; box-sizing: border-box; width: min(84%, 296px); height: auto; padding: 18px 16px; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1.5px #1e1e1e, 0 24px 44px -20px rgba(0, 0, 0, 0.45); transition: scale 0.7s var(--ease-out); }
+@media (hover: hover) { .cz-mvp li:hover .cz-mira > * { scale: 1.035; } }
 /* mapa: el árbol se dibuja de arriba hacia abajo; al pasar el mouse queda una rama */
 .cz-arbol { --l: var(--main); }
 .cz-planon .cz-arbol { --l: #484697; }

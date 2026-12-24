@@ -102,7 +102,7 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
     { n: '100%', a: { es: 'Agregar plan al calendario', en: 'Add plan to calendar' }, b: { es: 'Quitar plan del calendario', en: 'Remove plan from calendar' } },
     { n: '70%', a: { es: 'Planes guardados', en: 'Saved plans' }, b: { es: 'Filtros de búsqueda', en: 'Search filters' } },
     { n: '60%', a: { es: 'Planes sugeridos del día', en: 'Suggested plans of the day' }, b: { es: 'Planes guardados', en: 'Saved plans' } },
-  ]} mvp={[{ src: `${P}/home-hoy.jpg`, y: 100 }, { src: `${P}/home-dia.jpg`, y: 24 }, { src: `${P}/calendario-celu.webp`, y: 60 }]} junto>
+  ]} mvp={[{ src: `${P}/home-hoy.jpg` }, { src: `${P}/home-dia.jpg` }, { src: `${P}/calendario-evento.webp`, libre: true }]} junto>
     <article class="cz-caja cz-m5 cz-chat"><h3><T es="Entrevistas" en="Interviews" /></h3><div class="cz-globos">{preg.map((q) => <p><T es={q.es} en={q.en} /></p>)}<span class="cz-escribe" aria-hidden="true"><i></i><i></i><i></i></span></div></article>
     <Fragment slot="fin">
       <article class="cz-caja cz-sb"><h3>Storyboard</h3><div class="cz-story">{story.map((a, i) => <img src={link(`/${P}/story-${i + 1}.webp`)} alt={a} width={i % 3 ? 608 : 832} height="608" loading="lazy" decoding="async" />)}</div></article>
