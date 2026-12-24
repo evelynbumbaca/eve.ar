@@ -42,10 +42,13 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
 
   <Investigacion c={C} pasos={[2, 1, 4]} comp={{ es: 'Ninguna de estas aplicaciones te indica qué hacer cuando se te arruinan los planes a causa del clima.', en: 'None of these apps tells you what to do when the weather ruins your plans.' }} />
 
-  <section class="cz-s cz-sage" id="s-02">
+  <section class="cz-dec cz-sage" id="s-02">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Onboarding" en="Onboarding" /></h2><p class="cz-lead rise"><T es="Respondés tres preguntas, música, salidas y comida, y PLANON te sugiere planes según tus favoritos." en="Answer three questions, music, outings and food, and PLANON suggests plans based on your favorites." /></p></div>
-      <div class="cz-tels" style="--n:4">{onb.items.map((i) => <Tel src={i.src} alt={i.alt} />)}</div>
+      <div><h2 class="rise"><T es="Onboarding" en="Onboarding" /></h2><p class="cz-lead rise"><T es="Respondés tres preguntas, música, salidas y comida, y PLANON te sugiere planes según tus favoritos." en="Answer three questions, music, outings and food, and PLANON suggests plans based on your favorites." /></p></div>
+      <div class="cz-carr rise" data-carrusel>
+        <div class="cz-cel"><div class="cz-pista">{[...onb.items, onb.items[0]].map((i, n) => <img src={link(`/${i.src}`)} alt={n < onb.items.length ? i.alt : ''} width="428" height="926" loading="lazy" decoding="async" />)}</div></div>
+        <div class="cz-puntos">{onb.items.map((_, n) => <button type="button" aria-label={`Pantalla ${n + 1} de ${onb.items.length}`} aria-current={n === 0 ? 'true' : undefined}></button>)}</div>
+      </div>
     </div>
   </section>
 
@@ -89,10 +92,10 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
   </section>
   <Paleta c={C} partes={[4, 3, 2, 1]}><img class="cz-kit" src={link(`/${P}/ui-kit.jpg`)} alt="UI kit de PLANON: tarjetas de planes, plan musical y botones" width="2000" height="1250" loading="lazy" decoding="async" /></Paleta>
 
-  <section class="cz-s cz-noche" id="s-04">
+  <section class="cz-s cz-soft" id="s-04">
     <div class="cz-w">
       <div class="cz-top"><h2 class="rise"><T es="Del prototipo en baja a la app" en="From low-fidelity to the app" /></h2><p class="cz-lead rise"><T es="Primero ordené el clima arriba y los planes abajo. Después sumé la identidad. Mové la línea para comparar." en="First I placed the weather on top and the plans below. Then I added the identity. Drag the line to compare." /></p></div>
-      <div class="cz-ba" style="--x:50%"><img src={link(`/${P}/fid-alta.webp`)} alt="Cuatro pantallas finales" width="3320" height="1720" loading="lazy" /><img class="lo" src={link(`/${P}/fid-baja.webp`)} alt="Las mismas pantallas en baja" width="3320" height="1520" loading="lazy" /><i></i><input type="range" min="0" max="100" value="50" aria-label="Comparar prototipo en baja y app final" /></div>
+      <div class="cz-ba" style="--x:50%"><img src={link(`/${P}/fid-app.webp`)} alt="Cuatro pantallas finales" width="3174" height="1602" loading="lazy" /><img class="lo" src={link(`/${P}/fid-baja.svg`)} alt="Las mismas pantallas en baja" width="1587" height="801" loading="lazy" /><i></i><input type="range" min="0" max="100" value="50" aria-label="Comparar prototipo en baja y app final" /></div>
     </div>
   </section>
 
@@ -118,6 +121,29 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
   (function () {
     document.querySelectorAll('.cz-ba input').forEach(function (i) {
       i.addEventListener('input', function () { i.parentNode.style.setProperty('--x', i.value + '%'); });
+    });
+    /* onboarding: una pantalla por vez, se desliza sola y vuelve a empezar */
+    document.querySelectorAll('[data-carrusel]').forEach(function (c) {
+      var pista = c.querySelector('.cz-pista'), P = [].slice.call(c.querySelectorAll('button')), n = P.length, i = 0, t = 0, viendo = false, encima = false, x0 = null;
+      var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function mover(k, sin) {
+        i = k; pista.style.transition = sin || quieto ? 'none' : ''; pista.style.transform = 'translateX(' + (-100 * i) + '%)';
+        P.forEach(function (b, j) { if (j === i % n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      }
+      function reloj() { clearTimeout(t); if (viendo && !encima && !quieto) t = setTimeout(function () { ir(i + 1); }, 2600); }
+      function ir(k) {
+        if (i >= n) { mover(0, true); pista.offsetWidth; k = k > n ? 1 : k; }
+        mover(Math.max(0, Math.min(n, k))); reloj();
+      }
+      pista.addEventListener('transitionend', function () { if (i === n) mover(0, true); });
+      P.forEach(function (b, j) { b.addEventListener('click', function () { ir(j); }); });
+      c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { encima = true; reloj(); } });
+      c.addEventListener('pointerleave', function () { encima = false; reloj(); });
+      c.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { encima = true; reloj(); } });
+      c.addEventListener('focusout', function () { encima = false; reloj(); });
+      c.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      c.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 36) ir(d < 0 ? i + 1 : (i % n) - 1); }, { passive: true });
+      new IntersectionObserver(function (e) { viendo = e[0].isIntersecting; reloj(); }, { threshold: 0.4 }).observe(c);
     });
     /* el logo se prende solo al llegar; después se prende y apaga con un toque */
     document.querySelectorAll('[data-prende]').forEach(function (s) {
