@@ -12,8 +12,8 @@ const per = get(c, 'personas'), cmp = get(c, 'compare');
 ---
 <section class="cz-s cz-tint" id="s-01">
   <div class="cz-w">
-    <h2 class="rise">Benchmarking</h2>
-    <div class="cz-3 cz-mt">
+    <div class="cz-top"><h2 class="rise">Benchmarking</h2><p class="cz-lead rise"><T es="Analicé aplicaciones similares para ver qué podía mejorar y así ofrecer un mejor servicio." en="I analyzed similar apps to see what I could improve and offer a better service." /></p></div>
+    <div class="cz-3">
       {cmp.items.map((i, k) => (
         <article class="cz-card cz-comp rise">
           <h3>{i.name}</h3>
@@ -28,8 +28,8 @@ const per = get(c, 'personas'), cmp = get(c, 'compare');
 
 <section class="cz-s cz-soft">
   <div class="cz-w">
-    <h2 class="rise"><T es={per.lead!.es} en={per.lead!.en} /></h2>
-    <div class="cz-2 cz-mt">
+    <div class="cz-top"><h2 class="rise"><T es={per.lead!.es} en={per.lead!.en} /></h2><p class="cz-lead rise"><T es="Busqué a los usuarios ideales de la aplicación y analicé sus motivaciones y frustraciones frente a este problema." en="I looked for the app’s ideal users and analyzed their motivations and frustrations around this problem." /></p></div>
+    <div class="cz-2">
       {per.items.map((p) => (
         <article class="cz-card rise">
           <header class="cz-quien">
