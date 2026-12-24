@@ -9,15 +9,15 @@ import { social, site } from '../data/site';
 import { link } from '../lib/link';
 import T from './T.astro';
 
-const { cta = true } = Astro.props;
+const { cta = true, big = false } = Astro.props;
 ---
 
-<footer class="site-foot" id="contacto">
+<footer class:list={['site-foot', { nocta: !cta }]} id="contacto">
   <div class="wrap">
     {cta && (
-      <div class="foot-cta">
+      <div class:list={['foot-cta', { big }]}>
         <p class="foot-line rise">
-          <T es="Empecemos un proyecto juntos." en="Let's start a project together." />
+          <T es="Trabajemos juntos." en="Let's work together." />
         </p>
         <a class="foot-btn rise rise-delay-1" href={link('/contacto/')} data-glow-dock>
           <T es="Contame tu proyecto" en="Tell me about your project" />
@@ -65,12 +65,16 @@ const { cta = true } = Astro.props;
     font-family: var(--serif); font-weight: 300; font-size: var(--fs-lead);
     line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); max-width: 24ch;
   }
+  /* en el home el cierre va grande: título y botón apilados */
+  .foot-cta.big { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: clamp(24px, 4vh, 40px); padding-bottom: clamp(44px, 8vh, 90px); }
+  .foot-cta.big .foot-line { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.02em; max-width: 22ch; }
   .foot-btn {
     display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border-radius: 40px;
     background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: var(--fs-body);
     letter-spacing: 0.01em; transition: opacity var(--dur-micro) var(--ease-quint);
   }
   .foot-btn:hover { opacity: 0.85; }
+  .site-foot.nocta .foot-grid { border-top: 0; padding-top: 0; }
   .foot-grid {
     display: flex;
     flex-wrap: wrap;

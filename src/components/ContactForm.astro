@@ -75,7 +75,9 @@ import T from './T.astro';
   .ff-chips input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 3px; }
   .ff-bot { position: absolute; left: -9999px; opacity: 0; }
 
-  .ff-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 4px; }
+  .ff-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 4px; }
+  .ff-note { order: 0; flex: 1 1 0; min-width: 160px; }
+  .ff-send { order: 1; margin-left: auto; }
   .ff-send {
     display: inline-flex; align-items: center; padding: 15px 36px; border-radius: 40px;
     background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: var(--fs-body); letter-spacing: 0.01em;
