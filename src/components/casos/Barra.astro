@@ -1,0 +1,26 @@
+---
+/* El logo, el menú y el índice cambian a blanco o negro según la sección que tienen debajo. */
+---
+<script is:inline>
+  (function () {
+    var barra = document.querySelector('.topbar'), nav = document.querySelector('.k-nav');
+    var S = [].slice.call(document.querySelectorAll('.cz-hero, .cz-s')).map(function (e) {
+      var c = getComputedStyle(e).color.match(/\d+/g);
+      var texto = e.classList.contains('cz-hero') ? e.closest('.cz-lookap') : +c[0] > 128;
+      return { e: e, oscuro: !!texto };
+    });
+    function claro(y) {
+      for (var i = 0; i < S.length; i++) { var r = S[i].e.getBoundingClientRect(); if (r.top <= y && r.bottom > y) return !S[i].oscuro; }
+      return true;
+    }
+    var t = 0;
+    function ver() {
+      t = 0;
+      if (barra) { barra.classList.add('cz-barra'); barra.classList.toggle('cz-claro', claro(32)); }
+      if (nav) { nav.classList.add('cz-barra'); nav.classList.toggle('cz-claro', claro(innerHeight / 2)); }
+    }
+    function pedir() { if (!t) t = requestAnimationFrame(ver); }
+    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir);
+    ver();
+  })();
+</script>

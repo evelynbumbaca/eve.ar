@@ -18,8 +18,8 @@ export const planon: CaseContent = {
     tools: 'Figma · Illustrator · Photoshop · After Effects',
   },
   intro: {
-    es: '¿Llueve y se te arruinaron los planes del finde? PLANON combina el pronóstico con ideas de qué hacer: salir si el día acompaña, o quedarte en casa con una película, una receta o un disco si no. La diseñé de punta a punta, del research al prototipo.',
-    en: 'Rain ruined your weekend plans? PLANON pairs the forecast with ideas for what to do: go out when the day allows, or stay in with a film, a recipe or an album when it doesn’t. I designed it end to end, from research to prototype.',
+    es: '¿O simplemente te aburrís? PLANON es todo lo que necesitás: las mejores ideas para divertirte y que todos los días sean un buen día. Combina las mejores funcionalidades de las apps de clima y las de planes para el finde.',
+    en: 'Or simply bored? PLANON is all you need: the best ideas to have fun and make every day a good day. It brings together the best of weather apps and weekend planners.',
   },
   blocks: [
     {
@@ -27,17 +27,17 @@ export const planon: CaseContent = {
       items: [
         {
           label: { es: 'Problema', en: 'Problem' },
-          es: 'En Argentina el clima cambia tanto que dependemos del pronóstico para salir o para armar el fin de semana. Ninguna app te dice qué hacer según el día, ni te da opciones para quedarte en casa.',
+          es: 'La variación del clima, principalmente en Argentina, hace que dependamos 100% de chequear el pronóstico, tanto para salir ese mismo día como para hacer planes de fin de semana. No existe una app que te indique propuestas según el clima, y tampoco una que te ofrezca opciones para hacer en casa.',
           en: 'In Argentina the weather changes so much that we rely on the forecast to go out or plan the weekend. No app tells you what to do based on the day, or gives you options for staying in.',
         },
         {
           label: { es: 'Objetivo', en: 'Objective' },
-          es: 'Un servicio del clima que no solo informe el tiempo, sino que proponga qué hacer, priorizando actividades sustentables y saludables.',
+          es: 'Brindar un servicio meteorológico que no solo te indique el estado del clima, sino que además te dé diferentes propuestas para hacer, priorizando las actividades más sustentables y saludables.',
           en: 'A weather service that doesn’t just report the forecast but suggests what to do, prioritizing sustainable and healthy activities.',
         },
         {
           label: { es: 'Solución', en: 'Solution' },
-          es: 'Una app que cruza el pronóstico con tus gustos: planes al aire libre cuando el día acompaña, y películas, música, lecturas o recetas cuando no. Los guardás y los agendás en un calendario que ya trae el clima de cada día.',
+          es: 'Una app que combina el clima con entretenimiento. Te ofrece planes basados en tus afinidades, para salir al aire libre o para quedarte en casa a ver una película, leer, jugar o cocinar alguna receta. Los podés guardar y agendar en un calendario con el pronóstico extendido.',
           en: 'An app that crosses the forecast with your tastes: outdoor plans when the day allows, and films, music, books or recipes when it doesn’t. Save them and schedule them in a calendar that already shows each day’s weather.',
         },
       ],
@@ -243,7 +243,7 @@ export const planon: CaseContent = {
     { t: 'h', n: '03', es: 'Identidad', en: 'Identity' },
     {
       t: 'p',
-      es: 'El nombre lo dice: un plan que se prende. La “O” de ON es un interruptor que pasa de apagado a encendido, la misma animación que abre la app. El tono, divertido, vintage y redondeado, sale del moodboard: verde salvia de base, lavanda para las acciones, y celeste y naranja para el clima.',
+      es: 'El nombre lo dice: un plan que se prende. La “O” de ON es un interruptor que se prende, la misma animación que abre la app. El tono, divertido, vintage y redondeado, sale del moodboard: verde salvia de base, lavanda para las acciones, y celeste y naranja para el clima.',
       en: 'The name says it: a plan that switches on. The “O” in ON is a toggle going from off to on, the same animation that opens the app. The tone, playful, vintage and rounded, comes from the moodboard: sage green as the base, lavender for actions, and light blue and orange for the weather.',
     },
     {

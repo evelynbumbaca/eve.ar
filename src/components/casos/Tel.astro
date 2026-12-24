@@ -1,0 +1,10 @@
+---
+/* Pantalla de la app en un celular: siempre entera, siempre la misma proporción. */
+import { link } from '../../lib/link';
+interface Props { src: string; alt?: string; es?: string; en?: string }
+const { src, alt = '', es, en } = Astro.props;
+---
+<figure class="cz-tel rise">
+  <div class="cz-cel"><img src={link(`/${src}`)} alt={alt} width="428" height="926" loading="lazy" decoding="async" /></div>
+  {es && <figcaption data-es={es} data-en={en}>{es}</figcaption>}
+</figure>

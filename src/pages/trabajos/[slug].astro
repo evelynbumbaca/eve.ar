@@ -4,6 +4,8 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import T from '../../components/T.astro';
 import CaseTree from '../../components/CaseTree.astro';
 import CaseDeck from '../../components/CaseDeck.astro';
+import CasoLookap from '../../components/casos/CasoLookap.astro';
+import CasoPlanon from '../../components/casos/CasoPlanon.astro';
 import { projects, caseSample as C } from '../../data/site';
 import { cases } from '../../data/cases';
 import { link } from '../../lib/link';
@@ -19,6 +21,8 @@ const { project: P, next: NEXT } = Astro.props;
 
 /* caso con contenido propio (bloques) o molde genérico */
 const K = cases[P.id];
+/* casos UX con página propia */
+const Nuevo = ({ lookap: CasoLookap, planon: CasoPlanon } as Record<string, any>)[P.id];
 let figN = 0;
 const blocks = (K?.blocks ?? []).map((b) => (b.t === 'fig' || b.t === 'video' || b.t === 'gallery' || b.t === 'clips' || b.t === 'deck' ? { ...b, n: ++figN } : b));
 const linkBlock = blocks.find((b) => b.t === 'links') as { t: 'links'; items: { es: string; en: string; href: string }[] } | undefined;
@@ -67,6 +71,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
         <div class="k-progress" aria-hidden="true"><i></i></div>
       </>
     )}
+    {Nuevo ? <Nuevo year={P.year} /> : <>
     {/* HERO a sangre: la obra a todos los bordes, el título encima */}
     <header class:list={['c-hero', { 'is-light': K?.heroLight }]}>
       <div class="c-hero-media">
@@ -636,6 +641,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
         </blockquote>
       </div>
     )}
+    </>}
 
     <div class="wrap">
       {linkBlock && (

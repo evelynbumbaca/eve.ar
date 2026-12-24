@@ -1,0 +1,58 @@
+---
+/* Research: competencia, personas, card sorting y lo que debe tener la app. */
+import T from '../T.astro';
+import type { CaseContent } from '../../data/cases/types';
+import { get } from './comun';
+import { link } from '../../lib/link';
+interface Props { c: CaseContent; comp: { es: string; en: string }; cards: { n: string; es: string; en: string }[]; pasos?: number[] }
+const { c, comp, cards, pasos } = Astro.props;
+const per = get(c, 'personas'), cmp = get(c, 'compare'), fea = get(c, 'features');
+---
+<section class="cz-s cz-soft" id="s-01">
+  <div class="cz-w">
+    <div class="cz-top"><h2 class="rise"><T es={per.lead!.es} en={per.lead!.en} /></h2></div>
+    <div class="cz-2">
+      {per.items.map((p) => (
+        <article class="cz-per rise">
+          <header>
+            <img src={link(`/${p.photo}`)} alt="" width="192" height="192" loading="lazy" decoding="async" />
+            <div><h3>{p.name}</h3><p><T es={p.role.es} en={p.role.en} /></p><p><T es={p.meta.es} en={p.meta.en} /></p></div>
+          </header>
+          {(['why', 'motivation', 'frustration'] as const).map((k) => (
+            <div><h4><T es={per.labels[k].es} en={per.labels[k].en} /></h4><p><T es={p[k].es} en={p[k].en} /></p></div>
+          ))}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="cz-s">
+  <div class="cz-w">
+    <div class="cz-top"><h2 class="rise">Benchmarking</h2><p class="rise"><T es={comp.es} en={comp.en} /></p></div>
+    <div class="cz-3">
+      {cmp.items.map((i, k) => (
+        <div class="cz-app rise">
+          <h3>{i.name}</h3>
+          {i.vals.map((v, n) => <div><h4><T es={cmp.rows[n].es} en={cmp.rows[n].en} /></h4><p><T es={v.es} en={v.en} /></p></div>)}
+          {pasos && <div><h4><T es="Pasos para el uso principal" en="Steps for the main use" /></h4><p>{pasos[k]}</p></div>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<slot />
+
+<section class="cz-s cz-tint">
+  <div class="cz-w">
+    <div class="cz-top"><h2 class="rise">Card sorting</h2><p class="rise"><T es="Así agruparon las funciones las personas que participaron." en="This is how participants grouped the features." /></p></div>
+    <div class={cards.length > 2 ? 'cz-3' : 'cz-2'}>
+      {cards.map((k) => <div class="rise"><p class="cz-num">{k.n}</p><p><T es={k.es} en={k.en} /></p></div>)}
+    </div>
+    <div class="cz-2 cz-mt">
+      <div class="rise"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-ul">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></div>
+      <div class="rise"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul class="cz-ul">{fea.mvp.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></div>
+    </div>
+  </div>
+</section>

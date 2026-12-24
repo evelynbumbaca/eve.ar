@@ -1,0 +1,120 @@
+---
+import T from '../T.astro';
+import Tel from './Tel.astro';
+import Proto from './Proto.astro';
+import Ficha from './Ficha.astro';
+import Investigacion from './Investigacion.astro';
+import Mapa from './Mapa.astro';
+import { lookap as C } from '../../data/cases/lookap';
+import { get } from './comun';
+import { link } from '../../lib/link';
+import Barra from './Barra.astro';
+import '../../styles/caso.css';
+
+const { year } = Astro.props;
+const P = 'projects/lookap', S = `${P}/pantallas`;
+const steps = get(C, 'steps'), brand = get(C, 'brand'), split = get(C, 'split'), fid = get(C, 'fidelity');
+const bars = get(C, 'bars'), met = get(C, 'metrics'), fin = get(C, 'finding');
+const dec = get(C, 'os', 1).items;
+---
+<div class="cz cz-lookap">
+  <header class="cz-hero" style={`background-image:url(${link(`/${P}/mockup-jeans.jpg`)})`}>
+    <div class="cz-w"><p>Lookap</p><h1><T es="¿Qué me pongo?" en="What do I wear?" /></h1></div>
+  </header>
+
+  <Ficha c={C} year={year} />
+
+  <Proto url={get(C, 'proto').url} title="Prototipo de Lookap en Figma" es="Usalo acá mismo: tocá la pantalla y recorré la app." en="Use it right here: tap the screen and explore the app." />
+
+  <Investigacion c={C}
+    comp={{ es: 'Cada app resolvía una parte, pero ninguna reunía organización, combinaciones y una interfaz simple.', en: 'Each app solved one part, but none brought together organization, combinations and a simple interface.' }}
+    cards={[
+      { n: '90%', es: 'agrupó conectar con otros usuarios y encuestas en historias.', en: 'grouped connecting with other users and polls in stories.' },
+      { n: '80%', es: 'agrupó hacer combinaciones y combinaciones guardadas.', en: 'grouped making combinations and saved combinations.' },
+    ]} />
+
+  <section class="cz-s cz-color" id="s-02">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es={dec[1].label.es} en={dec[1].label.en} /></h2><p class="rise"><T es={dec[1].es} en={dec[1].en} /></p></div>
+      <div class="cz-tels" style="--n:4">
+        <Tel src={`${S}/home.webp`} alt="Inicio de Lookap, con la cámara en el centro de la barra" es="La cámara, al medio" en="The camera, in the middle" />
+        <Tel src={`${S}/camara.webp`} alt="Cámara: hacer foto a prenda o a look" es="Sacás la foto" en="Take the photo" />
+        <Tel src={`${S}/corte.webp`} alt="La prenda recortada, sin fondo" es="Se recorta la prenda" en="The garment is cut out" />
+        <Tel src={`${S}/tag.webp`} alt="Blazer negro con sus etiquetas" es="La etiquetás y la guardás" en="Tag it and save it" />
+      </div>
+      <div class="cz-2 cz-mt">
+        {[dec[0], dec[2]].map((d) => <div class="rise"><h3><T es={d.label.es} en={d.label.en} /></h3><p><T es={d.es} en={d.en} /></p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Mapa c={C} id="s-03" />
+
+  <section class="cz-s">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es={steps.es} en={steps.en} /></h2><p class="rise"><T es="Es asesora de imagen y quiere compartir un look con una clienta. Tiene poco tiempo, así que el recorrido tiene que ser corto y claro." en="She is an image consultant and wants to share a look with a client. She has little time, so the journey has to be short and clear." /></p></div>
+      <div class="cz-tels" style="--n:4">
+        <Tel src={`${S}/login.webp`} alt="Pantalla de ingreso" es="Ingresa a la app" en="Opens the app" />
+        <Tel src={`${S}/closet.webp`} alt="Ropero con blusas y polleras" es="Entra al ropero" en="Goes to the closet" />
+        <Tel src={`${S}/combi.webp`} alt="Combinación Paseo por el parque" es="Arma el look en combinaciones" en="Builds the look in combinations" />
+        <Tel src={`${S}/chats.webp`} alt="Lista de chats" es="Lo comparte con su clienta" en="Shares it with her client" />
+      </div>
+    </div>
+  </section>
+
+  <section class="cz-s cz-soft" id="s-04">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Identidad" en="Identity" /></h2><p class="rise"><T es={split.es} en={split.en} /></p></div>
+      <div class="cz-id">
+        <div class="cz-logo rise"><img src={link(`/${P}/logo-lookap.png`)} alt="Logo de Lookap" width="462" height="189" loading="lazy" /></div>
+        <div class="cz-foto rise"><img src={link(`/${P}/mockup-flatlay.jpg`)} alt={split.alt} loading="lazy" decoding="async" /></div>
+        <div class="cz-sw rise">{brand.swatches.map((s) => <div style={`background:${s.hex};color:${s.hex === '#FFF9ED' ? '#16150f' : '#fff'}`}><b><T es={s.name.es} en={s.name.en} /></b><span>{s.hex}</span></div>)}</div>
+        <div class="cz-type rise"><span class="aa">Aa</span><div><h3>Roboto</h3>{brand.font.specs.map((f) => <p style={`font-size:${f.size}px;font-weight:${f.weight >= 500 ? 500 : 400}`}><T es={f.es} en={f.en} /> {f.size} pt</p>)}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cz-s" id="s-05">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Prototipo" en="Prototype" /></h2><p class="rise"><T es="Fui subiendo la fidelidad de a poco. Esta es la pantalla de ingreso en cada etapa." en="I raised the fidelity step by step. This is the login screen at each stage." /></p></div>
+      <div class="cz-tels" style="--n:4">
+        {fid.items.map((f) => (
+          <figure class="cz-tel rise">
+            {f.shot
+              ? <div class="cz-cel"><img src={link(`/${S}/login.webp`)} alt="Pantalla de ingreso final" width="428" height="926" loading="lazy" /></div>
+              : <div class="cz-cel cz-boc" data-k={f.kind} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>}
+            <figcaption><T es={f.title.es} en={f.title.en} /><small><T es={f.text.es} en={f.text.en} /></small></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cz-s cz-wine" id="s-06">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Pruebas" en="Testing" /></h2><p class="rise"><T es="Probé el prototipo con cinco personas y medí qué tan sencilla les resultó cada tarea." en="I tested the prototype with five people and measured how easy each task was." /></p></div>
+      <ul class="cz-leg rise">{bars.legend.map((l) => <li><i class={`p-${l.key}`}></i><T es={l.label.es} en={l.label.en} /></li>)}</ul>
+      <div class="cz-test">
+        {met.rows.map((r, i) => (
+          <div class="rise">
+            <h3><T es={r.task.es} en={r.task.en} /></h3>
+            <div class="cz-bar">{bars.items[i].parts.map((p) => <span class={`p-${p.key}`} style={`width:${p.pct}%`}>{p.pct}%</span>)}</div>
+            <p>{r.hot ? <T es="1 de 5 sin dudas" en="1 of 5 cleanly" /> : <T es={`${r.done} de 5`} en={`${r.done} of 5`} />}</p><p>{r.time}</p><p>{r.steps} <T es="pasos" en="steps" /></p>
+          </div>
+        ))}
+      </div>
+      <div class="cz-3 cz-mt">
+        <div class="rise"><h3><T es={fin.found.title.es} en={fin.found.title.en} /></h3><p><T es={met.note.es} en={met.note.en} /></p></div>
+        {fin.changed.items.map((x) => <div class="rise"><h3><T es={x.from.es} en={x.from.en} /></h3><p class="cz-cap"><T es={x.to.es} en={x.to.en} /></p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="cz-s">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="App en uso" en="App in use" /></h2></div>
+      <video class="cz-vid" src={link(`/${P}/app-recorrido.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por Lookap"></video>
+    </div>
+  </section>
+</div>
+<Barra />

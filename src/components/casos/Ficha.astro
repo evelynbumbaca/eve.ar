@@ -1,0 +1,24 @@
+---
+/* Presentación del caso: frase, datos y problema / objetivo / solución. */
+import T from '../T.astro';
+import type { CaseContent } from '../../data/cases/types';
+import { get } from './comun';
+interface Props { c: CaseContent; year: string }
+const { c, year } = Astro.props;
+const os = get(c, 'os').items;
+---
+<section class="cz-s">
+  <div class="cz-w">
+    <div class="cz-ficha">
+      <p class="cz-lead rise"><T es={c.intro.es} en={c.intro.en} /></p>
+      <dl class="rise">
+        <div><dt><T es="Contexto" en="Context" /></dt><dd><T es={c.meta.context.es} en={c.meta.context.en} />, {year}</dd></div>
+        <div><dt><T es="Rol" en="Role" /></dt><dd><T es={c.meta.role.es} en={c.meta.role.en} /></dd></div>
+        <div><dt><T es="Herramientas" en="Tools" /></dt><dd>{c.meta.tools}</dd></div>
+      </dl>
+    </div>
+    <div class="cz-3 cz-mt">
+      {os.map((o) => <div class="rise"><h3><T es={o.label.es} en={o.label.en} /></h3><p><T es={o.es} en={o.en} /></p></div>)}
+    </div>
+  </div>
+</section>
