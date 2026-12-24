@@ -16,26 +16,25 @@
   --t-p: clamp(1.0625rem, 0.55rem + 0.7vw, 1.3rem);   /* párrafo de sección */
   --t-title: clamp(1.25rem, 0.75rem + 1vw, 1.65rem);  /* títulos de tarjeta */
   --t-lead: clamp(1.4rem, 0.6rem + 1.5vw, 2.3rem);    /* introducción */
-  --t-sec: clamp(2rem, 1.2rem + 1.8vw, 3.4rem);       /* título de sección */
+  --t-sec: clamp(2.4rem, 1.2rem + 3.6vw, 5rem);       /* título de sección, como en la página */
   --t-num: clamp(2.5rem, 2rem + 2vw, 3.75rem);        /* cifras */
   --t-hero: clamp(3rem, 0.3rem + 5.6vw, 7rem);        /* nombre del proyecto */
 }
 .cz-w { margin-inline: var(--lado); }
-:is(.cz-top, .cz-2, .cz-3, .cz-dec > .cz-w, .cz-tels, .cz-bento) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); }
-.cz-top > :first-child { grid-column: 1 / span 7; }
-.cz-top > :last-child { grid-column: 8 / -1; }
+:is(.cz-2, .cz-3, .cz-dec > .cz-w, .cz-tels, .cz-bento) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); }
 .cz-3 > * { grid-column: span 4; }
 .cz-2 > * { grid-column: span 6; }
 .cz-s { padding: var(--sec) 0; }
 .cz-sinb { padding-bottom: 0; }
 .cz-mt { margin-top: var(--cab); }
 
-.cz h2 { font-weight: 400; font-size: var(--t-sec); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.cz h2 { font-weight: 400; font-size: var(--t-sec); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
 .cz h3 { font-weight: 500; font-size: var(--t-title); line-height: 1.2; letter-spacing: -0.018em; }
 .cz h4 { font-weight: 500; font-size: var(--t-xs); line-height: 1.4; }
 .cz p, .cz li, .cz dd, .cz dt { font-size: var(--t-body); line-height: 1.5; text-wrap: pretty; }
-.cz .cz-lead { font-size: var(--t-p); line-height: 1.5; max-width: 42ch; }
-.cz-top { align-items: end; margin-bottom: var(--cab); }
+.cz .cz-lead { font-size: var(--t-p); line-height: 1.6; max-width: 680px; margin-top: clamp(16px, 1.9vw, 28px); text-wrap: pretty; }
+.cz :is(.cz-soft, .cz-tint, .cz-sage, .cz-sky, .cz-sinb) .cz-lead { color: var(--ink-80); }
+.cz-top { margin-bottom: var(--cab); }
 
 /* fondos */
 .cz-soft { background: var(--soft); }
@@ -108,7 +107,6 @@
 .cz-inv > .cz-w > :first-child { grid-column: 7 / -1; grid-row: 1; }
 .cz-inv > .cz-w > :last-child { grid-column: 3 / span 3; grid-row: 1; }
 .cz-inv > .cz-w > .cz-agenda:last-child { grid-column: 1 / span 5; }
-.cz-dec .cz-lead { margin-top: clamp(14px, 1.3vw, 20px); }
 .cz-anillo { position: relative; }
 .cz-anillo::after { content: ''; position: absolute; left: 89.4%; top: 82.1%; width: 17%; aspect-ratio: 1; border-radius: 50%; border: 3px solid #ce6c3f; translate: -50% -50%; animation: cz-pu 2.4s var(--ease) infinite; }
 @keyframes cz-pu { 0% { scale: 0.7; opacity: 0; } 35%, 80% { scale: 1; opacity: 1; } 100% { scale: 1.15; opacity: 0; } }
@@ -175,7 +173,6 @@
 .on .cz-onoff .bola { transform: none; fill: #fff; }
 
 /* bocetos de la pantalla de ingreso */
-.cz .cz-intro { font-size: var(--t-p); line-height: 1.6; color: var(--ink-80); max-width: 680px; margin-top: clamp(16px, 1.7vw, 26px); }
 /* etapas del prototipo: las medidas son proporcionales al ancho de cada celular */
 .cz-etapas { --gap: clamp(26px, 3.9vw, 56px); list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--gap); margin-top: clamp(32px, 3.4vw, 52px) !important; }
 .cz-ef { container-type: inline-size; position: relative; }
@@ -203,7 +200,6 @@
 .cz-proto { background: #ce6c3f; color: #16150f; }
 .cz-planon .cz-proto { background: #fc9347; }
 .cz-pt { display: grid; justify-items: center; text-align: center; gap: 12px; margin-bottom: var(--cab); }
-.cz .cz-pt h2 { font-size: clamp(2.4rem, 1.2rem + 3.6vw, 5rem); line-height: 1; letter-spacing: -0.04em; }
 .cz .cz-pt p { font-size: var(--t-p); margin-bottom: 6px; }
 .cz-pbox { position: relative; height: clamp(540px, 78svh, 780px); border-radius: var(--r); overflow: hidden; background: #fff; }
 .cz-pbox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -352,11 +348,10 @@
 @media (max-width: 860px) {
   .cz { --lado: var(--pad); }
   .cz-datos { grid-template-columns: 1fr 1fr; gap: 16px 24px; }
-  :is(.cz-top, .cz-2, .cz-3, .cz-dec > .cz-w) { grid-template-columns: minmax(0, 1fr); }
-  .cz :is(.cz-top, .cz-2, .cz-3, .cz-dec > .cz-w) > :nth-child(n) { grid-column: 1; grid-row: auto; }
+  :is(.cz-2, .cz-3, .cz-dec > .cz-w) { grid-template-columns: minmax(0, 1fr); }
+  .cz :is(.cz-2, .cz-3, .cz-dec > .cz-w) > :nth-child(n) { grid-column: 1; grid-row: auto; }
   .cz-comp { display: grid; grid-template-rows: none; }
   .cz-3:has(> .cz-comp) { row-gap: var(--g); }
-  .cz-top { align-items: start; }
   .cz-dec > .cz-w { row-gap: 36px; }
   .cz-dec :is(.cz-tel, .cz-anillo) { width: min(60vw, 240px); justify-self: center; }
   .cz-dec .cz-anillo .cz-tel { width: 100%; }
