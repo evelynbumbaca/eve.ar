@@ -199,6 +199,7 @@
 .cz-son :is(.s-off, .w), .cz-son[aria-pressed='true'] :is(.s-on, .x) { display: none; }
 .cz-son[aria-pressed='true'] :is(.s-off, .w) { display: inline; }
 .cz-sangre { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.cz-trama { height: min(72svh, 640px); background: #f2e7dc center / clamp(380px, 40vw, 620px) auto; }
 .cz-tab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); }
 .cz-pieza { display: grid; place-items: center; min-width: 0; border-radius: var(--r); overflow: hidden; box-shadow: 0 0 0 1px var(--ink-12); }
 .cz img.cz-pieza, .cz-mv { display: block; width: 100%; height: auto; object-fit: cover; }
@@ -470,7 +471,7 @@
   .cz-hero h1 { animation: cz-sube 1.2s var(--ease-out) 0.35s both; }
   .cz-hv { animation: cz-abre 2.2s var(--ease-out) both; }
   @supports (animation-timeline: view()) {
-    .cz-foto, .cz-duo, .cz-sangre, .cz-vw, .cz > .cz-vid { animation: cz-marco linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+    .cz-foto, .cz-duo, .cz-sangre, .cz-trama, .cz-vw, .cz > .cz-vid { animation: cz-marco linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
   }
 }
 @keyframes cz-sube { from { translate: 0 115%; } }
