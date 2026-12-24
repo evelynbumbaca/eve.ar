@@ -9,6 +9,7 @@ import Paleta from './Paleta.astro';
 import Siguiente from './Siguiente.astro';
 import Barra from './Barra.astro';
 import Entrada from './Entrada.astro';
+import Vida from './Vida.astro';
 import { planon as C } from '../../data/cases/planon';
 import { get } from './comun';
 import { link } from '../../lib/link';
@@ -24,7 +25,6 @@ const preg = [
   { es: '¿Qué te gustaría que tenga una aplicación que te indique planes?', en: 'What would you like in an app that suggests plans?' },
 ];
 const story = ['Mira la lluvia por la ventana', 'Agarra el celular', 'Abre PLANON y ve los planes', 'Cocina con música'];
-const vistas = [{ es: 'Hoy', en: 'Today' }, { es: 'Hora', en: 'Hourly' }, { es: 'Día', en: 'Daily' }];
 const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sacar entrada', en: 'Get tickets', c: '#a8e7ef' }, { es: 'Dónde ver', en: 'Where to watch', c: '#ef6a55' }, { es: 'Ver receta', en: 'See recipe', c: '#ffc64b' }];
 ---
 <div class="cz cz-planon">
@@ -38,7 +38,7 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
 
   <Ficha c={C} year={year} />
 
-  <div class="cz-w cz-marco"><video class="cz-vid" src={link(`/${P}/spot.mp4`)} poster={link(`/${P}/spot.jpg`)} autoplay muted loop playsinline preload="metadata" aria-label="PLANON: llueve, se prende el logo y aparecen ideas para salir o quedarte en casa"></video></div>
+  <video class="cz-vid" src={link(`/${P}/spot.mp4`)} poster={link(`/${P}/spot.jpg`)} autoplay muted loop playsinline preload="metadata" aria-label="PLANON: llueve, se prende el logo y aparecen ideas para salir o quedarte en casa"></video>
 
   <Investigacion c={C} pasos={[2, 1, 4]} comp={{ es: 'Ninguna de estas aplicaciones te indica qué hacer cuando se te arruinan los planes a causa del clima.', en: 'None of these apps tells you what to do when the weather ruins your plans.' }} />
 
@@ -52,16 +52,16 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
   <section class="cz-s cz-tint cz-lila">
     <div class="cz-w">
       <div class="cz-top"><h2 class="rise"><T es="El clima y los planes, juntos" en="The weather and the plans, together" /></h2><p class="cz-lead rise"><T es="Podés mirar el clima de hoy, por hora o por día. Abajo siempre están los planes." en="See the weather for today, by the hour or by day. The plans are always below." /></p></div>
-      <div class="cz-tels" style="--n:3">{home.items.map((i, n) => <Tel src={i.src} alt={i.alt} es={vistas[n].es} en={vistas[n].en} />)}</div>
+      <div class="cz-tels" style="--n:3">{home.items.map((i) => <Tel src={i.src} alt={i.alt} />)}</div>
     </div>
   </section>
 
-  <section class="cz-s">
+  <section class="cz-s cz-sinb">
     <div class="cz-w">
       <div class="cz-top"><h2 class="rise"><T es="Cada plan tiene su color" en="Each plan has its color" /></h2><p class="cz-lead rise"><T es="Para salir al aire libre, ver una película o cocinar alguna receta. El botón cambia según el plan." en="To go outdoors, watch a film or cook a recipe. The button changes with each plan." /></p></div>
-      <div class="cz-col4">{pan.items.map((i, n) => <div class="cz-plan" style={`background:${accion[n].c}`}><Tel src={i.src} alt={i.alt} es={accion[n].es} en={accion[n].en} /></div>)}</div>
     </div>
   </section>
+  <section class="cz-franjas">{pan.items.map((i, n) => <div class="cz-franja" style={`background:${accion[n].c}`}><Tel src={i.src} alt={i.alt} es={accion[n].es} en={accion[n].en} /></div>)}</section>
 
   <section class="cz-dec cz-sky cz-inv">
     <div class="cz-w">
@@ -98,20 +98,21 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
 
   <Proto url={get(C, 'proto').url} title="Prototipo de PLANON en Figma" es="Mirá el clima y elegí un plan para hoy." en="Check the weather and pick a plan for today." />
 
-  <Proceso c={C} id="s-06" cards={[
-    { n: '100%', es: 'agrupó agregar y quitar un plan del calendario.', en: 'grouped adding and removing a plan from the calendar.' },
-    { n: '70%', es: 'agrupó los planes guardados con el filtro para buscarlos.', en: 'grouped saved plans with the filter to search them.' },
-    { n: '60%', es: 'agrupó los planes sugeridos del día y los guardados.', en: 'grouped the day’s suggested plans and the saved ones.' },
+  <Proceso c={C} id="s-06" pares={[
+    { n: '100%', a: { es: 'Agregar plan al calendario', en: 'Add plan to calendar' }, b: { es: 'Quitar plan del calendario', en: 'Remove plan from calendar' } },
+    { n: '70%', a: { es: 'Planes guardados', en: 'Saved plans' }, b: { es: 'Filtros de búsqueda', en: 'Search filters' } },
+    { n: '60%', a: { es: 'Planes sugeridos del día', en: 'Suggested plans of the day' }, b: { es: 'Planes guardados', en: 'Saved plans' } },
   ]}>
-    <article class="cz-caja rise"><h3><T es="Entrevistas" en="Interviews" /></h3><div class="cz-subs cz-preg">{preg.map((q) => <p class="cz-sub"><T es={q.es} en={q.en} /></p>)}</div></article>
+    <article class="cz-caja cz-m5 cz-chat"><h3><T es="Entrevistas" en="Interviews" /></h3><div class="cz-globos">{preg.map((q) => <p><T es={q.es} en={q.en} /></p>)}<span class="cz-escribe" aria-hidden="true"><i></i><i></i><i></i></span></div></article>
     <Fragment slot="fin">
-      <article class="cz-caja rise"><h3>Storyboard</h3><div class="cz-story">{story.map((a, i) => <img src={link(`/${P}/story-${i + 1}.webp`)} alt={a} width={i % 3 ? 608 : 832} height="608" loading="lazy" decoding="async" />)}</div></article>
+      <article class="cz-caja cz-sb"><h3>Storyboard</h3><div class="cz-story">{story.map((a, i) => <img src={link(`/${P}/story-${i + 1}.webp`)} alt={a} width={i % 3 ? 608 : 832} height="608" loading="lazy" decoding="async" />)}</div></article>
     </Fragment>
   </Proceso>
   <Siguiente id="lookap" nombre="Lookap" />
 </div>
 <Barra />
 <Entrada />
+<Vida />
 
 <script is:inline>
   (function () {

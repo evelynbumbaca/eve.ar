@@ -9,6 +9,7 @@ import Paleta from './Paleta.astro';
 import Siguiente from './Siguiente.astro';
 import Barra from './Barra.astro';
 import Entrada from './Entrada.astro';
+import Vida from './Vida.astro';
 import { lookap as C } from '../../data/cases/lookap';
 import { get } from './comun';
 import { link } from '../../lib/link';
@@ -30,7 +31,7 @@ const max = Math.max(...seg.map((r) => r.s));
 
   <Ficha c={C} year={year} />
 
-  <div class="cz-w cz-marco"><video class="cz-vid" src={link(`/${P}/app-recorrido.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por Lookap"></video></div>
+  <video class="cz-vid" src={link(`/${P}/app-recorrido.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por Lookap"></video>
 
   <Investigacion c={C} comp={{ es: 'Ninguna reunía organización, combinaciones y una interfaz simple.', en: 'None brought together organization, combinations and a simple interface.' }} />
 
@@ -94,13 +95,13 @@ const max = Math.max(...seg.map((r) => r.s));
 
   <Proto be={get(C, 'links').items.find((l) => l.href.includes('behance'))} url={get(C, 'proto').url} title="Prototipo de Lookap en Figma" es="Sacá una foto, armá un look y compartilo." en="Take a photo, build a look and share it." />
 
-  <Proceso c={C} id="s-06" cards={[
-    { n: '90%', es: 'agrupó conectar con otros usuarios y encuestas en historias.', en: 'grouped connecting with other users and polls in stories.' },
-    { n: '80%', es: 'agrupó hacer combinaciones y combinaciones guardadas.', en: 'grouped making combinations and saved combinations.' },
+  <Proceso c={C} id="s-06" pares={[
+    { n: '90%', a: { es: 'Conectar con otros usuarios', en: 'Connect with other users' }, b: { es: 'Encuestas en historias', en: 'Polls in stories' } },
+    { n: '80%', a: { es: 'Hacer combinaciones', en: 'Make combinations' }, b: { es: 'Combinaciones guardadas', en: 'Saved combinations' } },
   ]}>
     <Fragment slot="fin">
-      <article class="cz-caja rise"><h3><T es={steps.es} en={steps.en} /></h3><ol class="cz-subs cz-flujo">{steps.items.map((i) => <li class="cz-sub"><T es={i.es} en={i.en} /></li>)}</ol></article>
-      <article class="cz-caja cz-m7 rise"><h3><T es="Pruebas" en="Testing" /></h3>
+      <article class="cz-caja cz-camino" style={`--n:${steps.items.length}`}><h3><T es={steps.es} en={steps.en} /></h3><ol>{steps.items.map((i, k) => <li style={`--k:${k}`}><T es={i.es} en={i.en} /></li>)}</ol></article>
+      <article class="cz-caja cz-m7 cz-prue"><h3><T es="Pruebas" en="Testing" /></h3>
         <ul class="cz-leg">{bars.legend.map((l) => <li><i class={`p-${l.key}`}></i><T es={l.label.es} en={l.label.en} /></li>)}</ul>
         <div class="cz-test">
           {met.rows.map((r, i) => (
@@ -112,7 +113,7 @@ const max = Math.max(...seg.map((r) => r.s));
           ))}
         </div>
       </article>
-      <article class="cz-caja cz-m5 rise"><h3><T es={fin.changed.title.es} en={fin.changed.title.en} /></h3><div class="cz-subs cz-pila">{fin.changed.items.map((x) => <div class="cz-sub"><h4><T es={x.from.es} en={x.from.en} /></h4><p class="cz-cap"><T es={x.to.es} en={x.to.en} /></p></div>)}</div></article>
+      <article class="cz-caja cz-m5 cz-cambio"><h3><T es={fin.changed.title.es} en={fin.changed.title.en} /></h3><div class="cz-subs cz-pila">{fin.changed.items.map((x) => <div class="cz-sub"><h4><T es={x.from.es} en={x.from.en} /></h4><p class="cz-cap"><T es={x.to.es} en={x.to.en} /></p></div>)}</div></article>
     </Fragment>
   </Proceso>
 
@@ -120,3 +121,4 @@ const max = Math.max(...seg.map((r) => r.s));
 </div>
 <Barra />
 <Entrada />
+<Vida />

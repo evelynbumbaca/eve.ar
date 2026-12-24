@@ -1,0 +1,46 @@
+---
+/* Interacciones chicas: los celulares siguen al mouse, la letra grande cambia y el comparador se muestra solo. */
+---
+<script is:inline>
+  (function () {
+    var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    /* los celulares se inclinan hacia el mouse */
+    if (mouse && !quieto) document.querySelectorAll('.cz-cel').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = 'perspective(900px) rotateY(' + (x * 14).toFixed(1) + 'deg) rotateX(' + (-y * 9).toFixed(1) + 'deg) scale(1.03)';
+      });
+      c.addEventListener('pointerleave', function () { c.style.transform = ''; });
+    });
+    /* abecedario: la letra que tocás se ve grande */
+    document.querySelectorAll('.cz-tipo').forEach(function (t) {
+      var aa = t.querySelector('.cz-aa'), abc = t.querySelector('.cz-abc');
+      [].slice.call(abc.childNodes).forEach(function (n) {
+        if (n.nodeType !== 3) return;
+        var f = document.createDocumentFragment();
+        n.nodeValue.trim().split('').forEach(function (l) { var s = document.createElement('i'); s.textContent = l; f.appendChild(s); });
+        n.replaceWith(f);
+      });
+      function ver(e) { if (e.target.tagName === 'I') aa.textContent = e.target.textContent; }
+      abc.addEventListener('pointerover', ver); abc.addEventListener('click', ver);
+      t.addEventListener('pointerleave', function () { aa.textContent = 'Aa'; });
+    });
+    /* comparador: hace el pase de bocetos a app al llegar y queda en el medio */
+    document.querySelectorAll('.cz-ba').forEach(function (b) {
+      var i = b.querySelector('input'), usado = false;
+      i.addEventListener('pointerdown', function () { usado = true; }); i.addEventListener('keydown', function () { usado = true; });
+      if (quieto) return;
+      function poner(v) { i.value = v; b.style.setProperty('--x', v + '%'); }
+      poner(100);
+      new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return;
+        o.disconnect(); var t0 = 0;
+        requestAnimationFrame(function paso(t) {
+          if (usado) return;
+          t0 = t0 || t; var p = Math.min(1, (t - t0) / 2600), q = p < 0.6 ? 100 - 88 * (1 - Math.pow(1 - p / 0.6, 3)) : 12 + 38 * (1 - Math.pow(1 - (p - 0.6) / 0.4, 3));
+          poner(q.toFixed(2)); if (p < 1) requestAnimationFrame(paso);
+        });
+      }, { threshold: 0.45 }).observe(b);
+    });
+  })();
+</script>

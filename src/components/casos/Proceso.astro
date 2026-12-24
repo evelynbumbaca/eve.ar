@@ -1,21 +1,32 @@
 ---
-/* Todo el proceso, a la vista: un recuadro por tema. */
+/* El proceso contado con piezas: tarjetas que se juntan, lista que se tilda y mapa que se dibuja. */
 import T from '../T.astro';
-import type { CaseContent } from '../../data/cases/types';
-import { get, flat } from './comun';
-interface Props { c: CaseContent; id: string; cards: { n: string; es: string; en: string }[] }
-const { c, id, cards } = Astro.props;
+import type { CaseContent, Bilingual, TreeNode } from '../../data/cases/types';
+import { get } from './comun';
+interface Props { c: CaseContent; id: string; pares: { n: string; a: Bilingual; b: Bilingual }[] }
+const { c, id, pares } = Astro.props;
 const fea = get(c, 'features'), m = get(c, 'sitemap');
+const chat = Astro.slots.has('default');
+const niveles = (k: TreeNode[], d = 0): { es: string; en: string; d: number }[] => k.flatMap((x) => [{ es: x.es, en: x.en, d }, ...niveles(x.kids ?? [], d + 1)]);
 ---
 <section class="cz-s cz-dark cz-proc" id={id}>
   <div class="cz-w">
     <h2 class="rise"><T es="Proceso" en="Process" /></h2>
     <div class="cz-bento cz-mt">
       <slot />
-      <article class="cz-caja rise"><h3>Card sorting</h3><div class="cz-subs">{cards.map((k) => <div class="cz-sub"><p class="cz-num">{k.n}</p><p><T es={k.es} en={k.en} /></p></div>)}</div></article>
-      <article class="cz-caja cz-m7 rise"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></article>
-      <article class="cz-caja cz-m5 cz-prio rise"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul class="cz-chips">{fea.mvp.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></article>
-      <article class="cz-caja rise"><h3><T es={m.es} en={m.en} /></h3><div class="cz-mapa">{m.branches.map((b) => <div><h4><T es={b.title.es} en={b.title.en} /></h4>{b.kids.length > 0 && <ul class="cz-chips">{flat(b.kids).map((k) => <li><T es={k.es} en={k.en} /></li>)}</ul>}</div>)}</div></article>
+      <article class:list={['cz-caja', 'cz-sort', chat ? 'cz-m7' : 'ancha']}><h3>Card sorting</h3><p class="cz-nota"><T es="Lo que la gente agrupó" en="What people grouped" /></p>
+        <div class="cz-pares">{pares.map((k) => (
+          <div class="cz-par"><p class="cz-num">{k.n}</p><div class="cz-dos"><span><T es={k.a.es} en={k.a.en} /></span><span><T es={k.b.es} en={k.b.en} /></span></div></div>
+        ))}</div>
+      </article>
+      <article class="cz-caja cz-m7 cz-func"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></article>
+      <article class="cz-caja cz-m5 cz-prio"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul>{fea.mvp.map((i) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path d="M7 12.5l3.4 3.4L17.2 9" pathLength="1" /></svg><T es={i.es} en={i.en} /></li>)}</ul></article>
+      <article class="cz-caja cz-arbol" style={`--n:${m.branches.length}`}><h3><T es={m.es} en={m.en} /></h3>
+        <p class="cz-raiz">{m.root}</p>
+        <div class="cz-ramas">{m.branches.map((b) => (
+          <div class="cz-rama"><h4><T es={b.title.es} en={b.title.en} /></h4>{b.kids.length > 0 && <ul>{niveles(b.kids).map((k) => <li style={k.d ? `--d:${k.d}` : undefined}><T es={k.es} en={k.en} /></li>)}</ul>}</div>
+        ))}</div>
+      </article>
       <slot name="fin" />
     </div>
   </div>

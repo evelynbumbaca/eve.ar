@@ -9,8 +9,11 @@
     var T = [
       ['h', 'h2:not(.cz-cajas h2)'],
       ['p', '.cz-lead, .cz-frase, .cz-pt p, .cz-btn, .cz-lk, .cz-datos > div'],
-      ['c', '.cz-cajas > div, .cz-card, .cz-concl, .cz-caja, .cz-sub, .cz-seg, .cz-tipo, .cz-plan, .cz-kit, .cz-marco, .cz-ba, .cz-pbox, .cz-agenda img'],
+      ['c', '.cz-cajas > div, .cz-card, .cz-concl, .cz-caja, .cz-sub, .cz-seg, .cz-tipo, .cz-kit, .cz-ba, .cz-pbox, .cz-agenda img'],
       ['t', '.cz-tel'],
+      ['b', '.cz-franja'],
+      ['m', '.cz-globos > *'],
+      ['j', '.cz-par, .cz-prio li'],
       ['k', '.cz-chips li, .cz-val, .cz-lista > div'],
       ['x', '.cz-col, .cz-bar span'],
       ['s', '.cz-story img'],
@@ -36,9 +39,9 @@
         var e = x.target;
         if (!x.isIntersecting || e.classList.contains('ve')) return;
         e.classList.add('ve');
-        var n = e.matches('.cz-sub') && e.querySelector('.cz-num'); if (n) contar(n);
+        var n = e.matches('.cz-par') && e.querySelector('.cz-num'); if (n) contar(n);
       });
-    }, { rootMargin: '0px 0px -12% 0px' });
+    }, { rootMargin: '30000px 0px -12% 0px' });
     var sale = new IntersectionObserver(function (es) {
       es.forEach(function (x) { if (!x.isIntersecting && x.boundingClientRect.top > innerHeight) x.target.classList.remove('ve'); });
     }, { rootMargin: '0px 0px 15% 0px' });
