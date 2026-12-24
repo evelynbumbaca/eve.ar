@@ -40,7 +40,7 @@ export const site = {
   whatsapp: 'https://wa.me/5491141666617',
   // TODO: pegar la access key de web3forms.com (gratis) para que el formulario
   // envíe directo al mail; mientras esté vacía, compone un mail en el cliente.
-  formKey: '',
+  formKey: 'feede08f-89d9-4fe2-a4ec-7c5cb9406641',
 };
 
 export const social: { label: string; href: string }[] = [
