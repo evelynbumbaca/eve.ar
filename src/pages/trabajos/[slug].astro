@@ -49,7 +49,11 @@ const figmaEmbed = (url: string) => {
   u.searchParams.set('embed-host', 'eve.ar');
   return u.toString();
 };
-const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: string; en: string; nav?: { es: string; en: string } }[];
+const NAV: Record<string, { n: string; es: string; en: string }[]> = {
+  lookap: [{ n: '01', es: 'Research', en: 'Research' }, { n: '02', es: 'Decisiones', en: 'Decisions' }, { n: '03', es: 'Pruebas', en: 'Testing' }, { n: '04', es: 'Identidad', en: 'Identity' }, { n: 'proto', es: 'Prototipo', en: 'Prototype' }, { n: '06', es: 'Proceso', en: 'Process' }],
+  planon: [{ n: '01', es: 'Research', en: 'Research' }, { n: '02', es: 'Pantallas', en: 'Screens' }, { n: '03', es: 'Identidad', en: 'Identity' }, { n: 'proto', es: 'Prototipo', en: 'Prototype' }, { n: '06', es: 'Proceso', en: 'Process' }],
+};
+const navItems = (Nuevo ? NAV[P.id] : blocks.filter((b) => b.t === 'h')) as { t: 'h'; n: string; es: string; en: string; nav?: { es: string; en: string } }[];
 ---
 
 <Base title={`${P.title} — EVE`} description={K?.intro?.es ? (K.intro.es.length > 158 ? K.intro.es.slice(0, 155).replace(/\s+\S*$/, '') + '…' : K.intro.es) : `${P.title} — caso de estudio de Eve, diseñadora multimedia y UX/UI. ${P.disc.es}.`}>
@@ -644,7 +648,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
     </>}
 
     <div class="wrap">
-      {linkBlock && (
+      {linkBlock && !Nuevo && (
         <div class="k-links">
           {linkBlock.items.map((it) => (
             <a href={it.href} target="_blank" rel="noopener noreferrer">
@@ -653,9 +657,9 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
           ))}
         </div>
       )}
-      <div class="c-next">
+      {!Nuevo && <div class="c-next">
         <a href={link(`/trabajos/${NEXT.id}`)}><span class="visually-hidden"><T es="Siguiente caso de estudio" en="Next case study" />: </span>{NEXT.title} <span aria-hidden="true">→</span></a>
-      </div>
+      </div>}
     </div>
   </article>
 

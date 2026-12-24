@@ -1,0 +1,8 @@
+---
+/* cierre: el nombre del otro caso, enorme, sobre su color */
+import T from '../T.astro';
+import { link } from '../../lib/link';
+interface Props { id: string; nombre: string }
+const { id, nombre } = Astro.props;
+---
+<a class={`cz-sig cz-sig-${id}`} href={link(`/trabajos/${id}`)}><T es="Siguiente caso" en="Next case" /><b>{nombre}</b></a>

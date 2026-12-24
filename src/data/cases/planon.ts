@@ -18,8 +18,8 @@ export const planon: CaseContent = {
     tools: 'Figma · Illustrator · Photoshop · After Effects',
   },
   intro: {
-    es: '¿O simplemente te aburrís? PLANON es todo lo que necesitás: las mejores ideas para divertirte y que todos los días sean un buen día. Combina las mejores funcionalidades de las apps de clima y las de planes para el finde.',
-    en: 'Or simply bored? PLANON is all you need: the best ideas to have fun and make every day a good day. It brings together the best of weather apps and weekend planners.',
+    es: '¿Llueve y se te arruinaron los planes del finde? ¿O simplemente te aburrís? PLANON es todo lo que necesitás: las mejores ideas para divertirte y que todos los días sean un buen día. Combina las mejores funcionalidades de las apps de clima y las de planes para el finde.',
+    en: 'Rain ruined your weekend plans? Or simply bored? PLANON is all you need: the best ideas to have fun and make every day a good day. It brings together the best of weather apps and weekend planners.',
   },
   blocks: [
     {

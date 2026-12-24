@@ -1,0 +1,16 @@
+---
+import T from '../T.astro';
+import type { CaseContent } from '../../data/cases/types';
+import { get } from './comun';
+interface Props { c: CaseContent; fuente: string; partes: number[]; es: string; en: string }
+const { c, fuente, partes, es, en } = Astro.props;
+const b = get(c, 'brand');
+const osc = (h: string) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) < 140; };
+---
+<section class="cz-pal">{b.swatches.map((s, i) => <div style={`background:${s.hex};color:${osc(s.hex) ? '#fff' : '#16150f'};flex:${partes[i]}`}><b><T es={s.name.es} en={s.name.en} /></b><span>{s.hex}</span></div>)}</section>
+<section class="cz-s">
+  <div class="cz-w cz-ty">
+    <p class="cz-aa rise" aria-hidden="true">Aa</p>
+    <div class="rise"><h2 class="cz-letra">{fuente}</h2><p class="cz-lead"><T es={es} en={en} /></p></div>
+  </div>
+</section>

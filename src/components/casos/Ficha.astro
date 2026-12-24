@@ -6,6 +6,7 @@ import { get } from './comun';
 interface Props { c: CaseContent; year: string }
 const { c, year } = Astro.props;
 const os = get(c, 'os').items;
+const be = get(c, 'links')?.items.find((l) => l.href.includes('behance'));
 ---
 <section class="cz-s">
   <div class="cz-w">
@@ -15,6 +16,8 @@ const os = get(c, 'os').items;
         <div><dt><T es="Contexto" en="Context" /></dt><dd><T es={c.meta.context.es} en={c.meta.context.en} />, {year}</dd></div>
         <div><dt><T es="Rol" en="Role" /></dt><dd><T es={c.meta.role.es} en={c.meta.role.en} /></dd></div>
         <div><dt><T es="Herramientas" en="Tools" /></dt><dd>{c.meta.tools}</dd></div>
+        <a class="cz-btn cz-neg" href="#s-proto"><T es="Probar el prototipo" en="Try the prototype" /></a>
+        {be && <a class="cz-lk" href={be.href} target="_blank" rel="noopener noreferrer"><T es={be.es} en={be.en} /></a>}
       </dl>
     </div>
     <div class="cz-3 cz-mt">

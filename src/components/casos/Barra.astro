@@ -4,10 +4,9 @@
 <script is:inline>
   (function () {
     var barra = document.querySelector('.topbar'), nav = document.querySelector('.k-nav');
-    var S = [].slice.call(document.querySelectorAll('.cz-hero, .cz-s')).map(function (e) {
+    var S = [].slice.call(document.querySelectorAll('.cz > *')).map(function (e) {
       var c = getComputedStyle(e).color.match(/\d+/g);
-      var texto = e.classList.contains('cz-hero') ? e.closest('.cz-lookap') : +c[0] > 128;
-      return { e: e, oscuro: !!texto };
+      return { e: e, oscuro: e.matches('.cz-foto, .cz-lookap .cz-pal') ? false : e.matches('.cz-planon .cz-vid') || +c[0] > 128 };
     });
     function claro(y) {
       for (var i = 0; i < S.length; i++) { var r = S[i].e.getBoundingClientRect(); if (r.top <= y && r.bottom > y) return !S[i].oscuro; }
@@ -22,5 +21,8 @@
     function pedir() { if (!t) t = requestAnimationFrame(ver); }
     addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir);
     ver();
+    /* los videos solo corren cuando están a la vista */
+    var V = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.cz-vid, .cz-hv').forEach(function (v) { V.observe(v); });
   })();
 </script>

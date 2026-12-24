@@ -1,0 +1,20 @@
+---
+/* Todo el proceso, a la vista: card sorting, funciones, MVP y arquitectura. */
+import T from '../T.astro';
+import type { CaseContent } from '../../data/cases/types';
+import { get, flat } from './comun';
+interface Props { c: CaseContent; id: string; cards: { n: string; es: string; en: string }[] }
+const { c, id, cards } = Astro.props;
+const fea = get(c, 'features'), m = get(c, 'sitemap');
+---
+<section class="cz-s cz-dark cz-proc" id={id}>
+  <div class="cz-w">
+    <h2 class="rise"><T es="Proceso" en="Process" /></h2>
+    <slot />
+    <div class="cz-fila rise"><h3>Card sorting</h3><div class="cz-3">{cards.map((k) => <div><p class="cz-num">{k.n}</p><p><T es={k.es} en={k.en} /></p></div>)}</div></div>
+    <div class="cz-fila rise"><h3><T es={fea.lead!.es} en={fea.lead!.en} /></h3><ul class="cz-chips">{fea.items.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></div>
+    <div class="cz-fila rise"><h3><T es={fea.mvpTitle.es} en={fea.mvpTitle.en} /></h3><ul class="cz-chips cz-lleno">{fea.mvp.map((i) => <li><T es={i.es} en={i.en} /></li>)}</ul></div>
+    <div class="cz-fila rise"><h3><T es={m.es} en={m.en} /></h3><div class="cz-map">{m.branches.map((b) => <div><h4><T es={b.title.es} en={b.title.en} /></h4><ul>{flat(b.kids).map((k) => <li><T es={k.es} en={k.en} /></li>)}</ul></div>)}</div></div>
+    <slot name="fin" />
+  </div>
+</section>

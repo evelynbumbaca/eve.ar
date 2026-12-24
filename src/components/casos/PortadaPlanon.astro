@@ -1,0 +1,59 @@
+---
+/* Portada: dos celulares en 3D que flotan, siguen el cursor y cambian de plan junto con el color del fondo. */
+import { link } from '../../lib/link';
+const P = 'projects/planon';
+const planes = [
+  { src: 'inicio-2', c: '#bcdc92' },
+  { src: 'panel-malba', c: '#b5e3cb' },
+  { src: 'panel-her', c: '#f28573' },
+  { src: 'panel-waffles', c: '#ffc64b' },
+  { src: 'panel-lolla', c: '#a8e7ef' },
+];
+const canto = Array.from({ length: 12 }, (_, i) => i);
+---
+<header class="cz-hero cz-p3" data-p3>
+  <div class="p3-esc" aria-hidden="true">
+    <div class="p3-rig">
+      <div class="p3-som p3-a"></div>
+      <div class="p3-som p3-b"></div>
+      <div class="p3-cel p3-a">
+        {canto.map((i) => <i style={`transform:translateZ(${-i * 1.5}px)`}></i>)}
+        <div class="p3-pan"><img class="on" src={link(`/${P}/home-hoy.jpg`)} alt="" width="428" height="926" /></div>
+      </div>
+      <div class="p3-cel p3-b">
+        {canto.map((i) => <i style={`transform:translateZ(${-i * 1.5}px)`}></i>)}
+        <div class="p3-pan">{planes.map((p, i) => <img class:list={[{ on: i === 0 }]} data-c={p.c} src={link(`/${P}/${p.src}.jpg`)} alt="" width="428" height="926" decoding="async" />)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="cz-w"><h1>PLANON</h1></div>
+</header>
+
+<script is:inline>
+  (function () {
+    var H = document.querySelector('[data-p3]'), rig = H.querySelector('.p3-rig'), F = [].slice.call(H.querySelectorAll('.p3-b .p3-pan img')), n = 0, visto = true;
+    H.style.setProperty('--fondo', F[n].dataset.c);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var A = H.querySelector('.p3-cel.p3-a'), B = H.querySelector('.p3-cel.p3-b'), sA = H.querySelector('.p3-som.p3-a'), sB = H.querySelector('.p3-som.p3-b');
+    var mx = 0, my = 0, x = 0, y = 0, raf = 0;
+    H.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+    H.addEventListener('pointerleave', function () { mx = my = 0; });
+    function paso(t) {
+      t /= 1000; x += (mx - x) * 0.05; y += (my - y) * 0.05;
+      var s = Math.min(1, scrollY / innerHeight);
+      rig.style.transform = 'rotateX(' + (46 - y * 16 - s * 16 + Math.sin(t * 0.5) * 1.6) + 'deg) rotateZ(' + (-32 + x * 16 + s * 10 + Math.sin(t * 0.38) * 2.2) + 'deg)';
+      var a = Math.sin(t * 0.9) * 16, b = Math.sin(t * 0.9 + 1.7) * 22;
+      A.style.setProperty('--z', a + 'px'); B.style.setProperty('--z', b + 'px');
+      sA.style.opacity = 0.36 - a / 140; sB.style.opacity = 0.36 - b / 140;
+      raf = visto ? requestAnimationFrame(paso) : 0;
+    }
+    new IntersectionObserver(function (e) { visto = e[0].isIntersecting; if (visto && !raf) raf = requestAnimationFrame(paso); }).observe(H);
+    setInterval(function () {
+      if (!visto || document.hidden) return;
+      var va = F[n]; n = (n + 1) % F.length; var vi = F[n];
+      F.forEach(function (f) { f.classList.remove('sale'); });
+      va.classList.add('sale'); va.classList.remove('on'); vi.classList.add('on');
+      H.style.setProperty('--fondo', vi.dataset.c);
+    }, 2800);
+  })();
+</script>

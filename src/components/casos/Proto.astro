@@ -6,11 +6,13 @@ const { url, title, es, en } = Astro.props;
 const u = new URL(url);
 u.hostname = 'embed.figma.com';
 u.searchParams.set('embed-host', 'eve.ar');
+const nodo = u.searchParams.get('node-id');
+if (nodo) u.searchParams.set('node-id', nodo.replace(':', '-'));
 ---
 <section class="cz-s cz-proto" id="s-proto">
   <div class="cz-w">
-    <div class="cz-top">
-      <h2 class="rise"><T es="Probá el prototipo" en="Try the prototype" /></h2>
+    <div class="cz-pt">
+      <h2 class="rise"><T es="Probalo" en="Try it" /></h2>
       <p class="rise"><T es={es} en={en} /></p>
       <a class="cz-btn rise" href={url} target="_blank" rel="noopener noreferrer"><T es="Abrir en otra página" en="Open in a new page" /></a>
     </div>

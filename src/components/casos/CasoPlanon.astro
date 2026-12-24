@@ -4,16 +4,18 @@ import Tel from './Tel.astro';
 import Proto from './Proto.astro';
 import Ficha from './Ficha.astro';
 import Investigacion from './Investigacion.astro';
-import Mapa from './Mapa.astro';
+import Proceso from './Proceso.astro';
+import Paleta from './Paleta.astro';
+import Siguiente from './Siguiente.astro';
+import PortadaPlanon from './PortadaPlanon.astro';
+import Barra from './Barra.astro';
 import { planon as C } from '../../data/cases/planon';
 import { get } from './comun';
 import { link } from '../../lib/link';
-import Barra from './Barra.astro';
 import '../../styles/caso.css';
 
 const { year } = Astro.props;
 const P = 'projects/planon';
-const brand = get(C, 'brand');
 const onb = get(C, 'phones', 0), home = get(C, 'phones', 1), pan = get(C, 'phones', 2);
 const preg = [
   { es: '¿Qué hacés en tu tiempo libre?', en: 'What do you do in your free time?' },
@@ -22,114 +24,83 @@ const preg = [
   { es: '¿Qué te gustaría que tenga una aplicación que te indique planes?', en: 'What would you like in an app that suggests plans?' },
 ];
 const vistas = [{ es: 'Hoy', en: 'Today' }, { es: 'Hora', en: 'Hourly' }, { es: 'Día', en: 'Daily' }];
-const accion = [{ es: 'Cómo llegar', en: 'Get there' }, { es: 'Sacar entrada', en: 'Get tickets' }, { es: 'Dónde ver', en: 'Where to watch' }, { es: 'Ver receta', en: 'See recipe' }];
+const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sacar entrada', en: 'Get tickets', c: '#a8e7ef' }, { es: 'Dónde ver', en: 'Where to watch', c: '#ef6a55' }, { es: 'Ver receta', en: 'See recipe', c: '#ffc64b' }];
 ---
 <div class="cz cz-planon">
-  <header class="cz-hero" style={`background-image:url(${link(`/${P}/hero.jpg`)})`}>
-    <div class="cz-w"><p>PLANON</p><h1><T es="¿Llueve y se te arruinaron los planes del finde?" en="Rain ruined your weekend plans?" /></h1></div>
-  </header>
+  <PortadaPlanon />
 
   <Ficha c={C} year={year} />
 
-  <section class="cz-s cz-top0">
-    <div class="cz-w"><video class="cz-vid" src={link(`/${P}/spot.mp4`)} poster={link(`/${P}/spot.jpg`)} autoplay muted loop playsinline preload="metadata" aria-label="PLANON: llueve, prendés el plan y aparecen ideas para salir o quedarte en casa"></video></div>
-  </section>
+  <video class="cz-vid" src={link(`/${P}/spot.mp4`)} poster={link(`/${P}/spot.jpg`)} autoplay muted loop playsinline preload="metadata" aria-label="PLANON: llueve, se prende el logo y aparecen ideas para salir o quedarte en casa"></video>
 
-  <Proto url={get(C, 'proto').url} title="Prototipo de PLANON en Figma" es="Usalo acá mismo: tocá la pantalla y recorré la app." en="Use it right here: tap the screen and explore the app." />
+  <Investigacion c={C} pasos={[2, 1, 4]} comp={{ es: 'Ninguna de estas aplicaciones te indica qué hacer cuando se te arruinan los planes a causa del clima.', en: 'None of these apps tells you what to do when the weather ruins your plans.' }} />
 
-  <Investigacion c={C} pasos={[2, 1, 4]}
-    comp={{ es: 'Ninguna de estas aplicaciones te indica qué hacer cuando se te arruinan los planes a causa del clima. Y la mayoría están en inglés.', en: 'None of these apps tells you what to do when the weather ruins your plans. And most are in English only.' }}
-    cards={[
-      { n: '100%', es: 'agrupó agregar y quitar un plan del calendario.', en: 'grouped adding and removing a plan from the calendar.' },
-      { n: '70%', es: 'agrupó los planes guardados con el filtro para buscarlos.', en: 'grouped saved plans with the filter to search them.' },
-      { n: '60%', es: 'agrupó los planes sugeridos del día y los guardados.', en: 'grouped the day’s suggested plans and the saved ones.' },
-    ]}>
-    <section class="cz-s cz-color">
-      <div class="cz-w">
-        <div class="cz-top"><h2 class="rise"><T es="Entrevistas" en="Interviews" /></h2><p class="rise"><T es="Entrevistas online a personas que les gusta hacer distintas actividades en su día a día, para entender sus necesidades y definir las funciones principales de la app." en="Online interviews with people who enjoy different activities in their daily life, to understand their needs and define the app’s main features." /></p></div>
-        <div class="cz-2 cz-preg">{preg.map((q) => <p class="rise"><T es={q.es} en={q.en} /></p>)}</div>
-      </div>
-    </section>
-  </Investigacion>
-
-  <section class="cz-s">
-    <div class="cz-w cz-lado">
-      <div><h2 class="rise">Storyboard</h2><p class="rise"><T es="Llueve, se le arruinaron los planes, abre PLANON y se pone a cocinar." en="It rains, his plans are ruined, he opens PLANON and ends up cooking." /></p></div>
-      <img class="rise" src={link(`/${P}/storyboard.webp`)} alt="Storyboard en cuatro cuadros: mira la lluvia por la ventana, agarra el celular, abre PLANON y cocina" width="768" height="646" loading="lazy" decoding="async" />
-    </div>
-  </section>
-
-  <Mapa c={C} id="s-02" />
-
-  <section class="cz-s">
+  <section class="cz-s cz-sage" id="s-02">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise">Task flow</h2><p class="rise"><T es="Un día de lluvia, de abrir la app a ponerse a cocinar." en="A rainy day, from opening the app to cooking." /></p></div>
-      <div class="cz-tels" style="--n:4">
-        <Tel src={`${P}/inicio-2.jpg`} alt="Pantalla de inicio" es="Ingresa en la aplicación" en="Opens the app" />
-        <Tel src={`${P}/home-hora.jpg`} alt="Clima por hora" es="Observa el clima por hora" en="Checks the hourly weather" />
-        <Tel src={`${P}/home-hoy.jpg`} alt="Planes sugeridos" es="Mira los planes sugeridos" en="Looks at the suggested plans" />
-        <Tel src={`${P}/panel-waffles.jpg`} alt="Receta de waffles" es="Toca Ver receta y se pone a cocinar" en="Taps See recipe and starts cooking" />
-      </div>
-    </div>
-  </section>
-
-  <section class="cz-s cz-off" id="s-03" data-prende>
-    <div class="cz-w cz-lado">
-      <div>
-        <h2 class="rise"><T es="Identidad" en="Identity" /></h2>
-        <p class="rise"><T es="Divertido, vintage y rounded. La “O” de ON es un interruptor: cuando se prende, arranca el plan." en="Fun, vintage and rounded. The “O” in ON is a switch: when it goes on, the plan starts." /></p>
-      </div>
-      <button class="cz-onoff" type="button" aria-label="Prender y apagar el logo de PLANON">
-        <svg viewBox="-2 -2 125.97 78.04" aria-hidden="true"><g fill="currentColor"><path d="M26.26,11.07c0,6.7-4.86,10.75-12.87,10.75H4.93v10H1.6V.27H13.39C21.4.27,26.26,4.32,26.26,11.07Zm-3.33,0c0-5-3.33-7.92-9.63-7.92H4.93V18.9H13.3C19.6,18.9,22.93,16,22.93,11.07Z"/><path d="M33.46.27h3.33V28.89H54.43v2.88h-21Z"/><path d="M86,13.9V31.77H82.73V22.5H62.93v9.27H59.69V13.9C59.69,4.68,64.91,0,72.83,0S86,4.68,86,13.9Zm-3.29,5.72v-6C82.73,6.43,79,3,72.83,3s-9.9,3.46-9.9,10.62v6Z"/><path d="M122,13V31.77h-3.33V13.09c0-6.75-3.55-10.12-9.4-10.12-6.08,0-9.9,3.46-9.9,10.89V31.77H96V.27H99.2V5.58C101.27,1.75,105,0,109.87,0,117.34,0,122,4.54,122,13Z"/><path d="M122,55V73.77h-3.33V55.09c0-6.75-3.55-10.12-9.4-10.12-6.08,0-9.9,3.46-9.9,10.89V73.77H96V42.27H99.2v5.31C101.27,43.75,105,42,109.87,42,117.34,42,122,46.54,122,55Z"/><path d="M73.31,44.81a13.21,13.21,0,0,1,0,26.42H16a13.21,13.21,0,1,1,0-26.42H73.31m0-2.81H16A16,16,0,0,0,0,58H0A16,16,0,0,0,16,74H73.31a16,16,0,0,0,16-16h0a16,16,0,0,0-16-16Z"/></g><circle class="bola" cx="72.9" cy="58" r="10.3"/></svg>
-      </button>
-    </div>
-  </section>
-
-  <section class="cz-s">
-    <div class="cz-w">
-      <div class="cz-id">
-        <div class="cz-logo cz-ico rise"><img src={link(`/${P}/icono.svg`)} alt="Ícono de la app PLANON" loading="lazy" /></div>
-        <div class="cz-sw rise">{brand.swatches.map((s) => <div style={`background:${s.hex};color:#16150f`}><b><T es={s.name.es} en={s.name.en} /></b><span>{s.hex}</span></div>)}</div>
-        <div class="cz-type cz-ancho rise"><span class="aa">Aa</span><div><h3>Montserrat Alternates</h3>{brand.font.specs.map((f) => <p style={`font-size:${Math.min(f.size, 30)}px`}><T es={f.es} en={f.en} /> {f.size} pt</p>)}</div></div>
-      </div>
-      <img class="cz-kit rise" src={link(`/${P}/ui-kit.jpg`)} alt="UI kit de PLANON: tarjetas de planes, plan musical y botones" width="2000" height="1250" loading="lazy" decoding="async" />
-    </div>
-  </section>
-
-  <section class="cz-s cz-sage" id="s-04">
-    <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Acá vas a encontrar los mejores planes" en="Here you’ll find the best plans" /></h2><p class="rise"><T es="El onboarding cuenta la idea y termina con tres preguntas, música, salidas y comida, para sugerirte planes según tus favoritos." en="The onboarding explains the idea and ends with three questions, music, outings and food, to suggest plans based on your favorites." /></p></div>
+      <div class="cz-top"><h2 class="rise"><T es="Acá vas a encontrar los mejores planes" en="Here you’ll find the best plans" /></h2><p class="cz-lead rise"><T es="Respondés tres preguntas, música, salidas y comida, y PLANON te sugiere planes según tus favoritos." en="Answer three questions, music, outings and food, and PLANON suggests plans based on your favorites." /></p></div>
       <div class="cz-tels" style="--n:4">{onb.items.map((i) => <Tel src={i.src} alt={i.alt} />)}</div>
     </div>
   </section>
 
-  <section class="cz-s cz-tint">
+  <section class="cz-s cz-tint cz-lila">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="El clima y los planes, juntos" en="The weather and the plans, together" /></h2><p class="rise"><T es="Podés mirar el clima de hoy, por hora o por día. Abajo siempre están los planes para escuchar y para hacer." en="See the weather for today, by the hour or by day. The plans to listen to and to do are always below." /></p></div>
+      <div class="cz-top"><h2 class="rise"><T es="El clima y los planes, juntos" en="The weather and the plans, together" /></h2><p class="cz-lead rise"><T es="Podés mirar el clima de hoy, por hora o por día. Abajo siempre están los planes." en="See the weather for today, by the hour or by day. The plans are always below." /></p></div>
       <div class="cz-tels" style="--n:3">{home.items.map((i, n) => <Tel src={i.src} alt={i.alt} es={vistas[n].es} en={vistas[n].en} />)}</div>
     </div>
   </section>
 
-  <section class="cz-s">
-    <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Cada plan tiene su color" en="Each plan has its color" /></h2><p class="rise"><T es="Para salir al aire libre, ver una película o cocinar alguna receta. El botón cambia según el plan." en="To go outdoors, watch a film or cook a recipe. The button changes with each plan." /></p></div>
-      <div class="cz-tels" style="--n:4">{pan.items.map((i, n) => <Tel src={i.src} alt={i.alt} es={accion[n].es} en={accion[n].en} />)}</div>
-    </div>
+  <section class="cz-s cz-sinb">
+    <div class="cz-w cz-top"><h2 class="rise"><T es="Cada plan tiene su color" en="Each plan has its color" /></h2><p class="cz-lead rise"><T es="Para salir al aire libre, ver una película o cocinar alguna receta. El botón cambia según el plan." en="To go outdoors, watch a film or cook a recipe. The button changes with each plan." /></p></div>
   </section>
+  <section class="cz-col4">{pan.items.map((i, n) => <div style={`background:${accion[n].c}`}><Tel src={i.src} alt={i.alt} es={accion[n].es} en={accion[n].en} /></div>)}</section>
 
-  <section class="cz-s cz-sky">
-    <div class="cz-w cz-lado">
-      <div><h2 class="rise"><T es="Agendar planes" en="Schedule plans" /></h2><p class="rise"><T es="En el calendario ves el pronóstico extendido, así elegís qué día hacer cada plan. También podés agregar uno tuyo." en="The calendar shows the extended forecast, so you choose which day to do each plan. You can also add your own." /></p></div>
+  <section class="cz-dec cz-sky cz-inv">
+    <div class="cz-w">
+      <div><h2 class="rise"><T es="Agendar planes" en="Schedule plans" /></h2><p class="cz-lead rise"><T es="En el calendario ves el pronóstico extendido, así elegís qué día hacer cada plan. También podés agregar uno tuyo." en="The calendar shows the extended forecast, so you choose which day to do each plan. You can also add your own." /></p></div>
       <div class="cz-agenda rise"><img src={link(`/${P}/calendario-celu.webp`)} alt="Calendario de septiembre con el clima de cada día" width="820" height="910" loading="lazy" /><img src={link(`/${P}/calendario-evento.webp`)} alt="Formulario para agregar un evento" width="510" height="762" loading="lazy" /></div>
     </div>
   </section>
 
-  <section class="cz-s cz-dark" id="s-05">
+  <section class="cz-s cz-indigo">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Del prototipo en baja a la app" en="From low-fidelity to the app" /></h2><p class="rise"><T es="Primero ordené el clima arriba y los planes abajo. Después sumé la identidad. Mové la línea para comparar." en="First I placed the weather on top and the plans below. Then I added the identity. Drag the line to compare." /></p></div>
+      <div class="cz-top"><h2 class="rise"><T es="Llueve, y se pone a cocinar" en="It rains, so it’s time to cook" /></h2><p class="cz-lead rise"><T es="El recorrido de un día de lluvia, de abrir la app a la receta de waffles." en="A rainy-day journey, from opening the app to the waffle recipe." /></p></div>
+      <div class="cz-tels" style="--n:4">
+        <Tel src={`${P}/inicio-2.jpg`} alt="Pantalla de inicio" es="Ingresa en la aplicación" en="Opens the app" />
+        <Tel src={`${P}/home-hora.jpg`} alt="Clima por hora" es="Observa el clima por hora" en="Checks the hourly weather" />
+        <Tel src={`${P}/home-hoy.jpg`} alt="Planes sugeridos" es="Mira los planes sugeridos" en="Looks at the suggested plans" />
+        <Tel src={`${P}/panel-waffles.jpg`} alt="Receta de waffles" es="Selecciona la receta" en="Picks the recipe" />
+      </div>
+    </div>
+  </section>
+
+  <section class="cz-marca cz-off" id="s-03" data-prende>
+      <button class="cz-onoff" type="button" aria-label="Prender y apagar el logo de PLANON">
+        <svg viewBox="-2 -2 125.97 78.04" aria-hidden="true"><g fill="currentColor"><path d="M26.26,11.07c0,6.7-4.86,10.75-12.87,10.75H4.93v10H1.6V.27H13.39C21.4.27,26.26,4.32,26.26,11.07Zm-3.33,0c0-5-3.33-7.92-9.63-7.92H4.93V18.9H13.3C19.6,18.9,22.93,16,22.93,11.07Z"/><path d="M33.46.27h3.33V28.89H54.43v2.88h-21Z"/><path d="M86,13.9V31.77H82.73V22.5H62.93v9.27H59.69V13.9C59.69,4.68,64.91,0,72.83,0S86,4.68,86,13.9Zm-3.29,5.72v-6C82.73,6.43,79,3,72.83,3s-9.9,3.46-9.9,10.62v6Z"/><path d="M122,13V31.77h-3.33V13.09c0-6.75-3.55-10.12-9.4-10.12-6.08,0-9.9,3.46-9.9,10.89V31.77H96V.27H99.2V5.58C101.27,1.75,105,0,109.87,0,117.34,0,122,4.54,122,13Z"/><path d="M122,55V73.77h-3.33V55.09c0-6.75-3.55-10.12-9.4-10.12-6.08,0-9.9,3.46-9.9,10.89V73.77H96V42.27H99.2v5.31C101.27,43.75,105,42,109.87,42,117.34,42,122,46.54,122,55Z"/><path d="M73.31,44.81a13.21,13.21,0,0,1,0,26.42H16a13.21,13.21,0,1,1,0-26.42H73.31m0-2.81H16A16,16,0,0,0,0,58H0A16,16,0,0,0,16,74H73.31a16,16,0,0,0,16-16h0a16,16,0,0,0-16-16Z"/></g><circle class="bola" cx="72.9" cy="58" r="10.3"/></svg>
+      </button>    <p class="cz-lead rise"><T es="Divertido, vintage y rounded. La “O” de ON es un interruptor: cuando se prende, arranca el plan." en="Fun, vintage and rounded. The “O” in ON is a switch: when it goes on, the plan starts." /></p>
+  </section>
+  <Paleta c={C} fuente="Montserrat Alternates" partes={[4, 3, 2, 1]} es="Redonda y divertida, como el resto de la app." en="Round and fun, like the rest of the app." />
+  <img class="cz-kit" src={link(`/${P}/ui-kit.jpg`)} alt="UI kit de PLANON: tarjetas de planes, plan musical y botones" width="2000" height="1250" loading="lazy" decoding="async" />
+
+  <section class="cz-s cz-noche" id="s-04">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Del prototipo en baja a la app" en="From low-fidelity to the app" /></h2><p class="cz-lead rise"><T es="Primero ordené el clima arriba y los planes abajo. Después sumé la identidad. Mové la línea para comparar." en="First I placed the weather on top and the plans below. Then I added the identity. Drag the line to compare." /></p></div>
       <div class="cz-ba" style="--x:50%"><img src={link(`/${P}/fid-alta.webp`)} alt="Cuatro pantallas finales" width="1660" height="860" loading="lazy" /><img class="lo" src={link(`/${P}/fid-baja.webp`)} alt="Las mismas pantallas en baja" width="1660" height="760" loading="lazy" /><i></i><input type="range" min="0" max="100" value="50" aria-label="Comparar prototipo en baja y app final" /></div>
     </div>
   </section>
+
+  <Proto url={get(C, 'proto').url} title="Prototipo de PLANON en Figma" es="Mirá el clima y elegí un plan para hoy." en="Check the weather and pick a plan for today." />
+
+  <Proceso c={C} id="s-06" cards={[
+    { n: '100%', es: 'agrupó agregar y quitar un plan del calendario.', en: 'grouped adding and removing a plan from the calendar.' },
+    { n: '70%', es: 'agrupó los planes guardados con el filtro para buscarlos.', en: 'grouped saved plans with the filter to search them.' },
+    { n: '60%', es: 'agrupó los planes sugeridos del día y los guardados.', en: 'grouped the day’s suggested plans and the saved ones.' },
+  ]}>
+    <div class="cz-fila rise"><h3><T es="Entrevistas" en="Interviews" /></h3><div class="cz-2 cz-preg">{preg.map((q) => <p><T es={q.es} en={q.en} /></p>)}</div></div>
+    <Fragment slot="fin">
+      <div class="cz-fila rise"><h3>Storyboard</h3><img class="cz-story" src={link(`/${P}/storyboard.webp`)} alt="Storyboard en cuatro cuadros: mira la lluvia por la ventana, agarra el celular, abre PLANON y cocina" width="768" height="646" loading="lazy" decoding="async" /></div>
+    </Fragment>
+  </Proceso>
+  <Siguiente id="lookap" nombre="Lookap" />
 </div>
 <Barra />
 
