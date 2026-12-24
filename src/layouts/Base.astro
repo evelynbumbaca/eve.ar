@@ -136,9 +136,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
           }
           var navA = e.target.closest('.overlay nav a');
           if (navA) {
-            closeMenu();
+            var u0 = new URL(navA.href, location.href);
+            // a otra página: el menú queda de fondo hasta que carga (ver PageTransition); si no, se cierra
+            if (u0.pathname === location.pathname || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) closeMenu();
             try {
-              var u = new URL(navA.href, location.href);
+              var u = u0;
               if (u.pathname === location.pathname && u.hash) {
                 e.preventDefault();
                 var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
