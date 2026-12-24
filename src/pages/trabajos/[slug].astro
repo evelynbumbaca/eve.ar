@@ -665,8 +665,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
         </div>
       )}
       <div class="c-next">
-        <span class="lab"><T es="Siguiente caso de estudio" en="Next case study" /></span>
-        <a href={link(`/trabajos/${NEXT.id}`)}>{NEXT.title} <span aria-hidden="true">→</span></a>
+        <a href={link(`/trabajos/${NEXT.id}`)}><span class="visually-hidden"><T es="Siguiente caso de estudio" en="Next case study" />: </span>{NEXT.title} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </article>
@@ -926,10 +925,9 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
 
   /* siguiente proyecto: sutil, de galería */
   .c-next {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+    display: flex; align-items: baseline; justify-content: flex-end; gap: 20px;
     border-top: 1px solid var(--line); padding-top: 22px; margin-top: clamp(30px, 5vh, 60px);
   }
-  .c-next .lab { font-family: var(--sans); font-size: var(--t-xs); font-weight: 500; letter-spacing: 0.01em; color: var(--ink-45); }
   .c-next a {
     display: inline-flex; align-items: baseline; gap: 10px;
     font-family: var(--serif); font-size: var(--fs-q);
