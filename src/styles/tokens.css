@@ -27,16 +27,16 @@
      · Spectral  -> display/editorial (serif protagonista)
      · Inter     -> interfaz, etiquetas, navegacion (grotesca neutra)
      · Spline Sans Mono -> meta, fechas, tags, numeracion ("pienso en sistemas") */
-  --serif: 'Spectral', Georgia, 'Times New Roman', serif;
-  --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;   /* PRUEBA grotesca (antes: 'Spectral', Georgia, serif) */
+  --sans: 'Inter Tight', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mono: 'Spline Sans Mono', 'Courier New', Courier, monospace;
 
   /* escala tipografica fluida */
   --fs-display: clamp(3.2rem, 11vw, 11rem);
-  --fs-h1: clamp(2.2rem, 6vw, 5rem);
+  --fs-h1: clamp(2.2rem, 5.7vw, 5.5rem);
   --fs-h2: clamp(1.6rem, 3.6vw, 2.8rem);
   --fs-h3: clamp(1.15rem, 1.6vw, 1.5rem);
-  --fs-lead: clamp(1.3rem, 2.6vw, 2.1rem);
+  --fs-lead: clamp(1.3rem, 2.2vw, 2.1rem);
   --fs-body: 1rem;
   --fs-small: 0.8125rem;
   --fs-micro: 0.6875rem;
