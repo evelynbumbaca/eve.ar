@@ -1,0 +1,63 @@
+---
+import T from '../T.astro';
+import { magnolia as C } from '../../data/cases/magnolia';
+import { link } from '../../lib/link';
+import { get } from './comun';
+import Ficha from './Ficha.astro';
+import Video from './Video.astro';
+import Tipografia from './Tipografia.astro';
+import Siguiente from './Siguiente.astro';
+import Barra from './Barra.astro';
+import Entrada from './Entrada.astro';
+interface Props { year: string }
+const { year } = Astro.props;
+const P = 'projects/magnolia';
+const p = [0, 1].map((n) => get(C, 'p', n));
+const versiones = [['#7F2704', 'logo-crema', 'en crema sobre terracota'], ['#1F1410', 'logo-noche', 'a color sobre fondo oscuro'], ['#F2E7DC', 'logo', 'a color sobre crema']];
+---
+<div class="cz cz-magno">
+  <header class="cz-hero">
+    <img class="cz-hv" src={link(`/${P}/cartel.jpg`)} alt="Cartel de Magnolia sobre una pared de madera" width="2200" height="1650" />
+    <div class="cz-w"><h1>Magnolia</h1></div>
+  </header>
+
+  <Ficha c={C} year={year} serv={{ es: 'Identidad de marca', en: 'Brand identity' }} />
+
+  <Video src={`${P}/presentacion.mp4`} poster={`${P}/presentacion-poster.jpg`} label="Presentación de marca" sonido />
+
+  <section class="cz-s" id="s-01">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Identidad" en="Identity" /></h2><p class="cz-lead rise"><T es={p[0].es} en={p[0].en} /></p></div>
+      <div class="cz-ident">
+        <div class="cz-tab">
+          <div class="cz-pieza t7" style="background:#F2E7DC"><img class="m" src={link(`/${P}/logo.svg`)} alt="Logo de Magnolia" width="656" height="551" loading="lazy" decoding="async" /></div>
+          <div class="cz-pieza t5"><img class="ic" src={link(`/${P}/icono.svg`)} alt="Símbolo de Magnolia: una flor de cuatro pétalos" width="336" height="336" loading="lazy" decoding="async" /></div>
+        </div>
+        <Tipografia c={C} partes={[3, 2, 2, 2, 2]} />
+      </div>
+    </div>
+  </section>
+
+  <img class="cz-sangre" src={link(`/${P}/relieve.jpg`)} alt="Logo de Magnolia impreso en relieve sobre papel texturado" width="2200" height="1650" loading="lazy" decoding="async" />
+
+  <div class="cz-franjas cz-vers">
+    {versiones.map(([bg, f, alt]) => <div class="cz-franja" style={`background:${bg}`}><img src={link(`/${P}/${f}.svg`)} alt={`Logo de Magnolia ${alt}`} width="656" height="551" loading="lazy" decoding="async" /></div>)}
+  </div>
+
+  <section class="cz-s" id="s-02">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Aplicaciones" en="Applications" /></h2><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div>
+      <div class="cz-tab">
+        <img class="cz-pieza t12 ancha" src={link(`/${P}/taza.jpg`)} alt="Taza enlozada blanca con el logo de Magnolia en negro" width="1800" height="1333" loading="lazy" decoding="async" />
+        <img class="cz-pieza t6 cuad" src={link(`/${P}/remera.jpg`)} alt="Remera negra con el logo de Magnolia en crema, en un patio con muebles de madera" width="1080" height="1080" loading="lazy" decoding="async" />
+        <img class="cz-pieza t6 cuad" style="object-position:22% 50%" src={link(`/${P}/flyer-mockup.jpg`)} alt="Flyer de Magnolia sostenido en la mano sobre el pasto" width="1024" height="765" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <img class="cz-sangre" src={link(`/${P}/tarjeta.jpg`)} alt="Tarjeta personal de Magnolia sobre listones de madera" width="2200" height="1650" loading="lazy" decoding="async" />
+
+  <Siguiente id="black-lounge" nombre="Black Lounge Studio" />
+</div>
+<Barra />
+<Entrada />

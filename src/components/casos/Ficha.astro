@@ -3,8 +3,8 @@
 import T from '../T.astro';
 import type { CaseContent } from '../../data/cases/types';
 import { get } from './comun';
-interface Props { c: CaseContent; year: string }
-const { c, year } = Astro.props;
+interface Props { c: CaseContent; year: string; serv?: { es: string; en: string } }
+const { c, year, serv = { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' } } = Astro.props;
 const os = get(c, 'os').items;
 /* el punto queda pegado a la palabra anterior: nunca empieza un renglón */
 const pt = (t: string) => t.replaceAll(' · ', '\u00a0· ');
@@ -12,7 +12,7 @@ const pt = (t: string) => t.replaceAll(' · ', '\u00a0· ');
 <section class="cz-s cz-res">
   <dl class="cz-datos rise">
       <div><dt><T es="Contexto" en="Context" /></dt><dd><T es={pt(c.meta.context.es)} en={pt(c.meta.context.en)} /></dd></div>
-      <div><dt><T es="Servicios" en="Services" /></dt><dd><T es={pt("Diseño UX/UI · App")} en={pt("UX/UI Design · App")} /></dd></div>
+      <div><dt><T es="Servicios" en="Services" /></dt><dd><T es={pt(serv.es)} en={pt(serv.en)} /></dd></div>
       <div><dt><T es="Año" en="Year" /></dt><dd>{year}</dd></div>
       <div><dt><T es="Rol" en="Role" /></dt><dd><T es={pt(c.meta.role.es)} en={pt(c.meta.role.en)} /></dd></div>
       <div><dt><T es="Herramientas" en="Tools" /></dt><dd>{pt(c.meta.tools)}</dd></div>

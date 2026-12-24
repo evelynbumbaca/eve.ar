@@ -1,0 +1,84 @@
+---
+import T from '../T.astro';
+import { blackLounge as C } from '../../data/cases/black-lounge';
+import { link } from '../../lib/link';
+import { get } from './comun';
+import Ficha from './Ficha.astro';
+import Video from './Video.astro';
+import Tipografia from './Tipografia.astro';
+import Siguiente from './Siguiente.astro';
+import Barra from './Barra.astro';
+import Entrada from './Entrada.astro';
+interface Props { year: string }
+const { year } = Astro.props;
+const P = 'projects/black-lounge';
+const p = [0, 1, 2].map((n) => get(C, 'p', n)), camp = get(C, 'split');
+const afiches = [['crema', 'Afiche crema con el logo en rosa y trazos negros'], ['persa', 'Afiche rosa persa con el logo en crema'], ['rosa', 'Afiche rosa con el logo en crema y negro'], ['negro', 'Afiche negro con el logo en rosa y trazos blancos'], ['noche', 'Afiche negro con el logo en crema y trazos rosas'], ['black', 'Afiche negro con el logo rosa recortado como sticker']];
+const patrones = [['negro', 'Patrón de trazos de pincel en negro sobre blanco'], ['stickers', 'Patrón de stickers con las versiones del logo'], ['rosa', 'Patrón de trazos de pincel en rosas']];
+---
+<div class="cz cz-black">
+  <header class="cz-hero">
+    <img class="cz-hv" src={link(`/${P}/hero.jpg`)} alt="Afiches de Black Lounge Studio pegados en la calle" width="2400" height="1600" />
+    <div class="cz-w"><h1>Black Lounge Studio</h1></div>
+  </header>
+
+  <Ficha c={C} year={year} serv={{ es: 'Rebranding · Identidad', en: 'Rebranding · Identity' }} />
+
+  <Video src={`${P}/presentacion.mp4`} poster={`${P}/presentacion-poster.jpg`} label="Presentación de marca" sonido />
+
+  <section class="cz-s" id="s-01">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Identidad" en="Identity" /></h2><p class="cz-lead rise"><T es={p[0].es} en={p[0].en} /></p></div>
+      <div class="cz-ident">
+        <div class="cz-tab">
+          <div class="cz-pieza t7" style="background:#FEFDF8"><img src={link(`/${P}/logo.webp`)} alt="Logo de Black Lounge Studio" width="1507" height="1300" loading="lazy" decoding="async" /></div>
+          <video class="cz-pieza cz-mv t5" src={link(`/${P}/monograma.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Monograma BK pasando por las versiones de color"></video>
+          <video class="cz-pieza cz-mv t4 alto" src={link(`/${P}/monograma-story.mp4`)} autoplay muted loop playsinline preload="metadata" aria-label="Monograma BK en formato vertical"></video>
+          <div class="cz-pieza t8" style="background:#FF80B5"><img class="h" src={link(`/${P}/logo-h.webp`)} alt="Logo horizontal de Black Lounge Studio" width="2210" height="903" loading="lazy" decoding="async" /></div>
+        </div>
+        <Tipografia c={C} partes={[3, 2, 2, 3, 2]} />
+      </div>
+    </div>
+  </section>
+
+  <img class="cz-sangre" src={link(`/${P}/stickers-calle.jpg`)} alt="Stickers y afiches de Black Lounge Studio pegados en una pared con grafitis" width="2400" height="1600" loading="lazy" decoding="async" />
+
+  <section class="cz-s" id="s-02">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Patrones" en="Patterns" /></h2><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div></div>
+  </section>
+  <div class="cz-franjas cz-pats">
+    {patrones.map(([f, alt]) => <div class="cz-franja" role="img" aria-label={alt} style={`background-image:url(${link(`/${P}/pat-${f}.webp`)})`}></div>)}
+  </div>
+
+  <section class="cz-s" id="s-03">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Aplicaciones" en="Applications" /></h2><p class="cz-lead rise"><T es={p[2].es} en={p[2].en} /></p></div>
+      <div class="cz-tab cz-afis">{afiches.map(([f, alt]) => <img class="cz-pieza t4" src={link(`/${P}/af-${f}.webp`)} srcset={`${link(`/${P}/af-${f}-m.webp`)} 800w, ${link(`/${P}/af-${f}.webp`)} 1605w`} sizes="(max-width: 860px) 46vw, 30vw" alt={alt} width="1605" height="2007" loading="lazy" decoding="async" />)}</div>
+    </div>
+  </section>
+
+  <Video src={`${P}/afiches-hd.mp4`} poster={`${P}/afiches-hd.jpg`} label="Afiches en la calle" sonido />
+
+  <section class="cz-dec cz-camp" id="s-04">
+    <div class="cz-w">
+      <div><h2 class="rise"><T es="Campaña" en="Campaign" /></h2><p class="cz-lead rise"><T es={camp.es} en={camp.en} /></p></div>
+      <img class="cz-pieza" src={link(`/${P}/retrato.jpg`)} alt={camp.alt} width="1440" height="1800" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <Video src={`${P}/frascos-hd.mp4`} poster={`${P}/frascos-hd.jpg`} label="Frascos sobre un piso mojado con luz de neón rosa" />
+
+  <section class="cz-s">
+    <div class="cz-w cz-tab">
+      <img class="cz-pieza t12 ancha" src={link(`/${P}/frascos.jpg`)} alt="Frascos ámbar de Lash Shampoo y Lash Oil sobre fondo gris claro" width="2880" height="1920" loading="lazy" decoding="async" />
+      <img class="cz-pieza t6 cuad" src={link(`/${P}/tote.jpg`)} alt="Tote bag blanca con el logo de Black Lounge Studio" width="921" height="921" loading="lazy" decoding="async" />
+      <img class="cz-pieza t6 cuad" src={link(`/${P}/sticker.jpg`)} alt="Sticker redondo con el logo de Black Lounge Studio" width="1100" height="1100" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <Video src={`${P}/spray-hd.mp4`} poster={`${P}/spray-hd.jpg`} label="Lash Shampoo rociando" />
+
+  <Siguiente id="magnolia" nombre="Magnolia" />
+</div>
+<Barra />
+<Entrada />

@@ -6,6 +6,8 @@ import CaseTree from '../../components/CaseTree.astro';
 import CaseDeck from '../../components/CaseDeck.astro';
 import CasoLookap from '../../components/casos/CasoLookap.astro';
 import CasoPlanon from '../../components/casos/CasoPlanon.astro';
+import CasoBlack from '../../components/casos/CasoBlack.astro';
+import CasoMagnolia from '../../components/casos/CasoMagnolia.astro';
 import { projects, caseSample as C } from '../../data/site';
 import { cases } from '../../data/cases';
 import { link } from '../../lib/link';
@@ -21,8 +23,8 @@ const { project: P, next: NEXT } = Astro.props;
 
 /* caso con contenido propio (bloques) o molde genérico */
 const K = cases[P.id];
-/* casos UX con página propia */
-const Nuevo = ({ lookap: CasoLookap, planon: CasoPlanon } as Record<string, any>)[P.id];
+/* casos con página propia */
+const Nuevo = ({ lookap: CasoLookap, planon: CasoPlanon, 'black-lounge': CasoBlack, magnolia: CasoMagnolia } as Record<string, any>)[P.id];
 let figN = 0;
 const blocks = (K?.blocks ?? []).map((b) => (b.t === 'fig' || b.t === 'video' || b.t === 'gallery' || b.t === 'clips' || b.t === 'deck' ? { ...b, n: ++figN } : b));
 const linkBlock = blocks.find((b) => b.t === 'links') as { t: 'links'; items: { es: string; en: string; href: string }[] } | undefined;
@@ -52,6 +54,8 @@ const figmaEmbed = (url: string) => {
 const NAV: Record<string, { n: string; es: string; en: string }[]> = {
   lookap: [{ n: '01', es: 'Research', en: 'Research' }, { n: '02', es: 'Decisiones', en: 'Decisions' }, { n: '03', es: 'Pruebas', en: 'Testing' }, { n: '04', es: 'Identidad', en: 'Identity' }, { n: 'proto', es: 'Prototipo', en: 'Prototype' }, { n: '06', es: 'Proceso', en: 'Process' }],
   planon: [{ n: '01', es: 'Research', en: 'Research' }, { n: '02', es: 'Pantallas', en: 'Screens' }, { n: '03', es: 'Identidad', en: 'Identity' }, { n: 'proto', es: 'Prototipo', en: 'Prototype' }, { n: '06', es: 'Proceso', en: 'Process' }],
+  'black-lounge': [{ n: '01', es: 'Identidad', en: 'Identity' }, { n: '02', es: 'Patrones', en: 'Patterns' }, { n: '03', es: 'Aplicaciones', en: 'Applications' }, { n: '04', es: 'Campaña', en: 'Campaign' }],
+  magnolia: [{ n: '01', es: 'Identidad', en: 'Identity' }, { n: '02', es: 'Aplicaciones', en: 'Applications' }],
 };
 const navItems = (Nuevo ? NAV[P.id] : blocks.filter((b) => b.t === 'h')) as { t: 'h'; n: string; es: string; en: string; nav?: { es: string; en: string } }[];
 ---

@@ -5,8 +5,12 @@
 @font-face { font-family: 'Planon Montserrat'; font-weight: 400; src: url('../../public/projects/planon/montserrat-alternates-400.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Planon Montserrat'; font-weight: 500; src: url('../../public/projects/planon/montserrat-alternates-500.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Planon Montserrat'; font-weight: 700; src: url('../../public/projects/planon/montserrat-alternates.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Black Anton'; font-weight: 400; src: url('../../public/projects/black-lounge/anton.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Magnolia Bebas'; font-weight: 400; src: url('../../public/projects/magnolia/bebas.woff2') format('woff2'); font-display: swap; }
 
 .cz { --main: #b9572c; --tint: #f6e6dc; --dark: #1f0a0e; --hi: #e9a07c; font-family: var(--sans); color: var(--ink); }
+.cz-black { --main: #f33283; --dark: #1d1d1d; --hi: #f33283; }
+.cz-magno { --main: #7f2704; --dark: #1f1410; --hi: #ea8bab; }
 .cz-planon { --main: #fc9347; --tint: #b7bce3; --dark: #28243c; --hi: #bcdc92; }
 .cz :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
 .cz img { max-width: 100%; }
@@ -61,6 +65,8 @@
 .cz-hero .cz-w { flex: 1; min-width: 0; position: relative; z-index: 2; padding-bottom: clamp(36px, 5vw, 76px); overflow: clip; }
 .cz-hero { color: #fff; }
 .cz-planon .cz-hv { object-position: 50% 60%; background: var(--foto) 50% 60% / cover; }
+/* en el celu la portada baja un poco para que la marca entre entera */
+@media (max-aspect-ratio: 1/1) { :is(.cz-black, .cz-magno) .cz-hero { min-height: 62svh; } .cz-black .cz-hv { object-position: 36% 50%; } .cz-magno .cz-hv { object-position: 60% 50%; } }
 @media (max-aspect-ratio: 1/1) { .cz-planon .cz-hv { object-position: 49% 50%; background: var(--foto-celu) 49% 50% / cover; } }
 .cz-planon .cz-hero::before { background: linear-gradient(rgba(10, 18, 12, 0.86), rgba(10, 18, 12, 0.68) 72px, transparent 28%, transparent 45%, rgba(10, 18, 12, 0.72)); }
 .cz-hero h1 { font-weight: 400; font-size: var(--t-hero); line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.05em; }
@@ -184,6 +190,36 @@
 .cz-planon .cz-aa { font-weight: 700; }
 .cz .cz-tipo h3 { font-weight: 400; font-size: var(--t-p); margin-top: 16px; }
 .cz-kit { display: block; width: 100%; height: auto; border-radius: var(--r); }
+
+/* MARCAS: tablero de piezas en la grilla de 12, fotos y franjas de borde a borde */
+.cz-vw { position: relative; }
+.cz-son { position: absolute; left: var(--lado); bottom: clamp(18px, 2vw, 32px); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: rgba(250, 249, 245, 0.92); color: var(--ink); font: 500 var(--t-xs) / 1 var(--sans); cursor: pointer; }
+.cz-son:hover { background: #fff; }
+.cz-son:focus-visible { outline: 2px solid var(--main); outline-offset: 3px; }
+.cz-son :is(.s-off, .w), .cz-son[aria-pressed='true'] :is(.s-on, .x) { display: none; }
+.cz-son[aria-pressed='true'] :is(.s-off, .w) { display: inline; }
+.cz-sangre { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.cz-tab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); }
+.cz-pieza { display: grid; place-items: center; min-width: 0; border-radius: var(--r); overflow: hidden; box-shadow: 0 0 0 1px var(--ink-12); }
+.cz img.cz-pieza, .cz-mv { display: block; width: 100%; height: auto; object-fit: cover; }
+.cz-pieza > img { width: 58%; height: auto; }
+.cz-pieza > img.h { width: 80%; margin: 6% 0; }
+.cz-pieza > img.ic { width: 48%; }
+.cz-pieza > img.m { width: 50%; }
+.cz-magno .cz-pieza.t5 { aspect-ratio: 1; }
+.cz .cz-sig b { text-align: right; }
+.t4 { grid-column: span 4; } .t5 { grid-column: span 5; } .t6 { grid-column: span 6; } .t7 { grid-column: span 7; } .t8 { grid-column: span 8; } .t12 { grid-column: 1 / -1; }
+.cz img.ancha { aspect-ratio: 3 / 2; }
+.cz img.cuad { aspect-ratio: 1; }
+.cz-solo { margin-bottom: 0; }
+.cz-s:has(> .cz-w > .cz-solo) { padding-bottom: var(--cab); }
+.cz-pats .cz-franja { background-size: cover; background-position: center; }
+.cz-vers { min-height: min(72svh, 640px); }
+.cz-vers .cz-franja img { width: min(62%, 280px); height: auto; }
+.cz-camp { background: #ffacd6; }
+.cz-camp > .cz-w > :last-child { grid-column: 8 / -1; }
+.cz-black :is(.cz-aa, .cz-letra) { font-family: 'Black Anton', sans-serif; font-weight: 400; }
+.cz-magno :is(.cz-aa, .cz-letra) { font-family: 'Magnolia Bebas', sans-serif; font-weight: 400; }
 
 /* logo que se prende */
 .cz-off { background: #f1f3ea; transition: background 0.7s var(--ease); align-content: center; }
@@ -395,6 +431,16 @@
   .cz-story { gap: 8px; }
   .cz-story img { border-radius: 12px; }
   .cz-sig { flex-direction: column; }
+  .cz .cz-sig b { text-align: left; }
+  .cz-tab > :is(.t5, .t7, .t8, .t12) { grid-column: 1 / -1; }
+  .cz-tab > :is(.t4, .t6) { grid-column: span 6; }
+  .cz-pieza.t7 { aspect-ratio: 5 / 4; }
+  .cz-mv.alto { display: none; }
+  .cz-pieza.t5 { aspect-ratio: 1; }
+  .cz-sangre { aspect-ratio: 4 / 3; }
+  .cz .cz-vers .cz-franja { flex-basis: 33.33%; padding: 48px 10px; }
+  .cz-vers .cz-franja img { width: 74%; }
+  .cz .cz-pats .cz-franja { flex-basis: 33.33%; min-height: 62vw; }
   .cz-pbox { height: 72svh; }
 }
 
@@ -424,7 +470,7 @@
   .cz-hero h1 { animation: cz-sube 1.2s var(--ease-out) 0.35s both; }
   .cz-hv { animation: cz-abre 2.2s var(--ease-out) both; }
   @supports (animation-timeline: view()) {
-    .cz-foto, .cz-duo, .cz > .cz-vid { animation: cz-marco linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+    .cz-foto, .cz-duo, .cz-sangre, .cz-vw, .cz > .cz-vid { animation: cz-marco linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
   }
 }
 @keyframes cz-sube { from { translate: 0 115%; } }
