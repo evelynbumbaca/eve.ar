@@ -806,7 +806,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
 
 <style>
   .case {
-    padding-bottom: clamp(40px, 8vh, 96px);
+    padding-bottom: 0;
     /* Escala tipográfica del caso. Base 17 px, razón ~1.25, fluida entre 360 y 1440 px.
        Piso de 14 px para todo texto legible. Interlineado: 1.6 cuerpo, 1.4 UI, 1.25 títulos, 1.1 h2. */
     --t-xs: 0.75rem;                                  /* 14 · etiquetas y pies */
@@ -926,7 +926,7 @@ const navItems = blocks.filter((b) => b.t === 'h') as { t: 'h'; n: string; es: s
   /* siguiente proyecto: sutil, de galería */
   .c-next {
     display: flex; align-items: baseline; justify-content: flex-end; gap: 20px;
-    border-top: 1px solid var(--line); padding-top: 22px; margin-top: clamp(30px, 5vh, 60px);
+    margin-top: clamp(30px, 5vh, 60px);
   }
   .c-next a {
     display: inline-flex; align-items: baseline; gap: 10px;

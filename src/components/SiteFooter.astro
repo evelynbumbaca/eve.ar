@@ -62,6 +62,8 @@ const { cta = true, big = false } = Astro.props;
     padding-block: clamp(28px, 5vh, 56px) clamp(28px, 4vh, 44px);
   }
   .site-foot.big { padding-top: clamp(44px, 8vh, 96px); }
+  /* fuera del home: sin raya arriba; el título queda centrado entre el contenido y la fila de datos */
+  .site-foot:not(.big) { border-top: 0; margin-top: 0; padding-top: clamp(60px, 9.5vh, 110px); }
 
   .foot-cta {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
