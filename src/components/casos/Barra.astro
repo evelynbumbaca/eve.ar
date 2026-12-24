@@ -1,9 +1,9 @@
 ---
-/* El logo, el menú y el índice cambian a blanco o negro según la sección que tienen debajo. */
+/* El índice cambia a blanco o negro según la sección que tiene debajo. El logo y el menú quedan en negativo, como en todo el sitio. */
 ---
 <script is:inline>
   (function () {
-    var barra = document.querySelector('.topbar'), nav = document.querySelector('.k-nav');
+    var nav = document.querySelector('.k-nav');
     var S = [].slice.call(document.querySelectorAll('.cz > *')).map(function (e) {
       var c = getComputedStyle(e).color.match(/\d+/g);
       return { e: e, oscuro: e.matches('.cz-foto, .cz-lookap .cz-pal') ? false : e.matches('.cz-planon .cz-vid') || +c[0] > 128 };
@@ -15,7 +15,6 @@
     var t = 0;
     function ver() {
       t = 0;
-      if (barra) { barra.classList.add('cz-barra'); barra.classList.toggle('cz-claro', claro(32)); }
       if (nav) { nav.classList.add('cz-barra'); nav.classList.toggle('cz-claro', claro(innerHeight / 2)); }
     }
     function pedir() { if (!t) t = requestAnimationFrame(ver); }

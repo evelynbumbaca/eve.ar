@@ -57,12 +57,12 @@
 .cz-hero { min-height: 100svh; display: flex; align-items: flex-end; background-size: cover; background-position: 50% 47%; position: relative; }
 .cz-hero { overflow: hidden; }
 .cz-hv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
-.cz-hero::before { z-index: 1; content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(14, 8, 5, 0.78)); }
+.cz-hero::before { z-index: 1; content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(14, 8, 5, 0.72), rgba(14, 8, 5, 0.5) 72px, transparent 26%, transparent 30%, rgba(14, 8, 5, 0.78)); }
 .cz-hero .cz-w { flex: 1; min-width: 0; position: relative; z-index: 2; padding-bottom: clamp(36px, 5vw, 76px); overflow: clip; }
 .cz-hero { color: #fff; }
 .cz-planon .cz-hv { object-position: 50% 60%; background: var(--foto) 50% 60% / cover; }
 @media (max-aspect-ratio: 1/1) { .cz-planon .cz-hv { object-position: 49% 50%; background: var(--foto-celu) 49% 50% / cover; } }
-.cz-planon .cz-hero::before { background: linear-gradient(rgba(10, 18, 12, 0.62), transparent 24%, transparent 45%, rgba(10, 18, 12, 0.72)); }
+.cz-planon .cz-hero::before { background: linear-gradient(rgba(10, 18, 12, 0.86), rgba(10, 18, 12, 0.68) 72px, transparent 28%, transparent 45%, rgba(10, 18, 12, 0.72)); }
 .cz-hero h1 { font-weight: 400; font-size: var(--t-hero); line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.05em; }
 
 
@@ -338,7 +338,7 @@
 .cz-sig { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: clamp(44px, 5vw, 84px) var(--lado); font-size: var(--t-body); }
 .cz-sig b { font-weight: 400; font-size: var(--t-hero); line-height: 0.95; letter-spacing: -0.05em; transition: translate 0.5s var(--ease); }
 .cz-sig:hover b { translate: -1.5% 0; }
-.cz-sig-planon { background: #bcdc92; }
+.cz-sig-planon { background: #484697; color: #fff; }
 .cz-sig-lookap { background: #b9572c; color: #fff; }
 
 /* comparar */
@@ -435,7 +435,7 @@
 
 @media (prefers-reduced-motion: reduce) { .cz-off, .cz-onoff .bola, .cz-seg i, .cz-sig b { transition: none; } .cz-seg i { scale: 1 1; } .cz-toque, .cz-camino ol::after, .cz-camino li, .cz-escribe i { animation: none; } }
 
-/* barra de arriba e índice: blancos o negros según el fondo que tienen debajo */
+/* índice de secciones: blanco o negro según el fondo que tiene debajo */
 .cz-barra { mix-blend-mode: normal !important; }
 .cz-barra.cz-claro { filter: invert(1); }
 body.menu-open .cz-barra.cz-claro { filter: none; }
