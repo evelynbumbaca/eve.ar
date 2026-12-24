@@ -10,8 +10,8 @@
 .cz { --g: clamp(16px, 2vw, 32px); --sec: clamp(68px, 8vw, 132px); --cab: clamp(40px, 4.6vw, 76px); --lado: max(var(--pad), (100vw - var(--sbw, 0px) - 1800px) / 2); }
 .cz-w { margin-inline: var(--lado); }
 :is(.cz-top, .cz-2, .cz-3, .cz-gap > div, .cz-dec > .cz-w, .cz-ty, .cz-fila, .cz-tels) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
-.cz-top > :first-child > :first-child { grid-column: 1 / span 7; }
-.cz-top > :last-child > :last-child { grid-column: 9 / -1; }
+.cz-top > :first-child { grid-column: 1 / span 7; }
+.cz-top > :last-child { grid-column: 9 / -1; }
 .cz-3 > * { grid-column: span 4; }
 .cz-2 > * { grid-column: span 6; }
 .cz-s { padding: var(--sec) 0; }
