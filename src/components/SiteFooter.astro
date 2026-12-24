@@ -61,7 +61,7 @@ const { cta = true, big = false } = Astro.props;
     margin-top: clamp(40px, 8vh, 100px);
     padding-block: clamp(28px, 5vh, 56px) clamp(28px, 4vh, 44px);
   }
-  .site-foot.big { padding-top: clamp(44px, 8vh, 96px); }
+  .site-foot.big { margin-top: 0; padding-top: var(--sp-sec); }
   /* fuera del home: sin raya arriba; el título queda centrado entre el contenido y la fila de datos */
   .site-foot:not(.big) { border-top: 0; margin-top: 0; padding-top: 0; }
   /* raya del ancho de la caja de contenido (de la T de Trabajemos al borde del botón) */

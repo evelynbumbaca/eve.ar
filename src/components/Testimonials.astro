@@ -90,19 +90,19 @@ const items = [
 
 <style>
   .testi {
-    padding-block: clamp(64px, 12vh, 150px) clamp(40px, 7vh, 90px);
+    padding-block: var(--sp-sec);
     border-top: 1px solid var(--line);
   }
 
   /* ---------- cabecera: valoración protagonista ---------- */
   .ts-head {
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    gap: 18px; margin-bottom: clamp(20px, 3.4vh, 40px);
+    gap: 16px; margin-bottom: clamp(20px, 3.4vh, 40px);
   }
   .ts-kicker { color: var(--ink-45); display: block; }
-  .ts-score { display: inline-flex; align-items: center; gap: 18px; }
+  .ts-score { display: inline-flex; align-items: center; gap: 16px; }
   .ts-num { font-family: var(--serif); font-weight: 300; font-size: clamp(3rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.03em; }
-  .ts-score-right { display: grid; gap: 7px; }
+  .ts-score-right { display: grid; gap: 8px; text-align: left; } /* estrellas y texto arrancan en la misma línea */
   .ts-stars { display: inline-flex; gap: 5px; color: var(--orange); font-size: 14px; letter-spacing: 0; line-height: 1; }
   .ts-stars i, .ts-stars.big i { font-style: normal; display: inline-block; }
   .ts-stars.big { font-size: clamp(15px, 1.6vw, 19px); gap: 6px; }
@@ -122,12 +122,12 @@ const items = [
   .ts-who { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; color: var(--ink-45); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 
   .ts-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 36px); margin-top: clamp(24px, 4vh, 44px); }
-  .ts-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .ts-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .ts-count { margin: 0; color: var(--ink-45); font-variant-numeric: tabular-nums; }
   .ts-count b { color: var(--ink); font-weight: 500; }
   .ts-bar { position: relative; display: block; width: clamp(90px, 14vw, 200px); height: 1px; background: var(--ink-18); overflow: hidden; }
   .ts-bar i { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; transform: scaleX(var(--p, 0)); }
-  .ts-arrows { display: inline-flex; gap: 10px; }
+  .ts-arrows { display: inline-flex; gap: 8px; }
   .ts-btn {
     width: 44px; height: 44px; padding: 0; border: 1px solid var(--ink-35); border-radius: 50%;
     display: grid; place-items: center; color: var(--ink);
@@ -141,7 +141,7 @@ const items = [
   .ts-cta {
     margin-top: clamp(40px, 7vh, 72px); text-align: center;
     font-family: var(--serif); font-weight: 300; font-size: var(--fs-q); letter-spacing: -0.01em; color: var(--ink-60);
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 10px 14px;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 8px 16px;
   }
   .ts-cta a { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: opacity var(--dur-micro) var(--ease-quint); }
   .ts-cta a:hover { opacity: 0.65; }

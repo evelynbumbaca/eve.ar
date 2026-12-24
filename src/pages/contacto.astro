@@ -29,14 +29,14 @@ import T from '../components/T.astro';
 </Base>
 
 <style>
-  .page { padding-top: clamp(110px, 16vh, 170px); }
-  .kicker { display: block; color: var(--ink-60); margin-bottom: clamp(16px, 2.5vh, 26px); }
+  .page { padding-top: var(--sp-page); }
+  .kicker { display: block; color: var(--ink-60); margin-bottom: clamp(16px, 2.5vh, 24px); }
   .c-line {
     font-family: var(--serif); font-weight: 300; font-size: var(--fs-h1);
     line-height: 1.04; letter-spacing: -0.02em; color: var(--ink); max-width: 22ch;
   }
   .c-sub {
-    margin-top: 18px; font-family: var(--sans); font-size: var(--fs-body);
+    margin-top: 16px; font-family: var(--sans); font-size: var(--fs-body);
     line-height: 1.55; color: var(--ink-80); max-width: 56ch;
   }
   .c-form { margin-top: clamp(32px, 5vh, 56px); }

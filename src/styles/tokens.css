@@ -47,6 +47,12 @@
   --pad: clamp(20px, 4vw, 64px);
   --gap: clamp(16px, 1.8vw, 26px);
   --section: clamp(72px, 13vh, 168px);
+  /* ritmo vertical: una sola medida por función (compu 1440 / celu 390) */
+  --sp-sec: clamp(72px, 6.67vw, 120px);     /* aire de sección, igual arriba y abajo: 96 / 72 */
+  --sp-page: clamp(110px, 16vh, 170px);     /* arranque de cada página, bajo el menú */
+  --sp-break: clamp(72px, 14vh, 160px);     /* casos: imagen grande que corta el relato */
+  --sp-block: clamp(48px, 8vh, 88px);       /* casos: entre un bloque y el siguiente */
+  --sp-near: clamp(32px, 5vh, 56px);        /* casos: texto y la pieza que acompaña */
 
   /* ---------- movimiento (valores de research: easeOutExpo/Quint) ---------- */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);

@@ -65,9 +65,9 @@ const products = [
 </Base>
 
 <style>
-  .page { padding-top: clamp(120px, 18vh, 200px); }
+  .page { padding-top: var(--sp-page); }
   .page-head { margin-bottom: clamp(40px, 7vh, 90px); }
-  .kicker { display: block; color: var(--ink-60); margin-bottom: clamp(20px, 3vh, 34px); }
+  .kicker { display: block; color: var(--ink-60); margin-bottom: clamp(20px, 3vh, 32px); }
   .page-title {
     font-family: var(--serif);
     font-weight: 400;
@@ -79,7 +79,7 @@ const products = [
   .page-title .reveal, .page-title .revfill { display: block; }
 
   .soon-line {
-    margin-top: 22px;
+    margin-top: 24px;
     max-width: 46ch;
     color: var(--ink-80);
     font-size: var(--fs-body);
@@ -100,7 +100,7 @@ const products = [
   .shop-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: clamp(20px, 2.4vw, 36px) clamp(16px, 1.8vw, 26px);
+    gap: clamp(20px, 2.4vw, 36px) clamp(16px, 1.8vw, 24px);
   }
   .shop-grid.is-soon .product {
     opacity: 0.45;
@@ -120,7 +120,7 @@ const products = [
   .product-meta p {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     margin-top: 5px;
     font-family: var(--sans);
     font-size: 12px;

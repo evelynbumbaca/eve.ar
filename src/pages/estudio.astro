@@ -143,12 +143,12 @@ const toolGroups = [
 </Base>
 
 <style>
-  .page { padding-top: clamp(110px, 16vh, 170px); }
+  .page { padding-top: var(--sp-page); }
 
   .estudio-grid {
     display: grid;
     grid-template-columns: minmax(220px, 0.8fr) 1.2fr;
-    gap: clamp(28px, 5vw, 80px);
+    gap: clamp(24px, 5vw, 80px);
     align-items: start;
     margin-bottom: var(--section);
   }
@@ -160,7 +160,7 @@ const toolGroups = [
     font-size: var(--fs-lead);
     line-height: 1.4;
     letter-spacing: -0.01em;
-    margin-bottom: 1.2em;
+    margin-bottom: 24px;
   }
   .bio p { max-width: 52ch; color: var(--ink-80); }
 
@@ -189,10 +189,10 @@ const toolGroups = [
     color: var(--ink);
     max-width: 48ch;
   }
-  .disc-lead + .disc-lead { margin-top: clamp(14px, 2vh, 22px); color: var(--ink-80); }
+  .disc-lead + .disc-lead { margin-top: 16px; color: var(--ink-80); }
   .disc-tags {
     max-width: 70ch;
-    margin-top: clamp(20px, 3vh, 30px);
+    margin-top: 24px;
     color: var(--ink-45);
     font-size: 12px;
     letter-spacing: 0.06em;
@@ -205,11 +205,11 @@ const toolGroups = [
   .cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(28px, 5vw, 80px);
+    gap: clamp(24px, 5vw, 80px);
     border-top: 1px solid var(--line);
     padding-top: clamp(28px, 4vh, 48px);
   }
-  .col-h { color: var(--ink-60); margin-bottom: 18px; }
+  .col-h { color: var(--ink-60); margin-bottom: 16px; }
   .approach { color: var(--ink-80); line-height: 1.55; max-width: 46ch; }
 
   .tools { display: grid; gap: 16px; }
