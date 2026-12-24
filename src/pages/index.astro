@@ -5,6 +5,8 @@ import PacksSection from '../components/PacksSection.astro';
 import Testimonials from '../components/Testimonials.astro';
 import FloatingCta from '../components/FloatingCta.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+
+const SHOW_REVIEWS = false;
 ---
 
 <Base>
@@ -23,7 +25,8 @@ import SiteFooter from '../components/SiteFooter.astro';
 
   <HomeIntro />
   <PacksSection />
-  <Testimonials />
+  {/* Reseñas ocultas hasta tener testimonios reales: para mostrarlas, poner SHOW_REVIEWS en true */}
+  {SHOW_REVIEWS && <Testimonials />}
   <SiteFooter big />
   <FloatingCta />
 </Base>
