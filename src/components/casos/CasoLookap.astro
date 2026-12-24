@@ -79,17 +79,20 @@ const max = Math.max(...seg.map((r) => r.s));
 
   <section class="cz-s cz-tint">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Del papel a la pantalla" en="From paper to screen" /></h2><p class="cz-lead rise"><T es="Fui subiendo la fidelidad de a poco. Esta es la pantalla de ingreso en cada etapa." en="I raised the fidelity step by step. This is the login screen at each stage." /></p></div>
-      <div class="cz-tels" style="--n:4">
-        {fid.items.map((f) => (
-          <figure class="cz-tel rise">
-            <figcaption><T es={f.title.es} en={f.title.en} /></figcaption>
-            {f.shot
-              ? <div class="cz-cel"><img src={link(`/${S}/login.webp`)} alt="Pantalla de ingreso final" width="428" height="926" loading="lazy" /></div>
-              : <div class="cz-cel cz-boc" data-k={f.kind} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>}
-          </figure>
+      <h2 class="rise"><T es="Prototipo" en="Prototype" /></h2>
+      <p class="cz-lead cz-intro rise"><T es="Fui subiendo la fidelidad de a poco. Esta es la pantalla de ingreso en cada etapa, del boceto en papel al prototipo con la identidad aplicada." en="I raised the fidelity step by step. This is the login screen at each stage, from the paper sketch to the prototype with the identity applied." /></p>
+      <ol class="cz-etapas">
+        {fid.items.map((f, k) => (
+          <li class="cz-etapa">
+            <div class="cz-ef"><div class="cz-boc" data-k={f.kind} aria-hidden="true">
+              {f.shot ? <img src={link(`/${f.shot}`)} alt="" loading="lazy" decoding="async" /> : <><b></b><i></i><i></i><i></i><i></i><i></i></>}
+              <u></u>
+            </div></div>
+            <h3><span>0{k + 1}</span><T es={f.title.es} en={f.title.en} /></h3>
+            <p><T es={f.text.es} en={f.text.en} /></p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
