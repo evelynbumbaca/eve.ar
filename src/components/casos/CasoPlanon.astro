@@ -44,7 +44,7 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
 
   <section class="cz-s cz-sage" id="s-02">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Acá vas a encontrar los mejores planes" en="Here you’ll find the best plans" /></h2><p class="cz-lead rise"><T es="Respondés tres preguntas, música, salidas y comida, y PLANON te sugiere planes según tus favoritos." en="Answer three questions, music, outings and food, and PLANON suggests plans based on your favorites." /></p></div>
+      <div class="cz-top"><h2 class="rise"><T es="Onboarding" en="Onboarding" /></h2><p class="cz-lead rise"><T es="Respondés tres preguntas, música, salidas y comida, y PLANON te sugiere planes según tus favoritos." en="Answer three questions, music, outings and food, and PLANON suggests plans based on your favorites." /></p></div>
       <div class="cz-tels" style="--n:4">{onb.items.map((i) => <Tel src={i.src} alt={i.alt} />)}</div>
     </div>
   </section>
@@ -66,7 +66,7 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
   <section class="cz-dec cz-sky cz-inv">
     <div class="cz-w">
       <div><h2 class="rise"><T es="Agendar planes" en="Schedule plans" /></h2><p class="cz-lead rise"><T es="En el calendario ves el pronóstico extendido, así elegís qué día hacer cada plan. También podés agregar uno tuyo." en="The calendar shows the extended forecast, so you choose which day to do each plan. You can also add your own." /></p></div>
-      <div class="cz-agenda rise"><img src={link(`/${P}/calendario-celu.webp`)} alt="Calendario de septiembre con el clima de cada día" width="820" height="910" loading="lazy" /><img src={link(`/${P}/calendario-evento.webp`)} alt="Formulario para agregar un evento" width="510" height="762" loading="lazy" /></div>
+      <div class="cz-agenda"><Tel src={`${P}/calendario-entero.webp`} alt="Calendario de septiembre con el clima de cada día y los planes agendados" /><img class="cz-form rise" src={link(`/${P}/evento-nuevo.webp`)} alt="Formulario para agregar un evento" width="1248" height="1800" loading="lazy" decoding="async" /></div>
     </div>
   </section>
 
@@ -74,10 +74,10 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
     <div class="cz-w">
       <div class="cz-top"><h2 class="rise"><T es="Llueve, y se pone a cocinar" en="It rains, so it’s time to cook" /></h2><p class="cz-lead rise"><T es="El recorrido de un día de lluvia, de abrir la app a la receta de waffles." en="A rainy-day journey, from opening the app to the waffle recipe." /></p></div>
       <div class="cz-tels" style="--n:4">
-        <Tel src={`${P}/inicio-2.jpg`} alt="Pantalla de inicio" es="Ingresa en la aplicación" en="Opens the app" />
-        <Tel src={`${P}/home-hora.jpg`} alt="Clima por hora" es="Observa el clima por hora" en="Checks the hourly weather" />
-        <Tel src={`${P}/home-hoy.jpg`} alt="Planes sugeridos" es="Mira los planes sugeridos" en="Looks at the suggested plans" />
-        <Tel src={`${P}/panel-waffles.jpg`} alt="Receta de waffles" es="Selecciona la receta" en="Picks the recipe" />
+        <Tel src={`${P}/inicio-2.webp`} alt="Pantalla de inicio" es="Ingresa en la aplicación" en="Opens the app" />
+        <Tel src={`${P}/home-hora.webp`} alt="Clima por hora" es="Observa el clima por hora" en="Checks the hourly weather" />
+        <Tel src={`${P}/home-hoy.webp`} alt="Planes sugeridos" es="Mira los planes sugeridos" en="Looks at the suggested plans" />
+        <Tel src={`${P}/panel-waffles.webp`} alt="Receta de waffles" es="Selecciona la receta" en="Picks the recipe" />
       </div>
     </div>
   </section>
@@ -92,7 +92,7 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
   <section class="cz-s cz-noche" id="s-04">
     <div class="cz-w">
       <div class="cz-top"><h2 class="rise"><T es="Del prototipo en baja a la app" en="From low-fidelity to the app" /></h2><p class="cz-lead rise"><T es="Primero ordené el clima arriba y los planes abajo. Después sumé la identidad. Mové la línea para comparar." en="First I placed the weather on top and the plans below. Then I added the identity. Drag the line to compare." /></p></div>
-      <div class="cz-ba" style="--x:50%"><img src={link(`/${P}/fid-alta.webp`)} alt="Cuatro pantallas finales" width="1660" height="860" loading="lazy" /><img class="lo" src={link(`/${P}/fid-baja.webp`)} alt="Las mismas pantallas en baja" width="1660" height="760" loading="lazy" /><i></i><input type="range" min="0" max="100" value="50" aria-label="Comparar prototipo en baja y app final" /></div>
+      <div class="cz-ba" style="--x:50%"><img src={link(`/${P}/fid-alta.webp`)} alt="Cuatro pantallas finales" width="3320" height="1720" loading="lazy" /><img class="lo" src={link(`/${P}/fid-baja.webp`)} alt="Las mismas pantallas en baja" width="3320" height="1520" loading="lazy" /><i></i><input type="range" min="0" max="100" value="50" aria-label="Comparar prototipo en baja y app final" /></div>
     </div>
   </section>
 
@@ -102,7 +102,7 @@ const accion = [{ es: 'Cómo llegar', en: 'Get there', c: '#b5e3cb' }, { es: 'Sa
     { n: '100%', a: { es: 'Agregar plan al calendario', en: 'Add plan to calendar' }, b: { es: 'Quitar plan del calendario', en: 'Remove plan from calendar' } },
     { n: '70%', a: { es: 'Planes guardados', en: 'Saved plans' }, b: { es: 'Filtros de búsqueda', en: 'Search filters' } },
     { n: '60%', a: { es: 'Planes sugeridos del día', en: 'Suggested plans of the day' }, b: { es: 'Planes guardados', en: 'Saved plans' } },
-  ]} mvp={[{ src: `${P}/home-hoy.jpg` }, { src: `${P}/home-dia.jpg` }, { src: `${P}/calendario-evento.webp`, libre: true }]} junto>
+  ]} mvp={[{ src: `${P}/home-hoy.webp` }, { src: `${P}/home-dia.webp` }, { src: `${P}/calendario-entero.webp` }]} junto>
     <article class="cz-caja cz-m5 cz-chat"><h3><T es="Entrevistas" en="Interviews" /></h3><div class="cz-globos">{preg.map((q) => <p><T es={q.es} en={q.en} /></p>)}<span class="cz-escribe" aria-hidden="true"><i></i><i></i><i></i></span></div></article>
     <Fragment slot="fin">
       <article class="cz-caja cz-sb"><h3>Storyboard</h3><div class="cz-story">{story.map((a, i) => <img src={link(`/${P}/story-${i + 1}.webp`)} alt={a} width={i % 3 ? 608 : 832} height="608" loading="lazy" decoding="async" />)}</div></article>

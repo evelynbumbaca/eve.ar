@@ -39,6 +39,7 @@
 .cz .cz-lead { font-size: var(--t-p); line-height: 1.6; max-width: 680px; margin-top: clamp(16px, 1.9vw, 28px); text-wrap: pretty; }
 .cz :is(.cz-soft, .cz-tint, .cz-sage, .cz-sky, .cz-sinb) .cz-lead { color: var(--ink-80); }
 .cz-top { margin-bottom: var(--cab); }
+.cz .cz-top .cz-lead { max-width: 1060px; text-wrap: balance; }
 
 /* fondos */
 .cz-planon .cz-tint { background: var(--tint); }
@@ -146,8 +147,8 @@
 .cz-franja .cz-tel { width: min(100%, 250px); transition: scale 0.8s var(--ease-out); }
 .cz .cz-franja figcaption { font-size: var(--t-title); margin-bottom: 22px; }
 @media (hover: hover) and (min-width: 861px) { .cz-franja:hover { flex-grow: 1.55; } }
-.cz-agenda { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(16px, 2vw, 36px); align-items: center; }
-.cz-agenda img { width: 100%; height: auto; display: block; }
+.cz-agenda { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); align-items: center; }
+.cz-form { width: 100%; height: auto; display: block; box-sizing: border-box; padding: 5% 4% 6%; background: #fff; border-radius: 24px; box-shadow: 0 0 0 clamp(4px, 0.42vw, 7px) #14130f, 0 34px 60px -24px rgba(0, 0, 0, 0.42); }
 
 .cz-foto { height: 76svh; background-size: cover; background-position: 50% 45%; }
 .cz-duo { display: grid; grid-template-columns: 1fr 1fr; }
@@ -309,7 +310,7 @@
 /* storyboard */
 .cz-sb { background: #bcdc92; }
 .cz-story { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 920px; margin-inline: auto; }
-.cz-story img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 18px; background: #fff; box-shadow: 0 0 0 2px #1e1e1e; transition: transform 0.6s var(--ease-out); }
+.cz-story img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 23px; background: #fff; box-shadow: 0 0 0 2px #1e1e1e; transition: transform 0.6s var(--ease-out); }
 @media (hover: hover) { .cz-story img:hover { transform: scale(1.035) rotate(-0.6deg); position: relative; z-index: 1; } }
 .cz-story img:is(:nth-child(1), :nth-child(4)) { grid-column: span 14; }
 .cz-story img:is(:nth-child(2), :nth-child(3)) { grid-column: span 10; }

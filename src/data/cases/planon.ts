@@ -297,10 +297,10 @@ export const planon: CaseContent = {
       es: 'Onboarding',
       en: 'Onboarding',
       items: [
-        { src: `${P}/onb-1.jpg`, alt: 'Onboarding 1: PLANON se basa en tus favoritos para sugerirte planes' },
-        { src: `${P}/onb-2.jpg`, alt: 'Onboarding 2: si el clima se pone feo, te contamos qué podés hacer' },
-        { src: `${P}/onb-3.jpg`, alt: 'Onboarding 3: guardá y agendá los planes que más te copen' },
-        { src: `${P}/onb-preguntas.jpg`, alt: 'Preguntas de gustos: música, salida y comida favoritas' },
+        { src: `${P}/onb-1.webp`, alt: 'Onboarding 1: PLANON se basa en tus favoritos para sugerirte planes' },
+        { src: `${P}/onb-2.webp`, alt: 'Onboarding 2: si el clima se pone feo, te contamos qué podés hacer' },
+        { src: `${P}/onb-3.webp`, alt: 'Onboarding 3: guardá y agendá los planes que más te copen' },
+        { src: `${P}/onb-preguntas.webp`, alt: 'Preguntas de gustos: música, salida y comida favoritas' },
       ],
     },
     {
@@ -313,9 +313,9 @@ export const planon: CaseContent = {
       es: 'Inicio · Hoy, Hora y Día',
       en: 'Home · Today, Hourly and Daily',
       items: [
-        { src: `${P}/home-hoy.jpg`, alt: 'Inicio en la vista Hoy: clima actual y planes sugeridos' },
-        { src: `${P}/home-hora.jpg`, alt: 'Inicio en la vista Hora: pronóstico hora por hora' },
-        { src: `${P}/home-dia.jpg`, alt: 'Inicio en la vista Día: pronóstico de la semana' },
+        { src: `${P}/home-hoy.webp`, alt: 'Inicio en la vista Hoy: clima actual y planes sugeridos' },
+        { src: `${P}/home-hora.webp`, alt: 'Inicio en la vista Hora: pronóstico hora por hora' },
+        { src: `${P}/home-dia.webp`, alt: 'Inicio en la vista Día: pronóstico de la semana' },
       ],
     },
     {
@@ -323,10 +323,10 @@ export const planon: CaseContent = {
       es: 'Panel de cada plan · museo, festival, película y receta',
       en: 'Plan panel · museum, festival, film and recipe',
       items: [
-        { src: `${P}/panel-malba.jpg`, alt: 'Panel del Museo Malba con el botón Cómo llegar' },
-        { src: `${P}/panel-lolla.jpg`, alt: 'Panel de Lollapalooza con el botón Sacar entrada' },
-        { src: `${P}/panel-her.jpg`, alt: 'Panel de la película Her con el botón Dónde ver' },
-        { src: `${P}/panel-waffles.jpg`, alt: 'Panel de la receta de waffles con el botón Ver receta' },
+        { src: `${P}/panel-malba.webp`, alt: 'Panel del Museo Malba con el botón Cómo llegar' },
+        { src: `${P}/panel-lolla.webp`, alt: 'Panel de Lollapalooza con el botón Sacar entrada' },
+        { src: `${P}/panel-her.webp`, alt: 'Panel de la película Her con el botón Dónde ver' },
+        { src: `${P}/panel-waffles.webp`, alt: 'Panel de la receta de waffles con el botón Ver receta' },
       ],
     },
     { t: 'video', src: `${P}/en-casa.mp4`, poster: `${P}/en-casa.jpg`, es: 'PLANON en uso · el plan de hoy: una peli en casa', en: 'PLANON in use · today’s plan: a movie at home' },
