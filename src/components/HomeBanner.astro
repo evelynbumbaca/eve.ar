@@ -171,7 +171,7 @@ const works = projects.slice(0, 6);
   .bn-filter {
     font-family: var(--sans);
     font-size: var(--fs-q);
-    color: var(--ink-35);
+    color: var(--ink-50);
     transition: color var(--dur-micro) var(--ease-quint);
   }
   .bn-filter:hover { color: var(--ink-60); }
@@ -220,7 +220,7 @@ const works = projects.slice(0, 6);
   }
   .bn-cell:hover .bn-cell-ph,
   .bn-cell:focus-visible .bn-cell-ph { background: #ebe6db; }
-  .bn-cell-ph-idx { color: var(--ink-35); }
+  .bn-cell-ph-idx { color: var(--ink-50); }
   .bn-cell-ph-title {
     display: block;
     font-family: var(--serif);
@@ -231,7 +231,7 @@ const works = projects.slice(0, 6);
   }
   .bn-cell-ph-meta {
     display: block; margin-top: 7px;
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em;
     text-transform: uppercase; color: var(--ink-45);
   }
 
@@ -245,9 +245,9 @@ const works = projects.slice(0, 6);
   }
   .bn-cell:hover .bn-cell-cap,
   .bn-cell:focus-visible .bn-cell-cap { opacity: 1; transform: translateY(0); }
-  .bn-cell-title { font-family: var(--serif); font-size: 1.05rem; color: #fff; line-height: 1.1; }
+  .bn-cell-title { font-family: var(--serif); font-size: var(--fs-body); color: #fff; line-height: 1.1; }
   .bn-cell-disc {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
     color: rgba(255,255,255,0.8);
   }
 
@@ -273,7 +273,7 @@ const works = projects.slice(0, 6);
   .bn-sw {
     font-family: var(--sans);
     font-weight: 500;
-    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    font-size: var(--fs-q);
     letter-spacing: -0.005em;
     color: var(--ink);
   }

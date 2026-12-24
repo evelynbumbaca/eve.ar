@@ -66,7 +66,7 @@ const { project: p } = Astro.props;
   .card-meta h3 {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: clamp(17px, 1.45vw, 21px);
+    font-size: var(--fs-q);
     line-height: 1.1;
     letter-spacing: -0.005em;
   }
@@ -75,13 +75,13 @@ const { project: p } = Astro.props;
     gap: 10px;
     margin-top: 4px;
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-60);
   }
-  .card-disc .year { color: var(--ink-35); }
+  .card-disc .year { color: var(--ink-50); }
 </style>
 
 <script>

@@ -125,14 +125,14 @@ import T from './T.astro';
   .ff-label { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); padding: 0; font-family: var(--sans); font-size: var(--fs-q); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
   .ff-q legend { float: left; width: 100%; }
   .ff-q legend + .ff-chips { clear: both; }
-  .ff-n { color: var(--ink-35); font-size: 11px; letter-spacing: 0.08em; min-width: 2ch; }
+  .ff-n { color: var(--ink-50); font-size: 12px; letter-spacing: 0.08em; min-width: 2ch; }
   .ff-q input[type='text'], .ff-q input[type='email'], .ff-q textarea {
     display: block; width: 100%; margin-top: 10px; padding: 8px 0 12px calc(2ch + clamp(14px, 2vw, 28px));
     background: transparent; border: 0; border-bottom: 1px solid var(--ink-18); border-radius: 0;
     font-family: var(--sans); font-size: var(--fs-q); line-height: 1.35; color: var(--ink);
     transition: border-color var(--dur-micro) var(--ease-quint);
   }
-  .ff-q input::placeholder, .ff-q textarea::placeholder { color: var(--ink-35); }
+  .ff-q input::placeholder, .ff-q textarea::placeholder { color: var(--ink-50); }
   .ff-q input:focus, .ff-q textarea:focus { outline: none; border-bottom-color: var(--orange); }
   .ff-q textarea { resize: vertical; min-height: 4.2em; }
   .ff-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 0 calc(2ch + clamp(14px, 2vw, 28px)); padding-top: clamp(20px, 3vh, 28px); }
@@ -140,7 +140,7 @@ import T from './T.astro';
   .ff-chips input { position: absolute; opacity: 0; pointer-events: none; }
   .ff-chips span {
     display: inline-block; padding: 9px 16px; border: 1px solid var(--ink-18); border-radius: 40px;
-    font-family: var(--sans); font-size: clamp(0.875rem, 1vw, 0.95rem); line-height: 1.2; color: var(--ink);
+    font-family: var(--sans); font-size: var(--fs-small); line-height: 1.2; color: var(--ink);
     transition: background var(--dur-micro) var(--ease-quint), color var(--dur-micro) var(--ease-quint), border-color var(--dur-micro) var(--ease-quint);
   }
   .ff-chips label:hover span { border-color: var(--ink); }
@@ -191,9 +191,9 @@ import T from './T.astro';
     gap: 8px 24px;
     margin-top: clamp(40px, 7vh, 72px);
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.04em;
-    color: var(--ink-35);
+    color: var(--ink-50);
   }
 
   @media (max-width: 560px) {

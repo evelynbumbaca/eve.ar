@@ -161,7 +161,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: clamp(8px, 1.4vw, 16px);
     padding: clamp(14px, 2.2vw, 26px); background: #efece4; box-shadow: inset 0 0 0 1px var(--ink-12);
   }
-  .f-idx { color: var(--ink-35); }
+  .f-idx { color: var(--ink-50); }
   .f-title { font-family: var(--serif); font-size: clamp(1.5rem, 3.4vw, 2.8rem); line-height: 1.04; letter-spacing: -0.015em; color: var(--ink); }
 
   .ccap {
@@ -170,13 +170,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
   .ccap.on-photo { padding-top: clamp(28px, 5vw, 56px); color: #fff; background: linear-gradient(to top, rgba(14, 13, 10, 0.74), rgba(14, 13, 10, 0)); }
   .ccap b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.35rem, 3.1vw, 2.5rem); line-height: 1.04; letter-spacing: -0.015em; }
-  .ccap-m { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+  .ccap-m { display: block; margin-top: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
   .ccap:not(.on-photo) .ccap-m { margin-top: 0; }
   .ccap i { font: 500 0.8125rem var(--sans); font-style: normal; white-space: nowrap; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 
   /* ---------- meta ---------- */
   .meta {
-    position: absolute; z-index: 1001; color: var(--ink-60); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    position: absolute; z-index: 1001; color: var(--ink-60); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
     will-change: opacity; pointer-events: none;
   }
   .m-bl { left: var(--pad); bottom: clamp(18px, 3.4vh, 34px); max-width: 64vw; }

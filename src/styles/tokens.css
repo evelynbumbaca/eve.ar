@@ -8,8 +8,9 @@
   --paper: #faf9f5;
   --ink: #16150f;
   --ink-80: rgba(22, 21, 15, 0.80);
-  --ink-60: rgba(22, 21, 15, 0.56);
-  --ink-45: rgba(22, 21, 15, 0.45);
+  --ink-60: rgba(22, 21, 15, 0.66);   /* texto secundario ≥ 4,5:1 */
+  --ink-45: rgba(22, 21, 15, 0.6);    /* etiquetas ≥ 4,5:1 */
+  --ink-50: rgba(22, 21, 15, 0.5);    /* números decorativos y placeholders (≈ 3,4:1) */
   --ink-35: rgba(22, 21, 15, 0.32);
   --ink-18: rgba(22, 21, 15, 0.18);
   --ink-12: rgba(22, 21, 15, 0.12);
@@ -39,8 +40,8 @@
   --fs-lead: clamp(1.4rem, 2.2vw, 2.4rem);   /* frases de presentación ≈ 32px */
   --fs-q: clamp(1.15rem, 1.5vw, 1.6rem);      /* preguntas, nombres, precios ≈ 22px */
   --fs-body: clamp(1rem, 1.2vw, 1.25rem);    /* texto corrido ≈ 17px */
-  --fs-small: 0.8125rem;
-  --fs-micro: 0.6875rem;
+  --fs-small: 0.875rem;                       /* secundario 14px */
+  --fs-micro: 0.75rem;                        /* etiquetas 12px (mínimo) */
 
   /* ---------- espaciado y ritmo ---------- */
   --pad: clamp(20px, 4vw, 64px);
