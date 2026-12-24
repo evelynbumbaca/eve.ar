@@ -2,8 +2,8 @@
 @font-face { font-family: 'Lookap Roboto'; src: url('../../public/projects/lookap/roboto.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Planon Montserrat'; src: url('../../public/projects/planon/montserrat-alternates.woff2') format('woff2'); font-display: swap; }
 
-.cz { --main: #b9572c; --soft: #fff9ed; --tint: #f6e6dc; --dark: #1f0a0e; --hi: #e9a07c; font-family: var(--sans); color: var(--ink); }
-.cz-planon { --main: #fc9347; --soft: #f1f1fb; --tint: #b7bce3; --dark: #28243c; --hi: #bcdc92; }
+.cz { --main: #b9572c; --tint: #f6e6dc; --dark: #1f0a0e; --hi: #e9a07c; font-family: var(--sans); color: var(--ink); }
+.cz-planon { --main: #fc9347; --tint: #b7bce3; --dark: #28243c; --hi: #bcdc92; }
 .cz :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
 .cz img { max-width: 100%; }
 /* GRILLA: 12 columnas dentro de un margen amplio. Todo empieza y termina en una de estas líneas. */
@@ -37,8 +37,9 @@
 .cz-top { margin-bottom: var(--cab); }
 
 /* fondos */
-.cz-soft { background: var(--soft); }
-.cz-tint { background: var(--tint); }
+.cz-planon .cz-tint { background: var(--tint); }
+/* dos secciones blancas seguidas comparten el aire */
+.cz:not(.cz-planon) :is(.cz-tint + .cz-soft, .cz-s + .cz-tint:not(#s-01)) { padding-top: 0; }
 .cz-color { background: var(--main); color: #fff; }
 .cz-dark { background: var(--dark); color: var(--paper); }
 .cz-wine { background: #a92f3c; color: #fff; }
@@ -75,6 +76,7 @@
 
 /* personas y competencia: una tarjeta por persona y por app */
 .cz-card { background: #fff; border-radius: var(--r); padding: var(--in); }
+.cz-soft .cz-card, .cz:not(.cz-planon) .cz-tint .cz-card { box-shadow: inset 0 0 0 1px var(--ink-12); }
 .cz-quien { display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding-bottom: var(--in); }
 .cz-quien img { width: clamp(80px, 7.4vw, 104px); height: auto; aspect-ratio: 1; border-radius: 50%; flex: none; }
 .cz .cz-quien h3 { font-size: var(--t-title); margin-bottom: 4px; }
@@ -215,7 +217,7 @@
 .cz-lk { border-bottom: 1px solid currentColor; font-size: 1rem; }
 
 /* proceso: cada pieza con un color del proyecto */
-.cz { --p1: #fff9ed; --p2: #f6e6dc; --p3: #e9a07c; --p4: #b9572c; --p5: #a92f3c; }
+.cz { --p1: #fff; --p2: #f6e6dc; --p3: #e9a07c; --p4: #b9572c; --p5: #a92f3c; }
 .cz-planon { --p1: #fff; --p2: #a8e7ef; --p3: #fc9347; }
 .cz-bento > * { grid-column: 1 / -1; }
 .cz-bento > .cz-m7 { grid-column: span 7; }
@@ -262,7 +264,7 @@
 .cz-anim li:not(.ve) > svg path { stroke-dashoffset: 1; }
 /* mapa: el árbol se dibuja de arriba hacia abajo; al pasar el mouse queda una rama */
 .cz-arbol { --l: var(--main); }
-.cz-planon .cz-arbol { --l: #484697; background: #f1f1fb; }
+.cz-planon .cz-arbol { --l: #484697; }
 .cz .cz-raiz { position: relative; justify-self: center; align-self: center; background: var(--l); color: #fff; border-radius: 99px; padding: 10px 26px; font-weight: 500; margin-bottom: 48px; }
 .cz-raiz::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 24px; background: var(--l); transform-origin: top; transition: scale 0.4s var(--ease) 0.4s; }
 .cz-ramas { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 14px; }
