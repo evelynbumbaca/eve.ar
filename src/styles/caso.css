@@ -113,10 +113,13 @@
 .cz .cz-concl p { font-size: var(--t-title); line-height: 1.32; letter-spacing: -0.015em; max-width: 30em; margin-inline: auto; text-wrap: balance; }
 
 /* onboarding deslizable: un solo celular */
-.cz-carr { width: min(100%, 290px); }
+.cz-carr { position: relative; width: min(100%, 270px); }
+/* mismo fondo que la sección de arriba: no suma otro margen; abajo, lugar para los puntos */
+.cz-onb > .cz-w { padding: 0 0 calc(var(--sec) + 56px); }
 .cz-pista { display: flex; height: 100%; transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1); }
 .cz-pista img { flex: 0 0 100%; min-width: 0; }
-.cz-puntos { display: flex; justify-content: center; margin-top: 20px; }
+/* fuera del flujo, para que el texto se centre con el celular y no con los puntos */
+.cz-puntos { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: center; margin-top: 12px; }
 .cz-puntos button { padding: 18px 5px; border: 0; background: none; cursor: pointer; }
 .cz-puntos button::before { content: ''; display: block; width: 14px; height: 8px; border-radius: 99px; background: rgba(22, 21, 15, 0.45); transition: width 0.5s var(--ease-out), background 0.5s; }
 .cz-puntos button[aria-current]::before { width: 36px; background: #16150f; }
