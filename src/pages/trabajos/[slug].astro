@@ -975,7 +975,7 @@ const navItems = (Nuevo ? NAV[P.id] : blocks.filter((b) => b.t === 'h')) as { t:
   .lk-ptitle { font-family: var(--serif); font-weight: 400; font-size: var(--t-lead); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 16px; }
   .lk-pbox { position: relative; aspect-ratio: 16 / 9; min-height: 340px; border: 1px solid var(--ink-18); background: #fff; }
   /* velo sobre el prototipo (escritorio) y línea que pasa (celu y tablet) */
-  .lk-pveil { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 20px; background: rgba(250, 249, 245, 0.52); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); transition: opacity 0.55s var(--ease); }
+  .lk-pveil { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 20px; background: rgba(250, 249, 245, 0.52); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); transition: opacity 0.55s var(--ease); }
   .lk-pveil span { font-family: var(--serif); font-size: var(--t-h2); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
   .lk-pveil small { font-family: var(--sans); font-size: var(--t-sm); color: var(--ink-60); }
   .lk-pbox:hover .lk-pveil, .lk-pbox:focus-within .lk-pveil { opacity: 0; pointer-events: none; }

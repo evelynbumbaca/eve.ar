@@ -15,4 +15,13 @@ export default defineConfig({
     format: 'directory',
   },
   trailingSlash: 'ignore',
+  // Conserva los espacios entre elementos (ej. "Tienda Pronto" en el menú).
+  compressHTML: true,
+  vite: {
+    // Navegadores de 2022 en adelante: sin esto, los iPhone viejos no toman la versión para celu.
+    build: {
+      target: ['chrome107', 'edge107', 'firefox104', 'safari16'],
+      cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'],
+    },
+  },
 });
