@@ -101,8 +101,8 @@ export const blackLounge: CaseContent = {
     },
     {
       t: 'p',
-      es: 'Los trazos del grafiti —coronas, corazones, flechas, signos— se vuelven patrones en negro y en rosas. Otros dos juntan los stickers de la marca y las pinceladas en crema sobre negro. Visten fondos, packaging y publicaciones.',
-      en: 'The graffiti strokes —crowns, hearts, arrows, symbols— become patterns in black and in pinks. Two more gather the brand stickers and the cream brushstrokes on black. They dress backgrounds, packaging and posts.',
+      es: 'Los trazos del grafiti —coronas, corazones, flechas, signos— se vuelven patrones en negro y en rosas. Otros dos juntan los stickers de la marca y las pestañas en crema sobre negro. Visten fondos, packaging y publicaciones.',
+      en: 'The graffiti strokes —crowns, hearts, arrows, symbols— become patterns in black and in pinks. Two more gather the brand stickers and the cream lashes on black. They dress backgrounds, packaging and posts.',
     },
     {
       t: 'gallery',

@@ -4,7 +4,7 @@ import { link } from '../../lib/link';
 const P = 'projects/black-lounge';
 const quietas = ['negro', 'stickers', 'crema', 'rosa'];
 ---
-<div class="cz-pared" data-hojas={link(`/${P}/pared/`)} role="img" aria-label="Los cuatro patrones de Black Lounge Studio, uno sobre otro: trazos de pincel en negro, stickers del logo, pinceladas crema sobre negro y trazos de pincel en rosas">
+<div class="cz-pared" data-hojas={link(`/${P}/pared/`)} role="img" aria-label="Los cuatro patrones de Black Lounge Studio, uno detrás del otro: trazos de pincel en negro, trazos de pincel en rosas, stickers del logo y pestañas en crema sobre negro">
   <div class="cz-franjas cz-pats">{quietas.map((f) => <div class="cz-franja" style={`background-image:url(${link(`/${P}/pat-${f}.webp`)})`}></div>)}</div>
   <canvas></canvas>
 </div>

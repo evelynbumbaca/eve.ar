@@ -1,6 +1,6 @@
-/* La pared de Black Lounge Studio: los cuatro patrones, uno detrás del otro.
-   Trazos negros → la cámara se mete en el garabato → pinceladas crema → se mete en una línea → trazos rosas →
-   se pegan los stickers → una pasada de aerosol negro → pinceladas crema → se mete en otra línea → trazos negros.
+/* La pared de Black Lounge Studio: los cuatro patrones, cada uno una vez por vuelta.
+   Trazos negros → la cámara entra en el globo de diálogo → trazos rosas → se pegan los stickers →
+   una pasada de aerosol negro → pestañas crema → la cámara se mete en una pestaña → trazos negros.
    Si algo falla quedan las franjas quietas que están debajo. */
 import D from '../data/pared-black.json';
 
@@ -97,22 +97,22 @@ const mezcla = (a, b, x) => a.map((v, i) => v + (b[i] - v) * x);
 
 /* Cada parada: patrón, fondo, tamaño y cuánto dura.
    pinta: arranque, cuánto tarda en abrirse, azar y si va de arriba abajo (si no, del centro a los bordes)
-   ojo: la figura en la que se mete la cámara para irse: dibujo, punto más macizo y su radio; llena: su color
+   ojo: la figura en la que se mete la cámara para irse: dibujo, punto más despejado y su radio; llena: su color
+   antes: cuánto antes de que termine ese zoom arranca el que sigue
    tapa: se pone encima del patrón anterior, que se sigue viendo ese tiempo; rocia: primero lo cubre el aerosol
    o: encuadre (donde hay ojo se calcula solo, para que la figura llegue al centro) */
 const ESC = [
-  { p: 'negro', fondo: '#ffffff', s: 0.86, dura: 4.6, pinta: [0.05, 1.05, 0.5], ojo: [5, 0.551, 0.458, 28.3], llena: '#1d1d1d' },
-  { p: 'crema', fondo: '#1d1d1d', s: 0.74, dura: 4.3, pinta: [0, 0.95, 0.35], ojo: [4, 0.28, 0.202, 10.9], llena: '#fefdf8' },
-  { p: 'rosa', fondo: '#ffffff', s: 0.4, dura: 3.5, pinta: [0, 1.05, 0.5], o: [1100, 1180] },
+  { p: 'negro', fondo: '#ffffff', s: 0.86, dura: 4.6, pinta: [0.05, 1.05, 0.5], ojo: [0, 0.455, 0.392, 56.5], llena: '#ffffff' },
+  { p: 'rosa', fondo: '#ffffff', s: 0.4, dura: 3.6, antes: 0.75, pinta: [0, 1.05, 0.5], o: [1100, 1180] },
   { p: 'pegas', fondo: '#1d1d1d', s: 0.68, dura: 4.1, tapa: 3, o: [420, 330] },
   { p: 'crema', fondo: '#1d1d1d', s: 0.74, dura: 5, tapa: 1.7, rocia: true, pinta: [0.45, 0.95, 0.6, true], ojo: [6, 0.156, 0.703, 10.8], llena: '#fefdf8' },
 ];
 const N = ESC.length, sigue = (i) => (i + 1) % N, previa = (i) => (i + N - 1) % N;
 const VEL = [-13, -5]; // corrimiento lento, en px por segundo
-const ZOOM = 1.75, ANTES = 0.32; // lo que tarda en meterse, y cuánto antes arranca el que sigue
+const ZOOM = 1.75; // lo que tarda en meterse
 const LEJOS = 0.8, GIRO = 0.1; // después de un zoom, el patrón nuevo empieza un poco más lejos y apenas girado
 let CICLO = 0;
-ESC.forEach((e, i) => { e.ini = CICLO; CICLO += e.dura; e.llega = !!ESC[previa(i)].ojo; e.vive = e.dura + (ESC[sigue(i)].tapa || 0); });
+ESC.forEach((e, i) => { e.ini = CICLO; CICLO += e.dura; e.antes = ESC[previa(i)].ojo ? e.antes || 0.32 : 0; e.vive = e.dura + (ESC[sigue(i)].tapa || 0); });
 
 /* punto del patrón en el que se mete la cámara */
 function ojo(e) {
@@ -214,7 +214,7 @@ function pared(caja) {
     const k = tope(Math.max(W / 1440, H / 800) * (W < 600 ? 0.86 : 1), 0.6, 1.8);
     vistas = ESC.map((x) => {
       const e = { ...x, s: x.s * k, mw: W / 2, mh: H / 2 };
-      if (e.llega) { e.mw = (W + H * GIRO) / 2 / LEJOS; e.mh = (H + W * GIRO) / 2 / LEJOS; }
+      if (e.antes) { e.mw = (W + H * GIRO) / 2 / LEJOS; e.mh = (H + W * GIRO) / 2 / LEJOS; }
       if (e.ojo) { e.o = ojo(e).map((v, n) => v + VEL[n] * e.dura / e.s); e.lleno = Math.log(Math.hypot(W, H) / 2 / (e.ojo[3] * e.s) * 1.12); }
       e.G = grupo(e.p === 'pegas' ? stickers(D.pegas, e, W, H) : trazos(D[e.p], e, W, H));
       if (e.rocia) e.R = grupo([[W / 2, H / 2, W / 2, H / 2, 0, 0, 1, 1, 1, 0, 0, 1e-3, ...rgb(e.fondo), 1]]);
@@ -224,7 +224,7 @@ function pared(caja) {
 
   /* la cámara: si viene de un zoom arranca un poco lejos y se acomoda; al final se mete en la figura */
   function camara(e, i, s) {
-    const lado = i % 2 ? 1 : -1, falta = e.llega ? (1 - tope((s + ANTES) / 1.8, 0, 1)) ** 3 : 0, a = e.ojo ? tope((s - e.dura + ZOOM) / ZOOM, 0, 1) : 0, z = 1 - (1 - LEJOS) * falta;
+    const lado = i % 2 ? 1 : -1, falta = e.antes ? (1 - tope((s + e.antes) / 1.8, 0, 1)) ** 3 : 0, a = e.ojo ? tope((s - e.dura + ZOOM) / ZOOM, 0, 1) : 0, z = 1 - (1 - LEJOS) * falta;
     if (!a) return [W / 2, H / 2, W / 2, H / 2, z, lado * GIRO * falta];
     const q = (a < 0.5 ? a * a : a - 0.25) / 0.75, x = W / 2 + VEL[0] * (s - e.dura), y = H / 2 + VEL[1] * (s - e.dura), m = suave(a * 1.35);
     return [x, y, x + (W / 2 - x) * m, y + (H / 2 - y) * m, z * Math.exp(e.lleno * q), lado * 0.3 * q];
@@ -236,7 +236,7 @@ function pared(caja) {
     gl.bindVertexArray(G.va);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, G.n);
   }
-  const patron = (i, s) => { const e = vistas[i]; capa(e.G, e.p === 'pegas' ? 1 : 0, s + (e.llega ? ANTES : 0), s, camara(e, i, s)); };
+  const patron = (i, s) => { const e = vistas[i]; capa(e.G, e.p === 'pegas' ? 1 : 0, s + e.antes, s, camara(e, i, s)); };
   function dibuja() {
     const n = Math.floor(T / CICLO), t = T - n * CICLO;
     let i = N - 1;
@@ -249,7 +249,7 @@ function pared(caja) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     if (encima) { patron(previa(i), s + a.dura); if (e.rocia) capa(vistas[i].R, 2, s, 0); }
     patron(i, s);
-    if (e.ojo && s > e.dura - ANTES) patron(sigue(i), s - e.dura);
+    if (e.ojo && s > e.dura - ESC[sigue(i)].antes) patron(sigue(i), s - e.dura);
   }
   function cuadro(ahora) {
     id = requestAnimationFrame(cuadro);
