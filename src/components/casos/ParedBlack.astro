@@ -1,0 +1,13 @@
+---
+/* Patrones de Black Lounge: una pared que se pinta sola. Debajo quedan las cuatro franjas quietas para cuando no se puede animar. */
+import { link } from '../../lib/link';
+const P = 'projects/black-lounge';
+const quietas = ['negro', 'stickers', 'crema', 'rosa'];
+---
+<div class="cz-pared" data-hojas={link(`/${P}/pared/`)} role="img" aria-label="Los cuatro patrones de Black Lounge Studio, uno sobre otro: trazos de pincel en negro, stickers del logo, pinceladas crema sobre negro y trazos de pincel en rosas">
+  <div class="cz-franjas cz-pats">{quietas.map((f) => <div class="cz-franja" style={`background-image:url(${link(`/${P}/pat-${f}.webp`)})`}></div>)}</div>
+  <canvas></canvas>
+</div>
+<script>
+  import '../../scripts/pared-black.js';
+</script>

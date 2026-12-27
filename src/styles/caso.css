@@ -67,9 +67,11 @@
 .cz-hero .cz-w { flex: 1; min-width: 0; position: relative; z-index: 2; padding-bottom: clamp(36px, 5vw, 76px); overflow: clip; }
 .cz-hero { color: #fff; }
 .cz-planon .cz-hv { object-position: 50% 60%; background: var(--foto) 50% 60% / cover; }
+.cz-black .cz-hv { object-position: 50% 62%; background: var(--foto) 50% 62% / cover; }
 /* en el celu la portada baja un poco para que la marca entre entera */
-@media (max-aspect-ratio: 1/1) { :is(.cz-black, .cz-magno) .cz-hero { min-height: 62svh; } .cz-black .cz-hv { object-position: 36% 50%; } .cz-magno .cz-hv { object-position: 60% 50%; } }
+@media (max-aspect-ratio: 1/1) { :is(.cz-black, .cz-magno) .cz-hero { min-height: 62svh; } .cz-black .cz-hv { object-position: 53% 50%; background: var(--foto-celu) 53% 50% / cover; } .cz-magno .cz-hv { object-position: 60% 50%; } }
 @media (max-aspect-ratio: 1/1) { .cz-planon .cz-hv { object-position: 49% 50%; background: var(--foto-celu) 49% 50% / cover; } }
+.cz-black .cz-hero::before { background: linear-gradient(rgba(12, 6, 10, 0.62), rgba(12, 6, 10, 0.4) 72px, transparent 24%, transparent 52%, rgba(12, 6, 10, 0.62)); }
 .cz-planon .cz-hero::before { background: linear-gradient(rgba(10, 18, 12, 0.86), rgba(10, 18, 12, 0.68) 72px, transparent 28%, transparent 45%, rgba(10, 18, 12, 0.72)); }
 .cz-hero h1 { font-weight: 400; font-size: var(--t-hero); line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.05em; }
 
@@ -235,6 +237,11 @@
 .cz-solo { margin-bottom: 0; }
 .cz-s:has(> .cz-w > .cz-solo) { padding-bottom: var(--cab); }
 .cz-pats .cz-franja { background-size: cover; background-position: center; }
+.cz-pared { position: relative; height: min(88svh, 840px); overflow: hidden; background: #fff; }
+.cz-pared .cz-pats { height: 100%; min-height: 0; }
+.cz-pared canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.cz-pared.viva canvas { visibility: visible; }
+.cz-pared.viva .cz-pats { visibility: hidden; }
 .cz-vers { min-height: min(72svh, 640px); }
 .cz-vers .cz-franja img { width: min(62%, 280px); height: auto; }
 .cz-camp { background: #ffacd6; }
@@ -557,7 +564,8 @@ html:not([lang='en']) .pte-en, html[lang='en'] .pte-es { display: none; }
   .cz-sangre { aspect-ratio: 4 / 3; }
   .cz .cz-vers .cz-franja { flex-basis: 33.33%; padding: 48px 10px; }
   .cz-vers .cz-franja img { width: 74%; }
-  .cz .cz-pats .cz-franja { flex-basis: 33.33%; min-height: 62vw; }
+  .cz-pared { height: min(74svh, 620px); }
+  .cz .cz-pats .cz-franja { flex-basis: 50%; height: 50%; padding: 0; }
   .cz-pbox { height: 72svh; }
   .cz-puente .cz-hero { min-height: 72svh; }
   .cz-hero > .pte { width: min(62vw, 300px); top: 44%; }
