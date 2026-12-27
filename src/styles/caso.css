@@ -277,8 +277,9 @@ html:not([lang='en']) .pte-en, html[lang='en'] .pte-es { display: none; }
 .pte-esc i, .pte-st i { position: absolute; inset: 0 0 calc(var(--mh) * -1) 0; background-size: var(--mw) var(--mh); }
 @media (prefers-reduced-motion: no-preference) {
   .pte-esc { position: absolute; inset: 0; animation: pte-capa 15s linear calc(var(--n) * 5s - 15s) infinite; }
-  .pte-esc > * { position: absolute; inset: 0; animation: pte-abre 15s linear calc(var(--n) * 5s - 15s + var(--d, 0s)) infinite; }
-  .pte-esc > b:first-child { background: #bb97b1; } .pte-esc > b:nth-child(2) { --d: 0.16s; background: #95bca9; } .pte-esc > div { --d: 0.32s; }
+  /* las tres capas arrancan cerradas a la vez y se abren en cadena: así el patrón nuevo nunca aparece de golpe */
+  .pte-esc > * { position: absolute; inset: 0; animation: pte-abre 15s linear calc(var(--n) * 5s - 15s) infinite; }
+  .pte-esc > b:first-child { background: #bb97b1; } .pte-esc > b:nth-child(2) { animation-name: pte-abre-2; background: #95bca9; } .pte-esc > div { animation-name: pte-abre-3; }
   .pte-largos > b:nth-child(2) { background: #dbd9cd; }
   .pte-esc i, .pte-st i { animation: pte-sube 26s linear infinite; }
   .pte-largos i { animation-direction: reverse; animation-duration: 34s; }
@@ -286,7 +287,9 @@ html:not([lang='en']) .pte-en, html[lang='en'] .pte-es { display: none; }
   .pte-wifi path { animation: pte-senal 2.8s ease-in-out calc(2.4s + var(--k) * 0.12s) infinite; }
 }
 @keyframes pte-capa { 0%, 33.3% { z-index: 3; } 33.4%, 66.6% { z-index: 2; } 66.7%, 100% { z-index: 1; } }
-@keyframes pte-abre { 0% { clip-path: circle(0 at 50% 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); } 11%, 100% { clip-path: circle(145% at 50% 100%); } }
+@keyframes pte-abre { 0% { clip-path: circle(0 at 50% 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); } 12%, 100% { clip-path: circle(145% at 50% 100%); } }
+@keyframes pte-abre-2 { 0%, 1.2% { clip-path: circle(0 at 50% 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); } 13.2%, 100% { clip-path: circle(145% at 50% 100%); } }
+@keyframes pte-abre-3 { 0%, 2.4% { clip-path: circle(0 at 50% 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); } 14.4%, 100% { clip-path: circle(145% at 50% 100%); } }
 @keyframes pte-senal { 0%, 55%, 100% { opacity: 1; } 25% { opacity: 0.35; } }
 @keyframes pte-dest { to { transform: translateX(-50%); } }
 
