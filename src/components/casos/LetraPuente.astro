@@ -1,7 +1,8 @@
 ---
-/* palabra escrita con la tipografía de títulos de Puente, en trazos: toma el tamaño y el color del texto que la rodea */
+/* frase escrita con la tipografía de títulos de Puente, en trazos: toma el tamaño y el color del texto que la rodea.
+   Cada palabra es un dibujo, así la frase baja de renglón como cualquier texto. */
 import letras from '../../data/cases/puente-letras.json';
-interface Props { t: keyof typeof letras }
-const { t } = Astro.props, l = letras[t];
+interface Props { t: string }
+const { t } = Astro.props, L = letras as Record<string, { w: number; d: string }>;
 ---
-<svg class="pte-letra" viewBox={`0 -800 ${l.w} 1000`} style={`width:${l.w / 1000}em`} role="img" aria-label={t}><path fill="currentColor" d={l.d} /></svg>
+<span class="pte-frase" role="img" aria-label={t}>{t.split(' ').map((p) => <svg viewBox={`0 -800 ${L[p].w} 1000`} style={`width:${L[p].w / 1000}em`} aria-hidden="true"><path fill="currentColor" d={L[p].d} /></svg>)}</span>

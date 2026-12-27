@@ -70,14 +70,16 @@ const iconos = [['clases', 'Clases', 'Classes'], ['horarios', 'Horarios', 'Sched
           <div class="cz-pieza t8" style="background:#3c5245"><LogoPuente anima class="pte-h" horiz color="#95bca9" texto="#dbd9cd" label="Logo horizontal de Puente, Yoga Iyengar online" /></div>
         </div>
         <div class="pte-tipo">
-          <div class="cz-tipo">
-            <div><p class="cz-aa" aria-hidden="true"><LetraPuente t="Aa" /></p><h3><LetraPuente t="A Day Without Sun" /></h3></div>
-            <ul class="cz-tam">{[['Titular', 'Title', 40], ['Destacado', 'Callout', 28]].map(([es, en, n]) => <li><span style={`font-size:${n}px`}><span class="pte-es"><LetraPuente t={es as 'Titular'} /></span><span class="pte-en"><LetraPuente t={en as 'Title'} /></span></span><em>{n} pt</em></li>)}</ul>
+          <div>
+            <h3><LetraPuente t="A Day Without Sun" /></h3>
+            <p><T es="Para los títulos. Un trazo grueso, con aire de escrito a mano, que se reconoce a simple vista." en="For headlines. A thick stroke with a handwritten feel, recognizable at a glance." /></p>
           </div>
-          <div class="cz-tipo">
-            <div><p class="cz-aa" aria-hidden="true">Aa</p><h3 class="cz-letra">Pompiere</h3></div>
-            <ul class="cz-letra cz-tam">{[['Subtítulo', 'Subhead', 40], ['Texto', 'Body text', 28]].map(([es, en, n]) => <li><span style={`font-size:${n}px`}><T es={es as string} en={en as string} /></span><em>{n} pt</em></li>)}</ul>
+          <p class="pte-tit"><span class="pte-es"><LetraPuente t="Un puente entre el cuerpo y la pantalla" /></span><span class="pte-en"><LetraPuente t="A line that unites the body and the screen" /></span></p>
+          <div>
+            <h3 class="cz-letra">Pompiere</h3>
+            <p><T es="Para los subtítulos y los textos. Fina y liviana, acompaña al título sin competir con él." en="For subheads and text. Thin and light, it supports the headline without competing with it." /></p>
           </div>
+          <p class="pte-sub cz-letra"><T es="La señal que conecta, el arcoíris que une lo espiritual con lo terrenal y el cuerpo que se arquea: tres ideas en un mismo símbolo." en="The signal that connects, the rainbow that joins the spiritual and the earthly, and the body that arches: three ideas in a single symbol." /></p>
         </div>
       </div>
     </div>

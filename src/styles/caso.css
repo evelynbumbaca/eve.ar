@@ -256,11 +256,13 @@
 .cz .pte-txt p { margin: 0; max-width: 58ch; } .cz .pte-txt p + p { margin-top: 1.1em; }
 .pte-ideas { min-height: min(62svh, 560px); }
 .pte-i { width: min(64%, 230px); height: auto; overflow: visible; }
-.pte-tipo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); }
+.pte-tipo { display: grid; grid-template-columns: 3fr 8fr; align-items: center; gap: clamp(36px, 4.4vw, 72px) clamp(32px, 5vw, 84px); border-radius: var(--r); background: #bb97b1; color: #24332b; padding: clamp(32px, 4.6vw, 76px) clamp(24px, 4vw, 64px); }
+.cz .pte-tipo h3 { font-weight: 400; font-size: clamp(1.4rem, 1.8vw, 1.75rem); line-height: 1.1; }
+.cz .pte-tipo div p { margin-top: 12px; max-width: 30ch; line-height: 1.45; }
+.cz .pte-tit { margin: 0; font-size: clamp(3rem, 6.6vw, 6.4rem); line-height: 1; }
+.cz .pte-sub { margin: 0; max-width: 30em; font-size: clamp(1.75rem, 2.9vw, 2.75rem); line-height: 1.16; }
+.pte-frase { display: flex; flex-wrap: wrap; column-gap: 0.26em; } .pte-frase svg { flex: none; height: 1em; overflow: visible; }
 html:not([lang='en']) .pte-en, html[lang='en'] .pte-es { display: none; }
-.pte-letra { display: inline-block; height: 1em; vertical-align: -0.2em; overflow: visible; }
-.cz-puente .cz-tam em { font-family: var(--sans); }
-.cz-puente .cz-aa { font-family: 'Puente Pompiere', sans-serif; font-weight: 400; }
 .cz-pieza > img.pte-v { width: 46%; }
 .cz-pieza > .pte-m { width: 52%; }
 .cz-pieza > .pte-h { width: 74%; }
@@ -553,7 +555,8 @@ html:not([lang='en']) .pte-en, html[lang='en'] .pte-es { display: none; }
   .cz-lila { background: linear-gradient(#86667f 25%, #bb97b1 92%); }
   .cz-dec.pte-la > .cz-w > :is(:first-child, .pte-txt) { grid-column: 1; }
   .pte-ideas .cz-franja { min-height: 52vw; }
-  .pte-tipo { grid-template-columns: 1fr; }
+  .pte-tipo { grid-template-columns: minmax(0, 1fr); row-gap: 22px; } .pte-tipo > div:nth-of-type(2) { margin-top: 26px; padding-top: 30px; border-top: 1px solid rgba(36, 51, 43, 0.3); }
+  .cz .pte-tipo div p { max-width: none; } .cz .pte-tit { font-size: clamp(3rem, 9.6vw, 5.4rem); }
   .cz-puente .cz-tab > .t4 { grid-column: 1 / -1; }
   .cz-puente .cz-tab > :is(.t4, .t8) { aspect-ratio: 5 / 3; }
   .cz-pieza.t4 > .pte-m { width: 38%; }
