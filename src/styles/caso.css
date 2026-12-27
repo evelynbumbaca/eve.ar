@@ -66,7 +66,8 @@
 .cz-hero { overflow: hidden; }
 .cz-hv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
 .cz-hero::before { z-index: 1; content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(14, 8, 5, 0.72), rgba(14, 8, 5, 0.5) 72px, transparent 26%, transparent 30%, rgba(14, 8, 5, 0.78)); }
-.cz-hero .cz-w { flex: 1; min-width: 0; position: relative; z-index: 2; padding-bottom: clamp(36px, 5vw, 76px); overflow: clip; }
+/* recorta solo de abajo, para la entrada del título: a los costados no se come ninguna letra */
+.cz-hero .cz-w { flex: 1; min-width: 0; position: relative; z-index: 2; padding-bottom: clamp(36px, 5vw, 76px); overflow: visible clip; }
 .cz-hero { color: #fff; }
 .cz-planon .cz-hv { object-position: 50% 60%; background: var(--foto) 50% 60% / cover; }
 .cz-black .cz-hv { object-position: 50% 62%; background: var(--foto) 50% 62% / cover; }
@@ -652,6 +653,7 @@ body:has(.cz) { --maxw: 1928px; } /* el pie usa el mismo ancho que el caso */
 .ana-viva :is(.ana-fijo, .ana-pared:not(.ana-quieta) .cz-pats) { visibility: hidden; }
 /* portada: el título se invierte con el fondo, justo donde pasa el pincel */
 .cz-ana .cz-hero { color: var(--ink); background: #fff; }
+.cz-ana .cz-hero h1 { margin-left: -0.023em; } /* la A no trae aire a la izquierda: así apoya justo en el margen */
 .cz-ana .cz-hero::before { content: none; }
 .cz-ana .cz-hero .cz-w { color: rgb(248 246 232); mix-blend-mode: difference; }
 .cz-ana .cz-hero > .ana-fijo { position: absolute; top: 10.5%; left: 66.5%; height: 76%; translate: -50% 0; fill: #1d1d1b; }
