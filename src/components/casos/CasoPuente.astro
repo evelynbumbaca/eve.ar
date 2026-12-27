@@ -11,10 +11,17 @@ import Entrada from './Entrada.astro';
 interface Props { year: string }
 const { year } = Astro.props;
 const P = 'projects/puente';
-const p = [0, 1, 2, 3].map((n) => get(C, 'p', n)), b = get(C, 'brand');
-const osc = ['#3C5245'];
-const patrones = [['arcos', 'Patrón de arcos superpuestos en crudo sobre hueso'], ['largos', 'Patrón de arcos estirados sobre verde agua'], ['chicos', 'Patrón de símbolos chicos sobre verde bosque']];
-const iconos = [['clases', 'una computadora con una clase'], ['horarios', 'un reloj dentro del arco'], ['tienda', 'una bolsa'], ['yoga', 'una persona en postura de perro boca abajo'], ['ustedes', 'un grupo de personas meditando'], ['nosotras', 'dos personas meditando']];
+const p = [0, 1, 2, 3, 4].map((n) => get(C, 'p', n)), b = get(C, 'brand');
+/* por qué está cada color, en el orden de la paleta */
+const razones = [
+  ['La base. Da sostén y reemplaza al negro en textos y fondos.', 'The base. It gives support and replaces black in text and backgrounds.'],
+  ['La calma de la respiración. Aparece en el arco del centro.', 'The calm of breathing. It appears in the central arch.'],
+  ['Lo espiritual del arcoíris, y un guiño a los mats de la sala.', 'The spiritual side of the rainbow, and a nod to the mats in the room.'],
+  ['Las sogas de la pared. Un blanco más cálido para los fondos.', 'The ropes on the wall. A warmer white for backgrounds.'],
+  ['La madera y la tierra. El tono de los patrones y los íconos.', 'Wood and earth. The tone of the patterns and icons.'],
+];
+const patrones = [['arcos', 'Patrón de arcos superpuestos en crudo sobre hueso'], ['largos', 'Patrón de arcos estirados sobre verde agua'], ['chicos', 'Patrón de símbolos chicos sobre el degradé de la marca']];
+const iconos = [['clases', 'Clases', 'Classes'], ['horarios', 'Horarios', 'Schedule'], ['tienda', 'Tienda', 'Shop'], ['yoga', 'Posturas', 'Poses'], ['ustedes', 'Grupos', 'Groups'], ['nosotras', 'Nosotras', 'About us']];
 ---
 <div class="cz cz-puente">
   <header class="cz-hero">
@@ -46,11 +53,24 @@ const iconos = [['clases', 'una computadora con una clase'], ['horarios', 'un re
     </div>
   </div>
 
-  <img class="cz-sangre" src={link(`/${P}/puente-silla.jpg`)} alt="Práctica de yoga Iyengar: el cuerpo arqueado sobre una silla, en una sala de madera con sogas en la pared" width="2400" height="1600" loading="lazy" decoding="async" />
+  {/* los arcos de la marca se dibujan alrededor de la postura */}
+  <figure class="pte-foto pte-on">
+    <img src={link(`/${P}/puente-silla.jpg`)} alt="Práctica de yoga Iyengar: el cuerpo arqueado sobre una silla, en una sala de madera con sogas en la pared" width="2400" height="1600" loading="lazy" decoding="async" />
+    <svg viewBox="0 0 2400 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-width="44" stroke-linecap="round">
+      <path class="pte-t" style="--k:0" pathLength="1" stroke="#dbd9cd" d="M440 1104a690 690 0 0 1 1380 0" /><path class="pte-t" style="--k:2" pathLength="1" stroke="#bb97b1" d="M360 1104a770 770 0 0 1 1540 0" /><path class="pte-t" style="--k:4" pathLength="1" stroke="#95bca9" d="M280 1104a850 850 0 0 1 1700 0" />
+    </svg>
+  </figure>
 
-  <section class="cz-s" id="s-02">
+  <section class="cz-s pte-pat" id="s-02">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise">Color</h2><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div></div>
+  </section>
+  <div class="cz-franjas pte-color">
+    {b.swatches.map((s, i) => <div class="cz-franja" style={`background:${s.hex};color:${i ? '#16150f' : '#fff'}`}><h3><T es={s.name.es} en={s.name.en} /><small>{s.hex}</small></h3><p><T es={razones[i][0]} en={razones[i][1]} /></p></div>)}
+  </div>
+
+  <section class="cz-s" id="s-03">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Identidad" en="Identity" /></h2><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div>
+      <div class="cz-top"><h2 class="rise"><T es="Identidad" en="Identity" /></h2><p class="cz-lead rise"><T es={p[2].es} en={p[2].en} /></p></div>
       <div class="cz-ident">
         <div class="cz-tab">
           <div class="cz-pieza t7" style="background:#dbd9cd"><img class="pte-v" src={link(`/${P}/logo.svg`)} alt="Logo de Puente a color" width="379" height="391" loading="lazy" decoding="async" /></div>
@@ -58,7 +78,6 @@ const iconos = [['clases', 'una computadora con una clase'], ['horarios', 'un re
           <div class="cz-pieza t4" style="background:#95bca9"><LogoPuente class="pte-m" color="#3c5245" label="Símbolo de Puente en verde bosque sobre verde agua" /></div>
           <div class="cz-pieza t8" style="background:#3c5245"><LogoPuente class="pte-h" horiz color="#95bca9" texto="#dbd9cd" label="Logo horizontal de Puente, Yoga Iyengar online" /></div>
         </div>
-        <div class="cz-pal">{b.swatches.map((s, i) => <div class="cz-col" style={`background:${s.hex};color:${osc.includes(s.hex) ? '#fff' : '#16150f'};flex:${[3, 2, 2, 3, 2][i]}`}><b><T es={s.name.es} en={s.name.en} /></b><span>{s.hex}</span></div>)}</div>
         <div class="cz-tipo pte-tipo">
           <div><img src={link(`/${P}/letra.svg`)} alt="A Day Without Sun, en mayúsculas" width="742" height="80" loading="lazy" decoding="async" /><p><T es="Títulos y destacados" en="Headlines and highlights" /></p></div>
           <div><b class="cz-letra">Pompiere</b><p><T es="Subtítulos y textos" en="Subheads and body text" /></p></div>
@@ -67,23 +86,47 @@ const iconos = [['clases', 'una computadora con una clase'], ['horarios', 'un re
     </div>
   </section>
 
-  <section class="cz-s pte-pat" id="s-03">
-    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Patrones" en="Patterns" /></h2><p class="cz-lead rise"><T es={p[2].es} en={p[2].en} /></p></div></div>
+  <section class="cz-s pte-pat" id="s-04">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Patrones" en="Patterns" /></h2><p class="cz-lead rise"><T es={p[3].es} en={p[3].en} /></p></div></div>
   </section>
-  <div class="cz-franjas cz-pats pte-pats">
-    {patrones.map(([f, alt]) => <div class={`cz-franja pte-${f}`} role="img" aria-label={alt}><i style={`background-image:url(${link(`/${P}/pat-${f}.webp`)})`}></i></div>)}
+  {/* los arcos se abren uno tras otro y descubren el patrón siguiente */}
+  <div class="pte-pats">
+    {patrones.map(([f, alt], n) => <div class={`pte-esc pte-${f}`} style={`--n:${n}`} role="img" aria-label={alt}><b></b><b></b><div style={f === 'chicos' ? `background:url(${link(`/${P}/degrade.webp`)}) center / cover` : undefined}><i style={`background-image:url(${link(`/${P}/pat-${f}.webp`)})`}></i></div></div>)}
   </div>
 
-  <section class="cz-s" id="s-04">
+  <section class="cz-s" id="s-05">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Aplicaciones" en="Applications" /></h2><p class="cz-lead rise"><T es={p[3].es} en={p[3].en} /></p></div>
-      <div class="cz-tab">
-        <div class="cz-pieza t6 pte-ropa"><img src={link(`/${P}/musculosa.webp`)} alt="Musculosa blanca con el logo de Puente en el pecho" width="1007" height="1500" loading="lazy" decoding="async" /></div>
-        <ul class="cz-pieza t6 pte-iconos">{iconos.map(([f, alt]) => <li><img src={link(`/${P}/ico-${f}.svg`)} alt={`Ícono de Puente: ${alt}`} loading="lazy" decoding="async" /></li>)}</ul>
+      <div class="cz-top"><h2 class="rise"><T es="Aplicaciones" en="Applications" /></h2><p class="cz-lead rise"><T es={p[4].es} en={p[4].en} /></p></div>
+    </div>
+  </section>
+  <div class="pte-ig">
+    <div class="cz-tel pte-st pte-arcos"><div class="cz-cel" role="img" aria-label="Historia de Instagram con el patrón de arcos"><i style={`background-image:url(${link(`/${P}/pat-arcos.webp`)})`}></i><span class="pte-bar"></span><div class="pte-sello"><img src={link(`/${P}/logo.svg`)} alt="" width="379" height="391" loading="lazy" decoding="async" /></div></div></div>
+    <div class="cz-tel pte-perfil">
+      <div class="cz-cel" role="img" aria-label="Perfil de Instagram de Puente: los seis íconos en las historias destacadas y los patrones entre las publicaciones">
+        <div class="pte-cab"><div class="pte-av" style={`background-image:url(${link(`/${P}/degrade.webp`)})`}><LogoPuente label="" /></div><div><b>Puente</b><span>Yoga Iyengar online</span></div></div>
+        <div class="pte-bt"><span><T es="Seguir" en="Follow" /></span><span><T es="Mensaje" en="Message" /></span></div>
+        <div class="pte-dest" style={`--pat:url(${link(`/${P}/pat-arcos.webp`)})`}><ul>{[...iconos, ...iconos].map(([f, es, en]) => <li><span><img src={link(`/${P}/ico-${f}.svg`)} alt="" loading="lazy" decoding="async" /></span><T es={es} en={en} /></li>)}</ul></div>
+        <div class="pte-red">
+          <img src={link(`/${P}/puente-silla.jpg`)} alt="" loading="lazy" decoding="async" />
+          <span style="background:#3c5245"><LogoPuente color="#95bca9" label="" /></span>
+          <img src={link(`/${P}/perro.jpg`)} alt="" loading="lazy" decoding="async" />
+          <span style={`background:url(${link(`/${P}/pat-arcos.webp`)}) center / 190%`}></span>
+          <img src={link(`/${P}/equipo.jpg`)} alt="" loading="lazy" decoding="async" />
+          <span style="background:#bb97b1"><LogoPuente label="" /></span>
+          <span style={`background:url(${link(`/${P}/degrade.webp`)}) center / cover`}><LogoPuente label="" /></span>
+          <span style={`background:url(${link(`/${P}/pat-largos.webp`)}) center / 170%`}></span>
+          <span style="background:#dbd9cd"><img src={link(`/${P}/logo.svg`)} alt="" loading="lazy" decoding="async" /></span>
+        </div>
       </div>
+    </div>
+    <div class="cz-tel pte-st pte-largos"><div class="cz-cel" role="img" aria-label="Historia de Instagram con el patrón de arcos estirados"><i style={`background-image:url(${link(`/${P}/pat-largos.webp`)})`}></i><span class="pte-bar"></span><LogoPuente color="#3c5245" label="" /></div></div>
+  </div>
+
+  <section class="cz-s pte-fin">
+    <div class="cz-w">
       <div class="pte-fotos">
+        <div class="cz-pieza pte-ropa"><img src={link(`/${P}/musculosa.webp`)} alt="Musculosa blanca con el logo de Puente en el pecho" width="1007" height="1500" loading="lazy" decoding="async" /></div>
         <img class="cz-pieza" src={link(`/${P}/equipo.jpg`)} alt="Las dos profesoras de Puente sentadas en el mat, con el símbolo de la marca detrás" width="2000" height="1617" loading="lazy" decoding="async" />
-        <img class="cz-pieza" src={link(`/${P}/perro.jpg`)} alt="Postura de perro boca abajo en la sala de práctica" width="1300" height="1950" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>

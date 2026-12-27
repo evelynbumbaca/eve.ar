@@ -56,7 +56,7 @@ const NAV: Record<string, { n: string; es: string; en: string }[]> = {
   lookap: [{ n: '01', es: 'Research', en: 'Research' }, { n: '02', es: 'Decisiones', en: 'Decisions' }, { n: '03', es: 'Pruebas', en: 'Testing' }, { n: '04', es: 'Identidad', en: 'Identity' }, { n: 'proto', es: 'Prototipo', en: 'Prototype' }, { n: '06', es: 'Proceso', en: 'Process' }],
   planon: [{ n: '01', es: 'Research', en: 'Research' }, { n: '02', es: 'Pantallas', en: 'Screens' }, { n: '03', es: 'Identidad', en: 'Identity' }, { n: 'proto', es: 'Prototipo', en: 'Prototype' }, { n: '06', es: 'Proceso', en: 'Process' }],
   'black-lounge': [{ n: '01', es: 'Identidad', en: 'Identity' }, { n: '02', es: 'Patrones', en: 'Patterns' }, { n: '03', es: 'Aplicaciones', en: 'Applications' }, { n: '04', es: 'Campaña', en: 'Campaign' }],
-  puente: [{ n: '01', es: 'La idea', en: 'The idea' }, { n: '02', es: 'Identidad', en: 'Identity' }, { n: '03', es: 'Patrones', en: 'Patterns' }, { n: '04', es: 'Aplicaciones', en: 'Applications' }],
+  puente: [{ n: '01', es: 'La idea', en: 'The idea' }, { n: '02', es: 'Color', en: 'Color' }, { n: '03', es: 'Identidad', en: 'Identity' }, { n: '04', es: 'Patrones', en: 'Patterns' }, { n: '05', es: 'Aplicaciones', en: 'Applications' }],
   magnolia: [{ n: '01', es: 'Identidad', en: 'Identity' }, { n: '02', es: 'Aplicaciones', en: 'Applications' }],
 };
 const navItems = (Nuevo ? NAV[P.id] : blocks.filter((b) => b.t === 'h')) as { t: 'h'; n: string; es: string; en: string; nav?: { es: string; en: string } }[];
