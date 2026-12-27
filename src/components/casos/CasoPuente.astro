@@ -8,6 +8,8 @@ import LogoPuente from './LogoPuente.astro';
 import Siguiente from './Siguiente.astro';
 import Barra from './Barra.astro';
 import Entrada from './Entrada.astro';
+import logoJs from '../../scripts/puente-logo.js?raw';
+import inicioJs from '../../scripts/puente-inicio.js?raw';
 interface Props { year: string }
 const { year } = Astro.props;
 const P = 'projects/puente';
@@ -26,16 +28,17 @@ const iconos = [['clases', 'Clases', 'Classes'], ['horarios', 'Horarios', 'Sched
 <div class="cz cz-puente">
   <header class="cz-hero">
     <img class="cz-hv" src={link(`/${P}/degrade.webp`)} alt="" width="1920" height="1300" />
-    <LogoPuente class="pte-hero" label="Símbolo de Puente: arcos que forman un puente y un cuerpo arqueado" />
+    <LogoPuente anima class="pte-hero" label="Símbolo de Puente: arcos que forman un puente y un cuerpo arqueado" />
     <div class="cz-w"><h1>Puente</h1></div>
   </header>
+  <script is:inline set:html={logoJs + inicioJs}></script>
 
   <Ficha c={C} year={year} serv={{ es: 'Identidad de marca', en: 'Brand identity' }} />
 
   <section class="cz-dec cz-lila" id="s-01">
     <div class="cz-w">
       <div><h2 class="rise"><T es="La idea" en="The idea" /></h2><p class="cz-lead rise"><T es={p[0].es} en={p[0].en} /></p></div>
-      <div class="pte-on"><LogoPuente label="Símbolo de Puente en un solo color" /></div>
+      <div class="pte-idea"><LogoPuente anima label="Símbolo de Puente en un solo color" /></div>
     </div>
   </section>
   <div class="cz-franjas pte-ideas">
@@ -53,13 +56,7 @@ const iconos = [['clases', 'Clases', 'Classes'], ['horarios', 'Horarios', 'Sched
     </div>
   </div>
 
-  {/* los arcos de la marca se dibujan alrededor de la postura */}
-  <figure class="pte-foto pte-on">
-    <img src={link(`/${P}/puente-silla.jpg`)} alt="Práctica de yoga Iyengar: el cuerpo arqueado sobre una silla, en una sala de madera con sogas en la pared" width="2400" height="1600" loading="lazy" decoding="async" />
-    <svg viewBox="0 0 2400 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-width="44" stroke-linecap="round">
-      <path class="pte-t" style="--k:0" pathLength="1" stroke="#dbd9cd" d="M440 1104a690 690 0 0 1 1380 0" /><path class="pte-t" style="--k:2" pathLength="1" stroke="#bb97b1" d="M360 1104a770 770 0 0 1 1540 0" /><path class="pte-t" style="--k:4" pathLength="1" stroke="#95bca9" d="M280 1104a850 850 0 0 1 1700 0" />
-    </svg>
-  </figure>
+  <img class="cz-sangre" src={link(`/${P}/puente-silla.jpg`)} alt="Práctica de yoga Iyengar: el cuerpo arqueado sobre una silla, en una sala de madera con sogas en la pared" width="2400" height="1600" loading="lazy" decoding="async" />
 
   <section class="cz-s pte-pat" id="s-02">
     <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise">Color</h2><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div></div>

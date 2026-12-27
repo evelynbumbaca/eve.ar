@@ -246,6 +246,7 @@
 .cz-puente .cz-hero::before { background: linear-gradient(rgba(27, 40, 33, 0.5), rgba(27, 40, 33, 0.2) 80px, transparent 26%, transparent 52%, rgba(27, 40, 33, 0.72)); }
 .pte { display: block; width: 100%; height: auto; overflow: visible; }
 .pte-t { stroke-dasharray: 1.01 1.3; }
+.pte-fig { display: none; } .pte-viva .pte-fig { display: block; } .cz-puente .pte-viva .pte-t { transition: none; }
 .cz-hero > .pte { position: absolute; z-index: 1; left: 50%; top: 46%; width: min(56vh, 36vw, 560px); translate: -50% -50%; }
 .cz-lila { background: linear-gradient(90deg, #86667f 20%, #bb97b1 88%); color: #fff; }
 .cz-lila > .cz-w > :last-child { grid-column: 8 / -1; }
@@ -276,17 +277,11 @@
   .pte-largos > b:nth-child(2) { background: #dbd9cd; }
   .pte-esc i, .pte-st i { animation: pte-sube 26s linear infinite; }
   .pte-largos i { animation-direction: reverse; animation-duration: 34s; }
-  .cz-puente .cz-hero .pte-t { animation: pte-dib 1.5s cubic-bezier(0.6, 0, 0.2, 1) calc(0.5s + var(--k) * 0.2s) both; }
   .pte-dest ul { animation: pte-dest 22s linear infinite; }
 }
 @keyframes pte-capa { 0%, 33.3% { z-index: 3; } 33.4%, 66.6% { z-index: 2; } 66.7%, 100% { z-index: 1; } }
 @keyframes pte-abre { 0% { clip-path: circle(0 at 50% 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); } 11%, 100% { clip-path: circle(145% at 50% 100%); } }
 @keyframes pte-dest { to { transform: translateX(-50%); } }
-
-/* la postura con los arcos de la marca alrededor */
-.pte-foto { position: relative; margin: 0; overflow: hidden; }
-.pte-foto img { display: block; width: 100%; height: min(100svh, 66.67vw); object-fit: cover; }
-.pte-foto svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* por qué está cada color */
 .pte-color { min-height: min(70svh, 620px); }
@@ -322,7 +317,6 @@
 .pte-ig .pte-red > img { width: 100%; height: 100%; object-fit: cover; }
 .pte-ig .pte-red > span > * { width: 58%; height: auto; }
 @keyframes pte-sube { to { transform: translateY(calc(var(--mh) * -1)); } }
-@keyframes pte-dib { from { stroke-dashoffset: 1.02; } }
 .pte-ropa { background: #9d9777; }
 .cz-pieza.pte-ropa { position: relative; }
 .cz-pieza.pte-ropa > img { position: absolute; top: 8%; height: 84%; width: auto; }
@@ -554,7 +548,7 @@
   .cz-puente .cz-hero { min-height: 72svh; }
   .cz-hero > .pte { width: min(62vw, 300px); top: 44%; }
   .cz-lila { background: linear-gradient(#86667f 25%, #bb97b1 92%); }
-  .cz .cz-lila > .cz-w > .pte-on:last-child { width: min(64vw, 280px); justify-self: center; margin-inline: auto; }
+  .cz .cz-lila > .cz-w > .pte-idea:last-child { width: min(64vw, 280px); justify-self: center; margin-inline: auto; }
   .pte-ideas { flex-direction: column; }
   .pte-ideas .cz-franja { flex: none; grid-template-columns: 92px minmax(0, 1fr); align-items: center; justify-items: start; gap: 24px; padding: 32px var(--lado); }
   .pte-i { width: 100%; }
@@ -563,7 +557,6 @@
   .cz-puente .cz-tab > :is(.t4, .t8) { aspect-ratio: 5 / 3; }
   .cz-pieza.t4 > .pte-m { width: 38%; }
   .pte-fotos { grid-template-columns: 1fr; } .pte-fotos .pte-ropa { aspect-ratio: 1; }
-  .pte-foto img { height: 78vw; }
   .pte-color { flex-direction: column; min-height: 0; }
   .pte-color .cz-franja, .pte-color .cz-franja:first-child { flex: none; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 24px; padding: 28px var(--lado); }
   .cz .pte-color p { max-width: none; }
@@ -592,7 +585,7 @@
 .cz-anim [data-e='w'] { clip-path: inset(-5% 100% -5% 0); transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.2, 1) 0.15s; }
 .cz-anim [data-e='w'].ve { clip-path: inset(-5% -5% -5% 0); }
 .cz-anim .pte-t { transition: stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.2, 1) calc(0.25s + var(--k) * 0.16s); }
-.cz-anim :is(.pte-on, .cz-pieza, .cz-franja):not(.ve) .pte-t { stroke-dashoffset: 1.02; }
+.cz-anim :is(.cz-pieza, .cz-franja):not(.ve) .pte-t { stroke-dashoffset: 1.02; }
 .cz-anim :is([data-e='p'], [data-e='c'], [data-e='t'], [data-e='k'], [data-e='s']).ve { opacity: 1; translate: 0; scale: 1; rotate: 0deg; }
 @media (prefers-reduced-motion: no-preference) {
   .cz-proc .cz-caja:not(.ve) * { animation-play-state: paused; }
