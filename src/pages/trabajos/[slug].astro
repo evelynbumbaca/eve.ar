@@ -9,6 +9,7 @@ import CasoPlanon from '../../components/casos/CasoPlanon.astro';
 import CasoBlack from '../../components/casos/CasoBlack.astro';
 import CasoMagnolia from '../../components/casos/CasoMagnolia.astro';
 import CasoPuente from '../../components/casos/CasoPuente.astro';
+import CasoAnabella from '../../components/casos/CasoAnabella.astro';
 import { projects, caseSample as C } from '../../data/site';
 import { cases } from '../../data/cases';
 import { link } from '../../lib/link';
@@ -25,7 +26,7 @@ const { project: P, next: NEXT } = Astro.props;
 /* caso con contenido propio (bloques) o molde genérico */
 const K = cases[P.id];
 /* casos con página propia */
-const Nuevo = ({ lookap: CasoLookap, planon: CasoPlanon, 'black-lounge': CasoBlack, magnolia: CasoMagnolia, puente: CasoPuente } as Record<string, any>)[P.id];
+const Nuevo = ({ lookap: CasoLookap, planon: CasoPlanon, 'black-lounge': CasoBlack, magnolia: CasoMagnolia, puente: CasoPuente, 'anabella-pmu': CasoAnabella } as Record<string, any>)[P.id];
 let figN = 0;
 const blocks = (K?.blocks ?? []).map((b) => (b.t === 'fig' || b.t === 'video' || b.t === 'gallery' || b.t === 'clips' || b.t === 'deck' ? { ...b, n: ++figN } : b));
 const linkBlock = blocks.find((b) => b.t === 'links') as { t: 'links'; items: { es: string; en: string; href: string }[] } | undefined;
@@ -58,6 +59,7 @@ const NAV: Record<string, { n: string; es: string; en: string }[]> = {
   'black-lounge': [{ n: '01', es: 'Identidad', en: 'Identity' }, { n: '02', es: 'Patrones', en: 'Patterns' }, { n: '03', es: 'Aplicaciones', en: 'Applications' }, { n: '04', es: 'Campaña', en: 'Campaign' }],
   puente: [{ n: '01', es: 'La idea', en: 'The idea' }, { n: '02', es: 'Color', en: 'Color' }, { n: '03', es: 'Identidad', en: 'Identity' }, { n: '04', es: 'Patrones', en: 'Patterns' }, { n: '05', es: 'Aplicaciones', en: 'Applications' }],
   magnolia: [{ n: '01', es: 'Identidad', en: 'Identity' }, { n: '02', es: 'Aplicaciones', en: 'Applications' }],
+  'anabella-pmu': [{ n: '01', es: 'La idea', en: 'The idea' }, { n: '02', es: 'Identidad', en: 'Identity' }, { n: '03', es: 'Color', en: 'Color' }, { n: '04', es: 'Patrones', en: 'Patterns' }, { n: '05', es: 'Redes', en: 'Social media' }],
 };
 const navItems = (Nuevo ? NAV[P.id] : blocks.filter((b) => b.t === 'h')) as { t: 'h'; n: string; es: string; en: string; nav?: { es: string; en: string } }[];
 ---
