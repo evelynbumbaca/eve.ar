@@ -39,14 +39,19 @@ export const puente: CaseContent = {
     { t: 'h', n: '01', es: 'La idea', en: 'The idea' },
     {
       t: 'p',
-      es: 'El símbolo reúne la señal de wifi, el arcoíris y Urdhva Dhanurasana, la postura del arco hacia arriba.',
-      en: 'The symbol brings together the wifi signal, the rainbow and Urdhva Dhanurasana, the upward bow pose.',
+      es: 'En Puente, el yoga Iyengar se practica a distancia y lo que une a cada persona con la clase es internet. Por eso los arcos del símbolo se abren como una señal que viaja de una pantalla a otra.',
+      en: 'At Puente, Iyengar yoga is practiced from afar, and the internet is what joins each person to the class. That is why the arches of the symbol open like a signal traveling from one screen to another.',
+    },
+    {
+      t: 'p',
+      es: 'Esos mismos arcos forman un arcoíris, que para sus profesoras representa la vida y la conexión entre lo espiritual y lo terrenal. Y en el centro, un cuerpo se arquea hacia atrás en una de las posturas más conocidas de esta práctica, que también es un puente.',
+      en: 'Those same arches form a rainbow, which for its teachers represents life and the connection between the spiritual and the earthly. And at the center, a body arches back in one of the best-known poses of this practice, which is also a bridge.',
     },
     { t: 'h', n: '02', es: 'Color', en: 'Color' },
     {
       t: 'p',
-      es: 'La paleta sale de la sala de práctica: la madera, las sogas y los mats. Los verdes suman calma y equilibran la calidez.',
-      en: 'The palette comes from the practice room: the wood, the ropes and the mats. The greens add calm and balance the warmth.',
+      es: 'Tonos suaves y apagados, cercanos a la naturaleza, para que la marca transmita la misma calma que la práctica.',
+      en: 'Soft, muted tones, close to nature, so the brand conveys the same calm as the practice.',
     },
     { t: 'h', n: '03', es: 'Identidad', en: 'Identity' },
     {

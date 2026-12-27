@@ -1,62 +1,54 @@
-/* El símbolo de Puente cobra vida: una persona en palitos se estira hacia atrás hasta hacer el puente
-   y después la línea de arriba entra de una punta a la otra. Los tiempos están en segundos. */
+/* El símbolo de Puente cobra vida. El personaje es el propio logo desenrollado: las dos líneas del cuerpo,
+   el espacio del medio y las patitas. Se estira hacia atrás hasta hacer el puente y después la línea de arriba
+   entra de derecha a izquierda. Un filtro funde la cabeza y redondea los bordes como en el logo. Tiempos en segundos. */
 window.puenteLogo = function (svg) {
-  var G = Math.PI / 180, PISO = 184, q = function (s) { return svg.querySelector(s); };
-  var fig = q('.pte-fig'), P = {}, real = {}, masc = {};
-  ['cuerpo', 'brazo', 'brazo2', 'pierna', 'cabeza'].forEach(function (n) { P[n] = q('.pf-' + n); });
-  'abcde'.split('').forEach(function (k) { real[k] = q('.pr-' + k); masc[k] = svg.querySelectorAll('.pm-' + k); });
+  var G = Math.PI / 180, q = function (s) { return svg.querySelector(s); }, P = {}, real = svg.querySelectorAll('.pte-real');
+  var fig = q('.pte-fig');
+  ['fuera', 'dentro', 'brazo', 'pierna', 'cabeza', 'arco'].forEach(function (n) { P[n] = q('.pf-' + n); });
   function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function tr(t, a, b) { return lim((t - a) / (b - a)); }
   function suave(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-  function sale(x) { return 1 - Math.pow(1 - x, 3); }
+  function rebote(x) { var c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
   function mez(a, b, w) { return a + (b - a) * w; }
-  function linea(p) { return 'M' + p.map(function (v) { return v[0].toFixed(2) + ' ' + v[1].toFixed(2); }).join('L'); }
-  /* recorrido final: recto, media vuelta y recto otra vez */
-  var R = 98, RECTO = PISO - 139, LARGO = RECTO * 2 + Math.PI * R, BRAZO = 84, CUERPO = LARGO - BRAZO;
-  function giro(s) { return 180 * lim((s - RECTO) / (Math.PI * R)); }
-  function curva(u) { /* segunda pierna, ya en su lugar */
-    if (u < 0.36) return [204.6, mez(PISO, 142, u / 0.36)];
-    var v = (u - 0.36) / 0.64, w = 1 - v;
-    return [w * w * w * 204.6 + 3 * w * w * v * 204.6 + 3 * w * v * v * 196 + v * v * v * 182.5, w * w * w * 142 + 3 * w * w * v * 120 + 3 * w * v * v * 104 + v * v * v * 91.5];
-  }
-  function local(o, h, x, y) { /* x: a lo largo del cuerpo, y: hacia adentro del arco */
-    return [o[0] + Math.cos(h) * x - Math.sin(h) * y, o[1] - Math.sin(h) * x - Math.cos(h) * y];
-  }
-  function cadena(o, desde, hasta, escala, rumbo) {
-    var p = [o], n = 44, ds = (hasta - desde) / n, x = o[0], y = o[1];
-    for (var i = 0; i < n; i++) { var h = rumbo(desde + (i + 0.5) * ds) * G; x += Math.cos(h) * ds * escala; y -= Math.sin(h) * ds * escala; p.push([x, y]); }
-    return p;
-  }
+  /* medidas del logo: el eje del cuerpo pasa entre la línea de afuera (98) y la de adentro (33) */
+  var PISO = 190.5, CX = 138.2, CY = 139, EJE = 66, RECTO = PISO - CY, S = RECTO * 2 + Math.PI * EJE + 1.5, HOMBRO = 206, CAB = 232;
+  function giro(s) { return 180 * lim((s - RECTO) / (Math.PI * EJE)); }
   function pose(t) {
-    var nace = sale(tr(t, 0, 0.7)), sube = suave(tr(t, 0.75, 1.35)), w = suave(tr(t, 1.25, 2.65)), toma = tr(t, 1.25, 1.6);
-    /* antes de irse hacia atrás se inclina apenas hacia adelante */
-    var impulso = -7 * Math.sin(Math.PI * tr(t, 0.85, 1.55)) * (1 - w);
-    var esc = mez(0.52, 1, w), CAD = CUERPO * 0.53;
-    var rumbo = function (s) { return 90 + giro(s) * w + (1 - w) * (s < CAD ? 11 : impulso); };
-    var pie = [236.1, PISO], c = cadena(pie, 0, CUERPO, esc, rumbo), hom = c[c.length - 1], hh = rumbo(CUERPO);
-    var cad = c[Math.round(44 * 0.53)];
-    /* al nacer crece desde el piso */
-    var cre = function (p) { return p.map(function (v) { return [mez(221, v[0], nace), PISO - (PISO - v[1]) * nace]; }); };
-    P.cuerpo.setAttribute('d', linea(cre(c)));
-    var bra = cadena(hom, CUERPO, LARGO, mez(0.86, 1, w), function (s) { return rumbo(s) - 152 * (1 - sube); });
-    P.brazo.setAttribute('d', linea(cre(bra)));
-    var h2 = hh - 208 * (1 - sube), fin = [[72.6, 142], [72.6, PISO]], largo2 = mez(72, 48, w), b0 = [mez(hom[0], fin[0][0], w * w), mez(hom[1], fin[0][1], w * w)];
-    var a2 = mez(h2, 270, w) * G, b1 = [b0[0] + Math.cos(a2) * largo2, b0[1] - Math.sin(a2) * largo2];
-    P.brazo2.setAttribute('d', linea(cre([b0, b1])));
-    var pi = []; for (var i = 0; i <= 24; i++) { var u = i / 24, f = curva(u); pi.push([mez(mez(204, cad[0], u), f[0], w), mez(mez(PISO, cad[1], u), f[1], w)]); }
-    P.pierna.setAttribute('d', linea(cre(pi)));
-    var ca = local(hom, hh * G, 27, 0), cb = cre([[mez(ca[0], 66, w * w), mez(ca[1], 102, w * w)]])[0];
-    P.cabeza.setAttribute('cx', cb[0]); P.cabeza.setAttribute('cy', cb[1]); P.cabeza.setAttribute('r', 13.6 * nace);
+    var nace = rebote(tr(t, 0, 0.75)), abre = suave(tr(t, 0.8, 1.2)), br = suave(tr(t, 1.02, 1.6)), w = suave(tr(t, 1.45, 2.85));
+    var agacha = Math.sin(Math.PI * tr(t, 0.72, 1.12)) * 0.07, atras = -6 * Math.sin(Math.PI * tr(t, 1.0, 1.75)) * (1 - w);
+    var esc = mez(0.78, 1, w) * (1 - agacha), N = 160, ds = S / N, eje = [], x = CX + EJE, y = PISO;
+    for (var i = 0; i <= N; i++) {
+      var s = i * ds, h = (90 + giro(s) * w + atras * lim(s / 120)) * G; eje.push([x, y, h]);
+      x += Math.cos(h) * ds * esc; y -= Math.sin(h) * ds * esc;
+    }
+    function en(s, d) { /* s: a lo largo del cuerpo, d: hacia afuera del eje */
+      var f = lim(s / S) * N, a = Math.min(N - 1, Math.floor(f)), r = f - a, A = eje[a], B = eje[a + 1], h = mez(A[2], B[2], r);
+      return [mez(A[0], B[0], r) + Math.sin(h) * d, mez(A[1], B[1], r) + Math.cos(h) * d, h];
+    }
+    function nacer(p) { return [mez(CX + EJE, p[0], nace), mez(PISO, p[1], nace)]; }
+    function linea(s0, s1, d) {
+      var o = []; for (var i = 0; i <= 70; i++) {
+        var s = mez(s0, s1, i / 70), k = 1 - (1 - abre) * 0.62 * Math.pow(tr(s, HOMBRO - 52, HOMBRO), 2);
+        var p = nacer(en(s, d * k)); o.push(p[0].toFixed(2) + ' ' + p[1].toFixed(2));
+      }
+      return 'M' + o.join('L');
+    }
+    var alto = mez(HOMBRO, S, br);
+    P.fuera.setAttribute('d', linea(0, alto, 32.1)); P.dentro.setAttribute('d', linea(0, alto, -33));
+    P.pierna.setAttribute('d', linea(0, 113, 0));
+    var b0 = mez(272, 261.5, w); P.brazo.setAttribute('d', linea(b0, mez(b0, S, br), 0)); P.brazo.style.visibility = br > 0.25 ? 'visible' : 'hidden';
+    var c = en(mez(HOMBRO, CAB, br), 14.1 * w * w), sube = mez(18, 25, abre) * (1 - br), cc = nacer([c[0] + Math.cos(c[2]) * sube, c[1] - Math.sin(c[2]) * sube]);
+    P.cabeza.setAttribute('cx', cc[0]); P.cabeza.setAttribute('cy', cc[1]); P.cabeza.setAttribute('r', Math.max(0, 14.9 * nace * mez(0.9, 1, w)));
+    fig.setAttribute('stroke-width', Math.max(0.01, 15.9 * Math.min(1, nace)));
+    P.cabeza.setAttribute('stroke-width', Math.max(0.01, 13.8 * Math.min(1, nace) * mez(0.9, 1, w)));
   }
-  var FIN = 4.3;
+  var FIN = 4.5;
   function cuadro(t) {
-    var firme = tr(t, 2.65, 2.85);
-    if (t < 2.85) pose(Math.min(t, 2.65));
-    fig.style.opacity = t <= 0 ? 0 : 1 - firme;
-    'bce'.split('').forEach(function (k) { real[k].style.visibility = t >= 2.65 ? 'visible' : 'hidden'; });
-    function corre(k, x) { masc[k].forEach(function (m) { m.style.strokeDashoffset = 1.02 * (1 - x); }); real[k].style.visibility = x > 0 ? 'visible' : 'hidden'; }
-    'bce'.split('').forEach(function (k) { masc[k].forEach(function (m) { m.style.strokeDashoffset = 0; }); });
-    corre('d', suave(tr(t, 2.45, 3.15))); corre('a', suave(tr(t, 2.95, FIN)));
+    if (t < FIN) pose(Math.min(t, 2.85));
+    var a = suave(tr(t, 2.95, 4.25)), listo = tr(t, 4.3, FIN);
+    if (P.arco) { P.arco.style.visibility = a > 0 ? 'visible' : 'hidden'; P.arco.style.strokeDashoffset = 1.01 * (1 - a); }
+    fig.style.opacity = t <= 0 ? 0 : 1 - listo;
+    real.forEach(function (r) { r.style.visibility = t >= 4.3 ? 'visible' : 'hidden'; });
   }
   svg.classList.add('pte-viva'); cuadro(0);
   var id = 0;

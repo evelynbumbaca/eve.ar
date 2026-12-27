@@ -5,6 +5,7 @@ import { link } from '../../lib/link';
 import { get } from './comun';
 import Ficha from './Ficha.astro';
 import LogoPuente from './LogoPuente.astro';
+import LetraPuente from './LetraPuente.astro';
 import Siguiente from './Siguiente.astro';
 import Barra from './Barra.astro';
 import Entrada from './Entrada.astro';
@@ -13,16 +14,16 @@ import inicioJs from '../../scripts/puente-inicio.js?raw';
 interface Props { year: string }
 const { year } = Astro.props;
 const P = 'projects/puente';
-const p = [0, 1, 2, 3, 4].map((n) => get(C, 'p', n)), b = get(C, 'brand');
+const p = [0, 1, 2, 3, 4, 5].map((n) => get(C, 'p', n)), b = get(C, 'brand');
 /* por qué está cada color, en el orden de la paleta */
 const razones = [
-  ['La base. Da sostén y reemplaza al negro en textos y fondos.', 'The base. It gives support and replaces black in text and backgrounds.'],
-  ['La calma de la respiración. Aparece en el arco del centro.', 'The calm of breathing. It appears in the central arch.'],
-  ['Lo espiritual del arcoíris, y un guiño a los mats de la sala.', 'The spiritual side of the rainbow, and a nod to the mats in the room.'],
-  ['Las sogas de la pared. Un blanco más cálido para los fondos.', 'The ropes on the wall. A warmer white for backgrounds.'],
-  ['La madera y la tierra. El tono de los patrones y los íconos.', 'Wood and earth. The tone of the patterns and icons.'],
+  ['Profundo y estable. Le da firmeza a la marca y hace que los textos se lean con claridad.', 'Deep and steady. It gives the brand firmness and keeps text clear to read.'],
+  ['Fresco y liviano. Trae la sensación de aire y de pausa que se busca en cada clase.', 'Fresh and light. It brings the sense of air and pause sought in every class.'],
+  ['Suave e introspectivo. Representa el lado espiritual y le suma sensibilidad a los verdes.', 'Soft and introspective. It represents the spiritual side and adds sensitivity to the greens.'],
+  ['Claro y cálido. Funciona como un blanco más amable, que deja respirar a los demás colores.', 'Light and warm. It works as a gentler white that lets the other colors breathe.'],
+  ['Neutro y natural. Une los verdes con los tonos claros y acompaña sin llamar la atención.', 'Neutral and natural. It links the greens with the light tones and supports without calling attention.'],
 ];
-const patrones = [['arcos', 'Patrón de arcos superpuestos en crudo sobre hueso'], ['largos', 'Patrón de arcos estirados sobre verde agua'], ['chicos', 'Patrón de símbolos chicos sobre el degradé de la marca']];
+const patrones = [['arcos', 'Patrón de arcos superpuestos en tono crudo sobre hueso'], ['largos', 'Patrón de arcos estirados sobre verde agua'], ['chicos', 'Patrón de símbolos chicos sobre el degradé de la marca']];
 const iconos = [['clases', 'Clases', 'Classes'], ['horarios', 'Horarios', 'Schedule'], ['tienda', 'Tienda', 'Shop'], ['yoga', 'Posturas', 'Poses'], ['ustedes', 'Grupos', 'Groups'], ['nosotras', 'Nosotras', 'About us']];
 ---
 <div class="cz cz-puente">
@@ -35,31 +36,24 @@ const iconos = [['clases', 'Clases', 'Classes'], ['horarios', 'Horarios', 'Sched
 
   <Ficha c={C} year={year} serv={{ es: 'Identidad de marca', en: 'Brand identity' }} />
 
-  <section class="cz-dec cz-lila" id="s-01">
+  <section class="cz-dec cz-lila pte-la" id="s-01">
     <div class="cz-w">
-      <div><h2 class="rise"><T es="La idea" en="The idea" /></h2><p class="cz-lead rise"><T es={p[0].es} en={p[0].en} /></p></div>
-      <div class="pte-idea"><LogoPuente anima label="Símbolo de Puente en un solo color" /></div>
+      <h2 class="rise"><T es="La idea" en="The idea" /></h2>
+      <div class="pte-txt"><p class="cz-lead rise"><T es={p[0].es} en={p[0].en} /></p><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div>
     </div>
   </section>
+  {/* las tres ideas, dibujadas, y el símbolo que las reúne */}
   <div class="cz-franjas pte-ideas">
-    <div class="cz-franja" style="background:#95bca9">
-      <svg class="pte-i" viewBox="0 0 120 92" aria-hidden="true" fill="none" stroke="#3c5245" stroke-width="12" stroke-linecap="round"><path d="M8 40a74 74 0 0 1 104 0M26 58a48.5 48.5 0 0 1 68 0M44 75a23 23 0 0 1 32 0" /></svg>
-      <div><h3><T es="Señal de wifi" en="Wifi signal" /></h3><p><T es="Conexión y expansión." en="Connection and expansion." /></p></div>
-    </div>
-    <div class="cz-franja" style="background:#dbd9cd">
-      <svg class="pte-i" viewBox="0 0 120 92" aria-hidden="true" fill="none" stroke-width="8" stroke-linecap="round"><path stroke="#3c5245" d="M6 86V60a54 54 0 0 1 108 0v26" /><path stroke="#bb97b1" d="M16 86V60a44 44 0 0 1 88 0v26" /><path stroke="#9d9777" d="M26 86V60a34 34 0 0 1 68 0v26" /><path stroke="#95bca9" d="M36 86V60a24 24 0 0 1 48 0v26" /></svg>
-      <div><h3><T es="Arcoíris" en="Rainbow" /></h3><p><T es="Conexión entre lo espiritual y lo terrenal." en="Connection between the spiritual and the earthly." /></p></div>
-    </div>
-    <div class="cz-franja" style="background:#3c5245;color:#dbd9cd">
-      <LogoPuente class="pte-i pte-p" solo={['b', 'c', 'e']} label="El cuerpo arqueado dentro del símbolo" />
-      <div><h3>Urdhva Dhanurasana</h3><p><T es="Arquitectura, sostén y bienestar." en="Architecture, support and well-being." /></p></div>
-    </div>
+    <div class="cz-franja" style="background:#95bca9"><svg class="pte-i pte-wifi" viewBox="0 0 120 92" role="img" aria-label="Señal de wifi" fill="none" stroke="#3c5245" stroke-width="11" stroke-linecap="round">{['M44 77a23 23 0 0 1 32 0', 'M26 59a48.5 48.5 0 0 1 68 0', 'M8 41a74 74 0 0 1 104 0'].map((d, k) => <path class="pte-t" pathLength="1" style={`--k:${k * 2}`} d={d} />)}</svg></div>
+    <div class="cz-franja" style="background:#dbd9cd"><svg class="pte-i" viewBox="0 0 120 92" role="img" aria-label="Arcoíris" fill="none" stroke-width="8" stroke-linecap="round">{[['#3c5245', 6, 54], ['#bb97b1', 16, 44], ['#9d9777', 26, 34], ['#95bca9', 36, 24]].map(([c, x, r], k) => <path class="pte-t" pathLength="1" style={`--k:${2 + k * 1.6}`} stroke={c as string} d={`M${x} 86V60a${r} ${r} 0 0 1 ${2 * (r as number)} 0v26`} />)}</svg></div>
+    <div class="cz-franja" style="background:#3c5245"><LogoPuente anima cuerpo espera={0.9} class="pte-i pte-p" color="#95bca9" label="Un cuerpo que se arquea hacia atrás y forma un puente" /></div>
+    <div class="cz-franja" style={`background:url(${link(`/${P}/degrade.webp`)}) center / cover`}><LogoPuente anima espera={1.9} class="pte-i" label="Símbolo de Puente, que reúne las tres ideas" /></div>
   </div>
 
   <img class="cz-sangre" src={link(`/${P}/puente-silla.jpg`)} alt="Práctica de yoga Iyengar: el cuerpo arqueado sobre una silla, en una sala de madera con sogas en la pared" width="2400" height="1600" loading="lazy" decoding="async" />
 
   <section class="cz-s pte-pat" id="s-02">
-    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise">Color</h2><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div></div>
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise">Color</h2><p class="cz-lead rise"><T es={p[2].es} en={p[2].en} /></p></div></div>
   </section>
   <div class="cz-franjas pte-color">
     {b.swatches.map((s, i) => <div class="cz-franja" style={`background:${s.hex};color:${i ? '#16150f' : '#fff'}`}><h3><T es={s.name.es} en={s.name.en} /><small>{s.hex}</small></h3><p><T es={razones[i][0]} en={razones[i][1]} /></p></div>)}
@@ -67,24 +61,30 @@ const iconos = [['clases', 'Clases', 'Classes'], ['horarios', 'Horarios', 'Sched
 
   <section class="cz-s" id="s-03">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Identidad" en="Identity" /></h2><p class="cz-lead rise"><T es={p[2].es} en={p[2].en} /></p></div>
+      <div class="cz-top"><h2 class="rise"><T es="Identidad" en="Identity" /></h2><p class="cz-lead rise"><T es={p[3].es} en={p[3].en} /></p></div>
       <div class="cz-ident">
         <div class="cz-tab">
           <div class="cz-pieza t7" style="background:#dbd9cd"><img class="pte-v" src={link(`/${P}/logo.svg`)} alt="Logo de Puente a color" width="379" height="391" loading="lazy" decoding="async" /></div>
-          <div class="cz-pieza t5" style={`background:url(${link(`/${P}/degrade.webp`)}) center / cover`}><LogoPuente class="pte-m" label="Símbolo de Puente en hueso sobre el degradé" /></div>
-          <div class="cz-pieza t4" style="background:#95bca9"><LogoPuente class="pte-m" color="#3c5245" label="Símbolo de Puente en verde bosque sobre verde agua" /></div>
-          <div class="cz-pieza t8" style="background:#3c5245"><LogoPuente class="pte-h" horiz color="#95bca9" texto="#dbd9cd" label="Logo horizontal de Puente, Yoga Iyengar online" /></div>
+          <div class="cz-pieza t5" style={`background:url(${link(`/${P}/degrade.webp`)}) center / cover`}><LogoPuente anima class="pte-m" label="Símbolo de Puente en hueso sobre el degradé" /></div>
+          <div class="cz-pieza t4" style="background:#95bca9"><LogoPuente anima class="pte-m" color="#3c5245" label="Símbolo de Puente en verde bosque sobre verde agua" /></div>
+          <div class="cz-pieza t8" style="background:#3c5245"><LogoPuente anima class="pte-h" horiz color="#95bca9" texto="#dbd9cd" label="Logo horizontal de Puente, Yoga Iyengar online" /></div>
         </div>
-        <div class="cz-tipo pte-tipo">
-          <div><img src={link(`/${P}/letra.svg`)} alt="A Day Without Sun, en mayúsculas" width="742" height="80" loading="lazy" decoding="async" /><p><T es="Títulos y destacados" en="Headlines and highlights" /></p></div>
-          <div><b class="cz-letra">Pompiere</b><p><T es="Subtítulos y textos" en="Subheads and body text" /></p></div>
+        <div class="pte-tipo">
+          <div class="cz-tipo">
+            <div><p class="cz-aa" aria-hidden="true"><LetraPuente t="Aa" /></p><h3><LetraPuente t="A Day Without Sun" /></h3></div>
+            <ul class="cz-tam">{[['Titular', 'Title', 40], ['Destacado', 'Callout', 28]].map(([es, en, n]) => <li><span style={`font-size:${n}px`}><span class="pte-es"><LetraPuente t={es as 'Titular'} /></span><span class="pte-en"><LetraPuente t={en as 'Title'} /></span></span><em>{n} pt</em></li>)}</ul>
+          </div>
+          <div class="cz-tipo">
+            <div><p class="cz-aa" aria-hidden="true">Aa</p><h3 class="cz-letra">Pompiere</h3></div>
+            <ul class="cz-letra cz-tam">{[['Subtítulo', 'Subhead', 40], ['Texto', 'Body text', 28]].map(([es, en, n]) => <li><span style={`font-size:${n}px`}><T es={es as string} en={en as string} /></span><em>{n} pt</em></li>)}</ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="cz-s pte-pat" id="s-04">
-    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Patrones" en="Patterns" /></h2><p class="cz-lead rise"><T es={p[3].es} en={p[3].en} /></p></div></div>
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Patrones" en="Patterns" /></h2><p class="cz-lead rise"><T es={p[4].es} en={p[4].en} /></p></div></div>
   </section>
   {/* los arcos se abren uno tras otro y descubren el patrón siguiente */}
   <div class="pte-pats">
@@ -93,11 +93,11 @@ const iconos = [['clases', 'Clases', 'Classes'], ['horarios', 'Horarios', 'Sched
 
   <section class="cz-s" id="s-05">
     <div class="cz-w">
-      <div class="cz-top"><h2 class="rise"><T es="Aplicaciones" en="Applications" /></h2><p class="cz-lead rise"><T es={p[4].es} en={p[4].en} /></p></div>
+      <div class="cz-top"><h2 class="rise"><T es="Aplicaciones" en="Applications" /></h2><p class="cz-lead rise"><T es={p[5].es} en={p[5].en} /></p></div>
     </div>
   </section>
   <div class="pte-ig">
-    <div class="cz-tel pte-st pte-arcos"><div class="cz-cel" role="img" aria-label="Historia de Instagram con el patrón de arcos"><i style={`background-image:url(${link(`/${P}/pat-arcos.webp`)})`}></i><span class="pte-bar"></span><div class="pte-sello"><img src={link(`/${P}/logo.svg`)} alt="" width="379" height="391" loading="lazy" decoding="async" /></div></div></div>
+    <div class="cz-tel pte-st pte-arcos"><div class="cz-cel" role="img" aria-label="Historia de Instagram con el patrón de arcos"><i style={`background-image:url(${link(`/${P}/pat-arcos.webp`)})`}></i><span class="pte-bar"></span></div></div>
     <div class="cz-tel pte-perfil">
       <div class="cz-cel" role="img" aria-label="Perfil de Instagram de Puente: los seis íconos en las historias destacadas y los patrones entre las publicaciones">
         <div class="pte-cab"><div class="pte-av" style={`background-image:url(${link(`/${P}/degrade.webp`)})`}><LogoPuente label="" /></div><div><b>Puente</b><span>Yoga Iyengar online</span></div></div>
