@@ -31,8 +31,8 @@ export const anabella: CaseContent = {
         },
         {
           label: { es: 'Solución', en: 'Solution' },
-          es: 'Un símbolo de dos pinceladas, una tipografía angosta, tonos de piel que acompañan, cuatro patrones y un set de piezas para Instagram.',
-          en: 'A symbol made of two brushstrokes, a narrow typeface, skin tones as company, four patterns and a set of pieces for Instagram.',
+          es: 'Un símbolo de dos pinceladas, una tipografía angosta, colores suaves que acompañan, cuatro patrones y un set de piezas para Instagram.',
+          en: 'A symbol made of two brushstrokes, a narrow typeface, soft colors as company, four patterns and a set of pieces for Instagram.',
         },
       ],
     },
@@ -51,8 +51,8 @@ export const anabella: CaseContent = {
     { t: 'h', n: '03', es: 'Color', en: 'Color' },
     {
       t: 'p',
-      es: 'Blanco y negro, como la tinta sobre el papel. Los tonos de piel solo acompañan y ayudan a distinguir los servicios.',
-      en: 'Black and white, like ink on paper. The skin tones just keep them company and help tell the services apart.',
+      es: 'Blanco y negro, como la tinta sobre el papel. Los tonos de piel acompañan y el verde aparece apenas, como un detalle.',
+      en: 'Black and white, like ink on paper. The skin tones keep them company and green shows up just barely, as a detail.',
     },
     { t: 'h', n: '04', es: 'Patrones', en: 'Patterns' },
     {
@@ -63,8 +63,8 @@ export const anabella: CaseContent = {
     { t: 'h', n: '05', es: 'Redes', en: 'Social media' },
     {
       t: 'p',
-      es: 'En las publicaciones mandan el trazo y el vacío, siempre en blanco y negro. El color aparece recién en las historias destacadas, una por cada tema.',
-      en: 'In the posts the stroke and the empty space lead, always in black and white. Color only shows up in the story highlights, one for each topic.',
+      es: 'En las publicaciones mandan el trazo y el vacío, en blanco y negro. El color acompaña en las historias destacadas, una por cada tema.',
+      en: 'In the posts the stroke and the empty space lead, in black and white. Color keeps them company in the story highlights, one for each topic.',
     },
   ],
 };

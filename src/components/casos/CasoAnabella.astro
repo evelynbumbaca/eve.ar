@@ -13,19 +13,24 @@ const { year } = Astro.props;
 const P = 'projects/anabella-pmu';
 const p = [0, 1, 2, 3, 4].map((n) => get(C, 'p', n));
 const A = `0 0 ${M.a.b.join(' ')}`, N = `0 0 ${M.nombre.b.join(' ')}`, L = M.logo;
-/* blanco y negro mandan; los tonos de piel acompañan: [nombre, name, color, ancho, uso, use] */
+/* blanco y negro mandan y los tonos de piel acompañan: [nombre, name, color, ancho, uso, use] */
 const colores: [string, string, string, number, string, string][] = [
   ['Tinta', 'Ink', '#1d1d1b', 3, 'El trazo, el nombre y los fondos.', 'The stroke, the name and the backgrounds.'],
   ['Blanco', 'White', '#ffffff', 3, 'El papel y el aire alrededor del trazo.', 'The paper and the air around the stroke.'],
-  ['Nude', 'Nude', '#f0ded0', 1.4, 'Lip blush, lash line y turnos.', 'Lip blush, lash line and bookings.'],
+  ['Nude', 'Nude', '#f0ded0', 1.4, 'Labios, pestañas y turnos.', 'Lips, lashes and bookings.'],
   ['Rosa viejo', 'Dusty rose', '#ae887b', 1.4, 'Neutralización y cursos.', 'Neutralization and courses.'],
-  ['Topo', 'Taupe', '#ae9c8f', 1.4, 'Microblading y shading.', 'Microblading and shading.'],
+  ['Topo', 'Taupe', '#ae9c8f', 1.4, 'Las cejas.', 'Brows.'],
 ];
-const patrones = ['pat-trazos.webp', 'pat-nude.webp', 'pat-ondas.svg', 'pat-agua.svg'];
+/* los verdes se usan muy poco: comparten una sola franja */
+const verdes: [string, string, string, string, string][] = [
+  ['Verde claro', 'Light green', '#e2f9b8', 'Un patrón y los mensajes.', 'One pattern and messages.'],
+  ['Oliva', 'Olive', '#a7b579', 'El estudio.', 'The studio.'],
+];
+const patrones = ['pat-nude.webp', 'pat-trazos.webp', 'pat-ondas.svg', 'pat-agua.svg'];
 /* destacadas: texto, fondo y letra, como en las piezas entregadas */
 const destacadas: [string[], string, string, boolean?][] = [
-  [['micro-', 'blading'], '#ae9c8f', '#f0ded0'], [['lip', 'blush'], '#f0ded0', '#ae887b', true], [['neutra-', 'lización'], '#ae887b', '#f0ded0'], [['turnos'], '#f0ded0', '#ae887b'],
-  [['shading'], '#ae9c8f', '#f0ded0'], [['lash', 'line'], '#f0ded0', '#ae887b', true], [['cursos'], '#ae887b', '#f0ded0'],
+  [['micro-', 'blading'], '#ae9c8f', '#f0ded0'], [['lip', 'blush'], '#f0ded0', '#ae887b', true], [['el', 'estudio'], '#a7b579', '#e2f9b8'], [['neutra-', 'lización'], '#ae887b', '#f0ded0'], [['ustedes'], '#e2f9b8', '#a7b579'],
+  [['shading'], '#ae9c8f', '#f0ded0'], [['lash', 'line'], '#f0ded0', '#ae887b', true], [['cursos'], '#ae887b', '#f0ded0'], [['sus', 'mensajes'], '#e2f9b8', '#a7b579'], [['turnos'], '#f0ded0', '#ae887b'],
 ];
 /* íconos del celular, dibujados en una grilla de 24 */
 const ICO = {
@@ -50,7 +55,7 @@ const publicaciones: [string, string][] = [
     })();
   </script>
   <header class="cz-hero">
-    <svg width="0" height="0" aria-hidden="true" class="ana-defs"><defs><path id="ana-a" d={M.a.d} /><path id="ana-n" d={M.nombre.d + M.nombre.p} /></defs></svg>
+    <svg width="0" height="0" aria-hidden="true" class="ana-defs"><defs><path id="ana-a" d={M.a.d} /><path id="ana-n" d={[...M.nombre.d, ...M.nombre.p].join('')} /></defs></svg>
     <svg class="ana-fijo" viewBox={A} aria-hidden="true"><use href="#ana-a" /></svg>
     <canvas data-pincel="portada" role="img" aria-label="Símbolo de Anabella PMU: una A pintada con dos pinceladas"></canvas>
     <div class="cz-w"><h1>Anabella PMU</h1></div>
@@ -78,7 +83,7 @@ const publicaciones: [string, string][] = [
         </div>
         <div class="cz-tipo ana-tipo">
           <div><h3 class="cz-letra">Barlow Condensed</h3><p><T es="Recta, angosta y con aire entre las letras, para que se luzca el trazo. Mayúsculas en el nombre, minúsculas en las piezas." en="Straight, narrow and with air between the letters, so the stroke stands out. Uppercase in the name, lowercase in the pieces." /></p></div>
-          <p class="cz-letra ana-serv"><span>microblading</span><span>lip blush</span><span>lash line</span></p>
+          <div class="cz-letra ana-muestra"><p><T es="Maquillaje permanente" en="Permanent makeup" /></p><p><T es="Cejas, labios y línea de pestañas, trazo por trazo." en="Brows, lips and lash line, stroke by stroke." /></p></div>
         </div>
       </div>
     </div>
@@ -89,12 +94,13 @@ const publicaciones: [string, string][] = [
   </section>
   <div class="cz-franjas pte-color ana-color" style={`--brocha:url(${link(`/${P}/brocha.webp`)});--brocha-h:url(${link(`/${P}/brocha-h.webp`)})`}>
     {colores.map(([es, en, hex, k, uso, use], i) => <div class="cz-franja" style={`background:${hex};color:${i ? '#16150f' : '#fff'};--b:${(i * 37) % 100}%;--k:${k}`}><h3><T es={es} en={en} /><small>{hex}</small></h3><p><T es={uso} en={use} /></p></div>)}
+    <div class="cz-franja ana-par" style="--b:85%;--k:1.4">{verdes.map(([es, en, hex, uso, use]) => <div style={`background:${hex}`}><h3><T es={es} en={en} /><small>{hex}</small></h3><p><T es={uso} en={use} /></p></div>)}</div>
   </div>
 
   <section class="cz-s pte-pat" id="s-04">
     <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Patrones" en="Patterns" /></h2><p class="cz-lead rise"><T es={p[3].es} en={p[3].en} /></p></div></div>
   </section>
-  <div class="cz-pared ana-pared" role="img" aria-label="Los cuatro patrones de Anabella PMU, uno detrás del otro: pinceladas blancas sobre negro, trazos finos en rosa viejo sobre nude, ondas finas sobre negro y el nombre como marca de agua sobre blanco">
+  <div class="cz-pared ana-pared" role="img" aria-label="Los cuatro patrones de Anabella PMU, uno detrás del otro: trazos finos en rosa viejo sobre nude, pinceladas en verde claro sobre negro, ondas finas en nude sobre rosa viejo y el nombre como marca de agua sobre blanco">
     <div class="cz-franjas cz-pats">{patrones.map((f) => <div class="cz-franja" style={`background-image:url(${link(`/${P}/${f}`)})`}></div>)}</div>
     <canvas data-pincel="pared" data-trazos={link(`/${P}/trazos.json`)}></canvas>
   </div>
@@ -116,7 +122,7 @@ const publicaciones: [string, string][] = [
       </div>
     ))}
     <div class="cz-tel pte-perfil">
-      <div class="cz-cel" role="img" aria-label="Perfil de Instagram de Anabella PMU: el símbolo en la foto, las historias destacadas en tonos de piel y las publicaciones en blanco y negro">
+      <div class="cz-cel" role="img" aria-label="Perfil de Instagram de Anabella PMU: el símbolo en la foto, las diez historias destacadas con los colores de la marca y las publicaciones en blanco y negro">
         <div class="pte-cab"><div class="pte-av"><img src={link(`/${P}/perfil.webp`)} alt="" width="1080" height="1080" loading="lazy" decoding="async" /></div><div><b>Anabella PMU</b><span><T es="Maquillaje permanente" en="Permanent makeup" /></span></div></div>
         <div class="pte-bt"><span><T es="Seguir" en="Follow" /></span><span><T es="Mensaje" en="Message" /></span></div>
         <div class="pte-dest"><ul>{[...destacadas, ...destacadas].map(([t, fondo, letra, izq]) => <li><span class:list={['cz-letra', { 'ana-izq': izq }]} style={`background:${fondo};color:${letra}`}><span>{t.map((r) => <b>{r}</b>)}</span></span></li>)}</ul></div>

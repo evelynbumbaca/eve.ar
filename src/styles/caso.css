@@ -663,14 +663,18 @@ body:has(.cz) { --maxw: 1928px; } /* el pie usa el mismo ancho que el caso */
 .cz-ana .cz-pieza > svg { display: block; height: auto; fill: currentColor; }
 .cz-ana .cz-tab > .t5 { aspect-ratio: 1; } .cz-ana .cz-tab > .t4 { aspect-ratio: 1.12; }
 .ana-logo { width: 45%; } .ana-iso { width: 32%; } .ana-simple { width: 26%; } .ana-nombre { width: 58%; }
-.cz-ana .ana-tipo { grid-template-columns: minmax(210px, 3fr) 8fr; align-items: center; gap: clamp(32px, 4.4vw, 72px) clamp(32px, 5vw, 84px); background: #f0ded0; color: #1d1d1b; padding: clamp(32px, 4.6vw, 76px) clamp(24px, 4vw, 64px); }
-.cz .ana-tipo h3 { font-weight: 600; font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.1; letter-spacing: 0.02em; margin: 0; }
-.cz .ana-tipo div p { margin-top: 12px; max-width: 30ch; line-height: 1.45; }
-.cz .ana-serv { margin: 0; font-size: clamp(3.4rem, 9.3vw, 9.6rem); line-height: 1; letter-spacing: 0.1em; }
-.ana-serv span { display: block; }
+.cz-ana .ana-tipo { grid-template-columns: minmax(210px, 3fr) 8fr; align-items: center; gap: 28px clamp(32px, 5vw, 84px); background: #f0ded0; color: #1d1d1b; padding: clamp(28px, 3.4vw, 54px) clamp(24px, 4vw, 64px); }
+.cz .ana-tipo h3 { font-weight: 600; font-size: clamp(1.4rem, 1.8vw, 1.75rem); line-height: 1.1; letter-spacing: 0.02em; margin: 0; }
+.cz .ana-tipo h3 + p { margin-top: 12px; max-width: 34ch; line-height: 1.45; }
+.cz .ana-muestra p { margin: 0; text-wrap: balance; font-size: clamp(1.2rem, 1.5vw, 1.4rem); line-height: 1.35; letter-spacing: 0.05em; }
+.cz .ana-muestra p:first-child { margin-bottom: 10px; font-size: clamp(1.5rem, 2.7vw, 2.5rem); line-height: 1.1; letter-spacing: 0.14em; text-transform: uppercase; }
 /* color: cada franja baja de una pincelada; la tinta y el papel ocupan más, el resto acompaña */
 .ana-color .cz-franja, .ana-color .cz-franja:first-child { flex-grow: var(--k); }
 @media (hover: hover) and (min-width: 861px) { .ana-color .cz-franja:hover { flex-grow: calc(var(--k) + 0.5); } }
+@media (min-width: 861px) and (max-width: 1180px) { .ana-color .cz-franja:nth-child(n) { flex-grow: min(var(--k), 1.9); } .cz .ana-color p { font-size: 0.875rem; } }
+/* los dos verdes, apilados en una franja */
+.ana-color .cz-franja.ana-par { flex-basis: calc(2 * clamp(18px, 2vw, 32px)); display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+.ana-par > div { flex: 1; display: grid; align-content: space-between; gap: 24px; padding: clamp(28px, 2.6vw, 44px) clamp(18px, 2vw, 32px); color: #16150f; }
 .ana-color .cz-franja { -webkit-mask: var(--brocha) var(--b) 0% / 260% 260% no-repeat; mask: var(--brocha) var(--b) 0% / 260% 260% no-repeat; }
 .cz-anim .ana-color [data-e='b'] { clip-path: none; -webkit-mask-position: var(--b) 100%; mask-position: var(--b) 100%; transition: -webkit-mask-position 1.5s cubic-bezier(0.5, 0, 0.25, 1) calc(var(--t) * 1.7), mask-position 1.5s cubic-bezier(0.5, 0, 0.25, 1) calc(var(--t) * 1.7), flex-grow 0.8s var(--ease-out); }
 .cz-anim .ana-color [data-e='b'].ve { -webkit-mask-position: var(--b) 0%; mask-position: var(--b) 0%; }
@@ -701,11 +705,12 @@ body:has(.cz) { --maxw: 1928px; } /* el pie usa el mismo ancho que el caso */
 @media (max-width: 860px) {
   .ana-idea { height: min(66svh, 116vw); }
   .cz-ana .ana-tipo { grid-template-columns: 1fr; }
-  .cz .ana-serv { font-size: 12.6vw; }
+  .cz .ana-tipo h3 + p { max-width: none; } .cz .ana-muestra p:first-child { font-size: clamp(1.2rem, 6vw, 2.1rem); }
   .cz-ana .ana-pared .cz-franja { background-size: 420px auto; } .cz-ana .ana-pared .cz-franja:nth-child(3) { background-size: 200px auto; } .cz-ana .ana-pared .cz-franja:nth-child(4) { background-size: 190px auto; }
   .cz-ana .cz-tab > .t4 { grid-column: span 5; } .cz-ana .cz-tab > .t8 { grid-column: span 7; } .ana-nombre { width: 66%; } .ana-simple { width: 24%; }
   /* en el celu las franjas son renglones: la pincelada va de izquierda a derecha */
   .ana-color .cz-franja { min-height: calc(var(--k) * 52px); }
+  .ana-color .cz-franja.ana-par { flex-basis: auto; flex-direction: row; } .ana-par > div { padding: 28px 16px; } .ana-par > div:first-child { padding-left: var(--lado); } .ana-par p { display: none; }
   .ana-color .cz-franja { -webkit-mask: var(--brocha-h) 0% var(--b) / 260% 460% no-repeat; mask: var(--brocha-h) 0% var(--b) / 260% 460% no-repeat; }
   .cz-anim .ana-color [data-e='b'] { -webkit-mask-position: 100% var(--b); mask-position: 100% var(--b); transition: -webkit-mask-position 1.3s cubic-bezier(0.5, 0, 0.25, 1), mask-position 1.3s cubic-bezier(0.5, 0, 0.25, 1); }
   .cz-anim .ana-color [data-e='b'].ve { -webkit-mask-position: 0% var(--b); mask-position: 0% var(--b); }
