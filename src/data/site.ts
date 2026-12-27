@@ -30,6 +30,7 @@ export interface Project {
      al pasar el mouse y en el archivo de trabajos. Se descarga recién cuando va a sonar. */
   heroLoop?: { webm: string; mp4: string };
   giro?: { img: string; mp4: string }; // versión apaisada para las tarjetas que giran en el inicio
+  invierte?: boolean; // tapa con fondos claros: el título de la tarjeta se invierte con lo que tiene detrás
 }
 
 /* ---------- identidad ---------- */
@@ -78,7 +79,7 @@ export const projects: Project[] = [
   { id: 'puente', cat: 'branding', year: '2025', title: 'Puente', disc: { es: 'Identidad de Marca', en: 'Brand Identity' }, ratio: '4 / 5', hero: 'projects/puente/cover.jpg', heroLoop: { webm: 'projects/puente/loop.webm', mp4: 'projects/puente/loop.mp4' } },
   { id: 'black-lounge', cat: 'branding', year: '2025', title: 'Black Lounge Studio', disc: { es: 'Rebranding · Identidad', en: 'Rebranding · Identity' }, ratio: '4 / 5', hero: 'projects/black-lounge/cover.jpg', heroLoop: { webm: 'projects/black-lounge/loop.webm', mp4: 'projects/black-lounge/loop.mp4' } },
   { id: 'magnolia', cat: 'branding', year: '2023', title: 'Magnolia', disc: { es: 'Identidad de Marca', en: 'Brand Identity' }, ratio: '4 / 5', hero: 'projects/magnolia/cover.jpg', heroLoop: { webm: 'projects/magnolia/loop.webm', mp4: 'projects/magnolia/loop.mp4' } },
-  { id: 'anabella-pmu', cat: 'branding', year: '2023', title: 'Anabella PMU', disc: { es: 'Identidad de Marca', en: 'Brand Identity' }, ratio: '4 / 5', hero: 'projects/anabella-pmu/cover.jpg', giro: { img: 'projects/anabella-pmu/giro.jpg', mp4: 'projects/anabella-pmu/giro.mp4' }, heroLoop: { webm: 'projects/anabella-pmu/loop.webm', mp4: 'projects/anabella-pmu/loop.mp4' } },
+  { id: 'anabella-pmu', cat: 'branding', year: '2023', title: 'Anabella PMU', disc: { es: 'Identidad de Marca', en: 'Brand Identity' }, ratio: '4 / 5', hero: 'projects/anabella-pmu/cover.jpg', giro: { img: 'projects/anabella-pmu/giro.jpg', mp4: 'projects/anabella-pmu/giro.mp4' }, invierte: true, heroLoop: { webm: 'projects/anabella-pmu/loop.webm', mp4: 'projects/anabella-pmu/loop.mp4' } },
   { id: 'lookap', cat: 'uxui', year: '2021', title: 'Lookap', disc: { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' }, ratio: '4 / 5', hero: 'projects/lookap/mockup-jeans.jpg', heroLoop: { webm: 'projects/lookap/loop.webm', mp4: 'projects/lookap/loop.mp4' } },
   { id: 'planon', cat: 'uxui', year: '2022', title: 'PLANON', disc: { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' }, ratio: '4 / 5', hero: 'projects/planon/cover.jpg', giro: { img: 'projects/planon/giro.jpg', mp4: 'projects/planon/giro.mp4' }, heroLoop: { webm: 'projects/planon/loop.webm', mp4: 'projects/planon/loop.mp4' } },
   { id: 'marcas-en-movimiento', cat: 'motion', year: '2025', title: 'Marcas en Movimiento', disc: { es: 'Motion · Animación de logos', en: 'Motion · Logo animation' }, ratio: '4 / 5' },

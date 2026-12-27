@@ -44,7 +44,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             </span>
           )}
         <span class="grain" aria-hidden="true"></span>
-        <span class:list={['ccap', { 'on-photo': !!p.hero }]}>
+        <span class:list={['ccap', { 'on-photo': !!p.hero, invierte: p.invierte }]}>
           <span class="ccap-t">
             {p.hero && <b>{p.title}</b>}
             <span class="ccap-m"><span data-es={p.disc.es} data-en={p.disc.en}>{p.disc.es}</span> · {p.year}</span>
@@ -168,6 +168,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     padding: clamp(10px, 1.6vw, 20px); opacity: var(--cap, 0); color: var(--ink); z-index: 3;
   }
   .ccap.on-photo { padding-top: clamp(28px, 5vw, 56px); color: #fff; background: linear-gradient(to top, rgba(14, 13, 10, 0.74), rgba(14, 13, 10, 0)); }
+  .ccap.invierte { color: rgb(248 246 232); background: none; mix-blend-mode: difference; }
   .ccap b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.35rem, 3.1vw, 2.5rem); line-height: 1.04; letter-spacing: -0.015em; }
   .ccap-m { display: block; margin-top: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
   .ccap:not(.on-photo) .ccap-m { margin-top: 0; }
