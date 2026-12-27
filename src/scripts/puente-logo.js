@@ -1,21 +1,20 @@
 /* El símbolo de Puente cobra vida. El personaje es el propio logo desenrollado: las dos líneas del cuerpo,
-   el espacio del medio y las patitas. Crece desde el piso con los brazos al costado, los lleva hacia arriba,
+   el espacio del medio y las patitas. Crece desde el piso con los brazos al costado (dos líneas cada uno), los lleva hacia arriba,
    se estira hacia atrás hasta hacer el puente y la línea de arriba entra de derecha a izquierda.
    Un filtro funde la cabeza y redondea los bordes como en el logo. Tiempos en segundos. */
 window.puenteLogo = function (svg) {
   var G = Math.PI / 180, q = function (s) { return svg.querySelector(s); }, P = {}, real = svg.querySelectorAll('.pte-real');
   var fig = q('.pte-fig'), nombre = q('.pte-n');
-  ['fuera', 'dentro', 'brazo', 'pierna', 'cabeza', 'arco'].forEach(function (n) { P[n] = q('.pf-' + n); });
+  ['fuera', 'dentro', 'brazo', 'brazob', 'pierna', 'cabeza', 'arco'].forEach(function (n) { P[n] = q('.pf-' + n); });
   function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function tr(t, a, b) { return lim((t - a) / (b - a)); }
   function suave(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function mez(a, b, w) { return a + (b - a) * w; }
   /* medidas del logo: el eje del cuerpo pasa entre la línea de afuera (98) y la de adentro (33) */
-  var PISO = 190.5, CX = 138.2, CY = 139, EJE = 66, RECTO = PISO - CY, S = RECTO * 2 + Math.PI * EJE + 1.5, HOMBRO = 182, CAB = 232;
+  var PISO = 190.5, CX = 138.2, CY = 139, EJE = 66, RECTO = PISO - CY, S = RECTO * 2 + Math.PI * EJE + 1.5, AXILA = 157, CAB = 232;
   function giro(s) { return 180 * lim((s - RECTO) / (Math.PI * EJE)); }
-  /* de HOMBRO en adelante cada línea es un brazo: cuelga al costado del cuerpo y se abre hasta quedar arriba */
   function pose(t) {
-    var nace = suave(tr(t, -0.25, 1.05)), sube = suave(tr(t, 1.2, 2.1)), w = suave(tr(t, 2, 3.45)), mano = suave(tr(t, 1.85, 2.4));
+    var nace = suave(tr(t, -0.25, 1.05)), sube = suave(tr(t, 1.2, 2.1)), w = suave(tr(t, 2, 3.45));
     var agacha = Math.sin(Math.PI * tr(t, 1.02, 1.5)) * 0.06, atras = -6 * Math.sin(Math.PI * tr(t, 1.6, 2.35)) * (1 - w);
     var esc = mez(0.78, 1, w) * (1 - agacha), N = 160, ds = S / N, eje = [], x = CX + EJE, y = PISO;
     for (var i = 0; i <= N; i++) {
@@ -28,25 +27,25 @@ window.puenteLogo = function (svg) {
     }
     var tam = Math.max(0, nace);
     function nacer(p) { return [mez(CX + EJE, p[0], tam), mez(PISO, p[1], tam)]; }
-    function linea(s0, s1, d, lado) {
-      var o = [], n = 110, p, ant, cur, caida = 180 * G * (1 - sube) * lado;
-      for (var i = 0; i <= n; i++) {
-        var s = mez(s0, s1, i / n), k = 1 - (1 - sube) * 0.32 * suave(tr(s, HOMBRO - 105, HOMBRO));
-        cur = en(s, d * k);
-        if (i && lado && s > HOMBRO) {
-          var g = caida * tr(s, HOMBRO, HOMBRO + 72), vx = cur[0] - ant[0], vy = cur[1] - ant[1];
-          p = [p[0] + vx * Math.cos(g) - vy * Math.sin(g), p[1] + vx * Math.sin(g) + vy * Math.cos(g)];
-        } else p = [cur[0], cur[1]];
-        ant = cur; var f = nacer(p); o.push(f[0].toFixed(2) + ' ' + f[1].toFixed(2));
-      }
+    /* desde la axila, el brazo gira entero: en reposo cuelga abierto y al final continúa la línea del cuerpo */
+    var caida = 153 * G * (1 - sube), corto = mez(0.6, 1, sube);
+    function brazo(s, d, lado, d2) {
+      var H = en(AXILA, d), p = en(s, d), q2 = en(s, d2), g = caida * lado;
+      var vx = (p[0] - H[0]) * corto + q2[0] - p[0], vy = (p[1] - H[1]) * corto + q2[1] - p[1];
+      return [H[0] + vx * Math.cos(g) - vy * Math.sin(g), H[1] + vx * Math.sin(g) + vy * Math.cos(g)];
+    }
+    function linea(s0, s1, punto) {
+      var o = [], n = 90; for (var i = 0; i <= n; i++) { var f = nacer(punto(mez(s0, s1, i / n))); o.push(f[0].toFixed(2) + ' ' + f[1].toFixed(2)); }
       return 'M' + o.join('L');
     }
-    var largo = S + 38 * (1 - sube); /* los brazos bajan hasta la cadera */
-    P.fuera.setAttribute('d', linea(0, largo, 32.1, 1)); P.dentro.setAttribute('d', linea(0, largo, -33, -1));
-    P.pierna.setAttribute('d', linea(0, 113, 0, 0));
-    var b0 = mez(272, 261.5, w); P.brazo.setAttribute('d', linea(mez(S - 4, b0, mano), S, 0, 0));
-    P.brazo.setAttribute('stroke-width', 15.9 * Math.min(1, mano * 2.5)); P.brazo.style.visibility = mano > 0.02 ? 'visible' : 'hidden';
-    var c = nacer(en(mez(HOMBRO + 37, CAB, sube), 14.1 * w * w)), g = mez(0.94, 1, w);
+    function lado(d, l) { return function (s) { return s > AXILA ? brazo(s, d, l, d) : en(s, d); }; }
+    P.fuera.setAttribute('d', linea(0, S, lado(32.1, 1))); P.dentro.setAttribute('d', linea(0, S, lado(-33, -1)));
+    P.pierna.setAttribute('d', linea(0, mez(66, 113, sube), function (s) { return en(s, 0); }));
+    /* la otra línea de cada brazo: sale del hombro y, con los brazos arriba, las dos se juntan entre las manos */
+    var b0 = mez(mez(AXILA - 48, 272, suave(tr(sube, 0.36, 0.97))), 261.5, w), aire = mez(0.86, 1, sube);
+    P.brazo.setAttribute('d', linea(b0, S, function (s) { return brazo(s, 32.1, 1, 32.1 * (1 - aire)); }));
+    P.brazob.setAttribute('d', linea(b0, S, function (s) { return brazo(s, -33, -1, -33 * (1 - aire)); }));
+    var c = nacer(en(mez(243, CAB, sube), 14.1 * w * w)), g = mez(0.94, 1, w);
     P.cabeza.setAttribute('cx', c[0]); P.cabeza.setAttribute('cy', c[1]); P.cabeza.setAttribute('r', 14.9 * tam * g);
     fig.setAttribute('stroke-width', Math.max(0.01, 15.9 * Math.min(1, tam)));
     P.cabeza.setAttribute('stroke-width', Math.max(0.01, 13.8 * Math.min(1, tam) * g));
