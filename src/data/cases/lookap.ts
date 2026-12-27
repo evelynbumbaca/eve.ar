@@ -140,21 +140,21 @@ export const lookap: CaseContent = {
       ],
       items: [
         {
-          name: 'Combyne',
+          name: 'Combyne', icon: 'projects/lookap/app-combyne.webp',
           vals: [
             { es: 'Muchas funciones y herramientas; visualmente atractiva.', en: 'Many features and tools; visually attractive.' },
             { es: 'Su público son niñas y adolescentes; se usa más para armar templates que para organizar la ropa.', en: 'Its audience is girls and teens; used more to make templates than to organize clothes.' },
           ],
         },
         {
-          name: 'My Outfit',
+          name: 'My Outfit', icon: 'projects/lookap/app-myoutfit.webp',
           vals: [
             { es: 'Organiza la ropa en categorías y permite buscar por color, talle o marca.', en: 'Sorts clothes into categories and lets you search by color, size or brand.' },
             { es: 'Solo permite postear las combinaciones; a quien solo quiere organizarse no le sirve.', en: 'You can only post combinations; no use for someone who just wants to get organized.' },
           ],
         },
         {
-          name: 'Closet+',
+          name: 'Closet+', icon: 'projects/lookap/app-closet.webp',
           vals: [
             { es: 'Arma el equipaje para viajar y tiene calendario de looks.', en: 'Packs for trips and has a calendar of looks.' },
             { es: 'Interfaz poco atractiva e intuitiva: hacen falta muchos pasos para lograr el objetivo.', en: 'Unattractive, unintuitive interface: too many steps to reach the goal.' },

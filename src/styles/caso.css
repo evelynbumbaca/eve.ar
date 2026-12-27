@@ -100,7 +100,12 @@
 .cz-planon .cz-lista dt { color: #4b4fa0; }
 .cz-comp { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 12px; align-items: stretch; }
 .cz-3:has(> .cz-comp) { row-gap: 0; }
-.cz .cz-comp h3 { font-size: var(--t-title); padding-bottom: 6px; }
+.cz .cz-comp h3 { font-size: var(--t-title); }
+/* ícono de cada app, apenas torcido como un sticker */
+.cz-app { display: flex; align-items: center; gap: 14px; padding-bottom: 8px; }
+.cz-app img { flex: none; width: 50px; height: 50px; border-radius: 23%; rotate: -5deg; box-shadow: 0 0 0 1px rgba(22, 21, 15, 0.1), 0 6px 14px -6px rgba(22, 21, 15, 0.35); transition: rotate 0.5s var(--ease-out), scale 0.5s var(--ease-out); }
+.cz-comp:nth-child(2) .cz-app img { rotate: 4deg; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .cz-comp:hover .cz-app img { rotate: 0deg; scale: 1.08; } }
 .cz-val { border-radius: 14px; padding: 14px 16px 16px; }
 .cz .cz-val p { margin-top: 2px; }
 .cz-val.mas { background: #fbf1ea; }

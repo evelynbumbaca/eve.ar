@@ -90,21 +90,21 @@ export const planon: CaseContent = {
       ],
       items: [
         {
-          name: 'WeatherBug',
+          name: 'WeatherBug', icon: 'projects/planon/app-weatherbug.webp',
           vals: [
             { es: 'Estéticamente equilibrada, textos simples y buena usabilidad.', en: 'Visually balanced, simple copy and good usability.' },
             { es: 'Casi no dice qué se puede hacer con cada clima.', en: 'Says almost nothing about what to do in each weather.' },
           ],
         },
         {
-          name: 'Weather Underground',
+          name: 'Weather Underground', icon: 'projects/planon/app-wunderground.webp',
           vals: [
             { es: 'La información del clima es muy completa.', en: 'The weather information is very complete.' },
             { es: 'Estética seria, solo en inglés, y avisarte cuándo el día es apto para salir es pago.', en: 'Serious look, English-only, and telling you when the day is good for going out is paid.' },
           ],
         },
         {
-          name: 'WeekFlash',
+          name: 'WeekFlash', icon: 'projects/planon/app-weekflash.webp',
           vals: [
             { es: 'Cumple lo que promete: ver qué planes tienen tus amigos.', en: 'Delivers what it promises: seeing what your friends are up to.' },
             { es: 'Diseño poco atractivo; no contempla leer, cocinar o escuchar música, y no tiene en cuenta el clima.', en: 'Unappealing design; leaves out reading, cooking or music, and ignores the weather.' },

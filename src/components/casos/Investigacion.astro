@@ -16,7 +16,7 @@ const per = get(c, 'personas'), cmp = get(c, 'compare');
     <div class="cz-3">
       {cmp.items.map((i, k) => (
         <article class="cz-card cz-comp rise">
-          <h3>{i.name}</h3>
+          <header class="cz-app">{i.icon && <img src={link(`/${i.icon}`)} alt="" width="176" height="176" loading="lazy" decoding="async" />}<h3>{i.name}</h3></header>
           {i.vals.map((v, n) => <div class:list={['cz-val', n ? 'menos' : 'mas']}><h4><T es={cmp.rows[n].es} en={cmp.rows[n].en} /></h4><p><T es={v.es} en={v.en} /></p></div>)}
           {pasos && <p class="cz-pie"><b>{pasos[k]}</b> <T es={`${pasos[k] > 1 ? 'pasos' : 'paso'} para el uso principal`} en={`${pasos[k] > 1 ? 'steps' : 'step'} for the main use`} /></p>}
         </article>
