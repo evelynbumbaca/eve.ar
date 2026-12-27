@@ -10,7 +10,7 @@ const suave = (x) => { x = tope(x); return x * x * (3 - 2 * x); };
 const azar = (n) => { const x = Math.sin(n * 127.1 + 74.7) * 43758.5453; return x - Math.floor(x); };
 const ruido = (x) => { const i = Math.floor(x), f = x - i; return azar(i) + (azar(i + 1) - azar(i)) * f * f * (3 - 2 * f); };
 const hoja = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.ceil(w)), height: Math.max(1, Math.ceil(h)) });
-const TINTA = '#1d1d1b', NUDE = '#f0ded0', ROSA = '#ae887b', VERDE = '#e2f9b8', BLANCO = '#ffffff';
+const TINTA = '#1d1d1b', NUDE = '#f0ded0', ROSA = '#ae887b', BLANCO = '#ffffff';
 /* curvas de las animaciones de marca: una llega rápido y se posa; la otra arranca de a poco y frena de a poco */
 const posa = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - 2 ** (-9 * x) * (1 - x));
 const desliza = (x) => { x = tope(x); return x < 0.5 ? 8 * x ** 4 : 1 - (2 - 2 * x) ** 4 / 2; };
@@ -164,71 +164,70 @@ function puntas(V, min, max, sem) {
   };
 }
 
-/* el pincel enorme: cruza todo el lienzo y deja un color (o una imagen) */
+/* el pincel enorme: cruza todo el lienzo. Devuelve cómo recortar g a lo que ya cubrió cuando va por u (0 a 1) */
 function pasada(ev, W, H) {
   const an = (ev.ang ?? 200) * Math.PI / 180, dx = Math.cos(an), dy = Math.sin(an), nx = -dy, ny = dx, D = Math.min(W, H), sem = ev.t * 17 + 3, borde = 6;
   const L = Math.abs(W * dx) + Math.abs(H * dy), V = Math.abs(W * nx) + Math.abs(H * ny), arco = (ev.arco ?? 0.16) * V, seco = Math.min(0.7 * L, tope(0.52 * D, 110, 460)), R = (V + arco) / 2 + 8, paso = tope(D / 420, 1.2, 2.4);
   const u1 = puntas(R, 0.07 * D, 0.24 * D, sem), u2 = puntas(R, 0.014 * D, 0.06 * D, sem + 5), u3 = puntas(R, 0.004 * D, 0.016 * D, sem + 9), C = [];
-  /* cada cerda: dónde está, cuánto se atrasa y a qué distancia la sigue el color pleno */
-  for (let v = -R; v <= R; v += paso) C.push({ v, l: seco * (0.2 * ruido(v / D * 2.2 + sem) + 0.44 * u1(v) + 0.23 * u2(v) + 0.13 * u3(v)), h: seco * (0.1 + 0.34 * ruido(v / D * 9 + sem + 20)), s: -borde });
+  /* cada cerda: dónde está y cuánto se atrasa */
+  for (let v = -R; v <= R; v += paso) C.push([v, seco * (0.2 * ruido(v / D * 2.2 + sem) + 0.44 * u1(v) + 0.23 * u2(v) + 0.13 * u3(v))]);
   const en = (g, s, v) => { const c = v + arco * (Math.sin(tope(s / L) * Math.PI) - 0.5); g.lineTo(W / 2 + dx * (s - L / 2) + nx * c, H / 2 + dy * (s - L / 2) + ny * c); };
-  return (u, pinceles) => {
-    const p = (0.2 * u + 0.8 * suave(u)) * (L + seco + borde * 2) - borde, atras = 1 - u ** 4;
-    pinceles.forEach((g) => {
-      g.beginPath();
-      C.forEach((c) => en(g, tope(p - c.l, c.s, L + borde), c.v));
-      for (let i = C.length - 1; i >= 0; i--) en(g, Math.max(-borde, C[i].s - 3), C[i].v);
-      g.closePath(); g.fill();
-      /* segunda mano, pegada al borde: tapa las vetas y deja el color pleno */
-      g.beginPath();
-      en(g, -borde, -R);
-      C.forEach((c) => en(g, tope(p - c.l - c.h * atras, -borde, L + borde), c.v));
-      en(g, -borde, R);
-      g.closePath(); g.fill();
-    });
-    C.forEach((c) => { c.s = tope(p - c.l, c.s, L + borde); });
+  return (u, g) => {
+    const p = (0.2 * u + 0.8 * suave(u)) * (L + seco + borde * 2) - borde;
+    g.beginPath();
+    en(g, -borde, -R);
+    C.forEach(([v, l]) => en(g, tope(p - l, -borde, L + borde), v));
+    en(g, -borde, R);
+    g.closePath(); g.clip();
   };
 }
 
-/* patrón de ondas, con la misma geometría del original: grupos de siete líneas y, detrás, otros en contrafase */
+/* patrón de ondas, con la misma geometría del original: grupos de siete líneas y, detrás, otros en contrafase.
+   s: segundos en movimiento (en 0 queda igual al original): corren de costado y un oleaje largo las sube y las baja */
 const LARGO = 230.94, SEPARA = 12.473, GRUPO = 114.68;
 const ONDA = [[0, 0, 21, 0, 41.1, 6.7, 57.9, 19.4], [57.9, 19.4, 74.9, 32.2, 95.1, 38.9, 116.4, 38.9], [116.4, 38.9, 137.7, 38.9, 157.9, 32.2, 174.9, 19.4], [174.9, 19.4, 191.2, 7.1, 210.6, 0.4, 230.94, 0]];
-function ondas(g, W, H, e, x, abre, fondo, linea) {
+function ondas(g, W, H, e, s, fondo, linea) {
   g.fillStyle = fondo; g.fillRect(0, 0, W, H);
-  g.strokeStyle = linea; g.lineWidth = Math.max(1, 1.1 * e);
-  const una = (x0, y0, sigue) => {
-    let x = (((x0 % LARGO) + LARGO) % LARGO - LARGO) * e;
-    if (!sigue) g.moveTo(x, y0 * e);
-    for (; x < W; x += LARGO * e) ONDA.forEach((c) => g.bezierCurveTo(x + c[2] * e, (y0 + c[3]) * e, x + c[4] * e, (y0 + c[5]) * e, x + c[6] * e, (y0 + c[7]) * e));
+  g.fillStyle = fondo; g.strokeStyle = linea; g.lineWidth = Math.max(1, 1.1 * e);
+  const corre = -62 * s, abre = LARGO * 0.11 * Math.sin(s * 1.7), alto = 15 * suave(s / 1.1), n = Math.ceil(H / e / GRUPO) + 1;
+  const en = (x, y, k) => [x * e, (y + alto * Math.sin(x / 105 + k * 0.5 + s * 2.9)) * e];
+  const una = (x0, y0, k) => {
+    let x = ((x0 % LARGO) + LARGO) % LARGO - LARGO;
+    g.moveTo(...en(x, y0, k));
+    for (; x * e < W; x += LARGO) ONDA.forEach((c) => g.bezierCurveTo(...en(x + c[2], y0 + c[3], k), ...en(x + c[4], y0 + c[5], k), ...en(x + c[6], y0 + c[7], k)));
     return x;
   };
-  const n = Math.ceil(H / e / GRUPO) + 1;
   g.beginPath();
-  for (let k = -1; k < n; k++) for (let j = 0; j < 7; j++) una(x + LARGO * (0.5 + abre), k * GRUPO + j * SEPARA + 24);
+  for (let k = -1; k < n; k++) for (let j = 0; j < 7; j++) una(corre + LARGO / 2 + abre, k * GRUPO + j * SEPARA + 24, k);
   g.stroke();
   for (let k = -1; k < n; k++) {
-    const y = k * GRUPO + 24;
+    const y = k * GRUPO + 24, abajo = y + 6 * SEPARA;
     g.beginPath();
-    const fin = una(x, y);
+    const fin = una(corre, y, k);
     /* tapa lo que queda detrás del grupo: baja, vuelve por la última línea y cierra */
-    g.lineTo(fin, (y + 6 * SEPARA) * e);
-    for (let X = fin; X > -LARGO * e; X -= LARGO * e) [...ONDA].reverse().forEach((c) => g.bezierCurveTo(X - LARGO * e + c[4] * e, (y + 6 * SEPARA + c[5]) * e, X - LARGO * e + c[2] * e, (y + 6 * SEPARA + c[3]) * e, X - LARGO * e + c[0] * e, (y + 6 * SEPARA + c[1]) * e));
+    g.lineTo(...en(fin, abajo, k));
+    for (let x = fin - LARGO; x >= -LARGO; x -= LARGO) [...ONDA].reverse().forEach((c) => g.bezierCurveTo(...en(x + c[4], abajo + c[5], k), ...en(x + c[2], abajo + c[3], k), ...en(x + c[0], abajo + c[1], k)));
     g.closePath(); g.fill();
     g.beginPath();
-    for (let j = 0; j < 7; j++) una(x, y + j * SEPARA);
+    for (let j = 0; j < 7; j++) una(corre, y + j * SEPARA, k);
     g.stroke();
   }
 }
 
-/* patrón de marca de agua: el nombre, chico y girado */
-function agua(g, W, H, e) {
+/* patrón de marca de agua: el nombre, chico y girado. s: segundos en movimiento: cada columna se desliza por su propia
+   línea, una para cada lado, y a mitad de camino quedan ordenados como en el original */
+let firma;
+function agua(g, W, H, e, s) {
   g.fillStyle = BLANCO; g.fillRect(0, 0, W, H);
-  const p = new Path2D(NOMBRE), k = 0.6163 * e, [w, h] = M.nombre.b;
+  firma = firma || new Path2D(NOMBRE);
+  const k = 0.6163 * e, [w, h] = M.nombre.b, an = -Math.PI / 12, va = 50 * s + 74 * (1 - Math.exp(-2.4 * s)) - 189, m = Math.abs(va) + 300, dx = va * Math.cos(an), dy = va * Math.sin(an);
   g.fillStyle = 'rgba(0, 0, 0, 0.2)';
-  for (let i = -1; i * 257.6 * e < W + 300 * e; i++) for (let j = -1; j * 312 * e < H + 320 * e; j++) {
+  for (let i = -Math.ceil(m / 257.6); i * 257.6 * e < W + m * e; i++) for (let j = -Math.ceil(m / 312) - 1; j * 312 * e < H + m * e; j++) {
+    const lado = i & 1 ? -1 : 1, x = (i * 257.6 + 90 + lado * dx) * e, y = (j * 312 + (i & 1 ? 156 : 0) + 70 + lado * dy) * e;
+    if (x < -120 * e || y < -90 * e || x > W + 120 * e || y > H + 90 * e) continue;
     g.save();
-    g.translate((i * 257.6 + 90) * e, (j * 312 + (i & 1 ? 156 : 0) + 70) * e); g.rotate(-Math.PI / 12); g.scale(k, k); g.translate(-w / 2, -h / 2);
-    g.fill(p);
+    g.translate(x, y); g.rotate(an); g.scale(k, k); g.translate(-w / 2, -h / 2);
+    g.fill(firma);
     g.restore();
   }
 }
@@ -258,15 +257,15 @@ const post1 = (F) => (W) => pieza(W, 0.4, [[F.v3, 2.0424, -280, 126, 0, 1.2], [F
 
 function lienzo(cv, guion) {
   const ctx = cv.getContext('2d', { alpha: false }), base = hoja(1, 1), b = base.getContext('2d', { alpha: false });
-  let W = 0, H = 0, z = 1, G, T = 0, n = 0, id = 0, antes = 0, seve = false, activas = [], barridos = [], viva = null, sellos = {};
+  let W = 0, H = 0, z = 1, G, T = 0, reloj = 0, n = 0, id = 0, antes = 0, activas = [], barridos = [], viva = null, sellos = {};
   const cubre = (g, color) => { g.setTransform(1, 0, 0, 1, 0, 0); if (typeof color === 'string') { g.fillStyle = color; g.fillRect(0, 0, cv.width, cv.height); } else g.drawImage(color, 0, 0); };
   const llega = (ev) => (typeof ev.barre === 'function' ? ev.imagen = ev.imagen || ev.barre(cv.width, cv.height, z) : ev.barre);
 
+  const mueve = (v) => { ctx.setTransform(1, 0, 0, 1, 0, 0); v.mueve(ctx, cv.width, cv.height, z, reloj - v.desde); };
   const figura = (ev) => (ev.logo ? logo(ev, z, sellos) : ev.nombre ? rotulo(ev, z) : pintura(ev, z, sellos));
 
   function activar(ev) {
-    if (ev.barre) barridos.push({ ev, paso: pasada(ev, W, H), color: llega(ev) });
-    else if (ev.cada) viva = ev;
+    if (ev.barre) barridos.push({ ev, recorta: pasada(ev, W, H), desde: reloj - (T - ev.t), color: ev.mueve ? null : llega(ev) });
     else activas.push({ ev, ...figura(ev) });
   }
   /* deja el lienzo como tiene que estar en T, sin pintar nada a la vista */
@@ -275,16 +274,15 @@ function lienzo(cv, guion) {
     const E = G.eventos;
     let k = 0;
     E.forEach((ev, i) => { if (ev.barre && ev.t <= T) k = i; });
-    cubre(b, llega(E[k]));
+    if (E[k].mueve) viva = { mueve: E[k].mueve, desde: reloj - (T - E[k].t) };
+    else cubre(b, llega(E[k]));
     n = E.length;
     for (let i = k + 1; i < E.length; i++) {
       const ev = E[i];
       if (ev.t > T) { n = i; break; }
-      if (ev.cada) viva = ev;
-      else if (!ev.barre) { const p = figura(ev); b.drawImage(p.dib, p.X, p.Y); }
+      if (!ev.barre) { const p = figura(ev); b.drawImage(p.dib, p.X, p.Y); }
     }
-    cubre(ctx, base);
-    if (viva) ctx.setTransform(1, 0, 0, 1, 0, 0), viva.cada(ctx, cv.width, cv.height, z, T - viva.t);
+    if (viva) mueve(viva); else cubre(ctx, base);
   }
   function medir() {
     const w = cv.clientWidth, h = cv.clientHeight;
@@ -295,39 +293,37 @@ function lienzo(cv, guion) {
     return true;
   }
   function dibuja(dt) {
-    T += dt;
+    T += dt; reloj += dt;
     const E = G.eventos;
     while (n < E.length && E[n].t <= T) activar(E[n++]);
     if (T >= G.ciclo) { T -= G.ciclo; n = 0; [...activas, ...barridos].forEach((a) => { a.resta = G.ciclo; }); }
-    /* cambio de fondo: pasa el pincel y al terminar el color ya está pleno en todo el lienzo */
-    barridos = barridos.filter((o) => {
-      const u = (T + (o.resta || 0) - o.ev.t) / o.ev.dura;
-      if (u >= 1) { cubre(b, o.color); cubre(ctx, base); return false; }
-      [b, ctx].forEach((g) => {
-        g.setTransform(z, 0, 0, z, 0, 0);
-        if (typeof o.color === 'string') g.fillStyle = o.color;
-        else { o.pat = o.pat || g.createPattern(o.color, 'no-repeat'); o.pat.setTransform(new DOMMatrix([1 / z, 0, 0, 1 / z, 0, 0])); g.fillStyle = o.pat; }
+    /* mientras pasa un pincel, o si el fondo se mueve solo, se dibuja todo de nuevo en cada cuadro */
+    const todo = viva || barridos.length;
+    if (todo) {
+      if (viva) mueve(viva); else cubre(ctx, base);
+      barridos = barridos.filter((o) => {
+        const u = (T + (o.resta || 0) - o.ev.t) / o.ev.dura;
+        ctx.save();
+        if (u < 1) { ctx.setTransform(z, 0, 0, z, 0, 0); o.recorta(tope(u), ctx); }
+        if (o.ev.mueve) mueve({ mueve: o.ev.mueve, desde: o.desde }); else cubre(ctx, o.color);
+        ctx.restore();
+        if (u < 1) return true;
+        viva = o.ev.mueve ? { mueve: o.ev.mueve, desde: o.desde } : null;
+        if (!viva) cubre(b, o.color);
+        return false;
       });
-      o.paso(tope(u), [b, ctx]);
-      return true;
-    });
-    ctx.setTransform(1, 0, 0, 1, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0);
-    /* algo que se mueve solo, como las ondas: se dibuja entero cada vez y al terminar queda en el fondo */
-    if (viva) {
-      const s = T - viva.t, fin = s >= viva.dura;
-      viva.cada(fin ? b : ctx, cv.width, cv.height, z, Math.min(s, viva.dura));
-      if (fin) { ctx.drawImage(base, 0, 0); viva = null; }
     }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0);
     /* figuras: se repone el fondo donde están y se dibuja lo que ya pasó por el pincel */
     if (activas.length) {
       /* mientras cambia el fondo, lo ya pintado espera arriba */
-      const seco = !barridos.length;
+      const seco = !viva && !barridos.length;
       activas.forEach((a) => { a.lista = a.lista || a.paso(T + (a.resta || 0) - a.ev.t); a.fin = a.lista && seco; if (a.fin) b.drawImage(a.dib, a.X, a.Y); });
-      activas.forEach((a) => {
+      if (!todo) activas.forEach((a) => {
         const x = Math.max(0, a.X), y = Math.max(0, a.Y), w = Math.min(cv.width, a.X + a.w) - x, h = Math.min(cv.height, a.Y + a.h) - y;
         if (w > 0 && h > 0) ctx.drawImage(base, x, y, w, h, x, y, w, h);
       });
-      activas = activas.filter((a) => { if (!a.fin) ctx.drawImage(a.tmp, a.X, a.Y); return !a.fin; });
+      activas = activas.filter((a) => { if (!a.fin) ctx.drawImage(a.tmp, a.X, a.Y); else if (todo) ctx.drawImage(a.dib, a.X, a.Y); return !a.fin; });
     }
   }
   /* la primera vuelta arranca con el fondo ya puesto */
@@ -367,19 +363,15 @@ function pared(J) {
     return L.sort((a, b) => a.t - b.t);
   }
   return (W, H) => {
-    const k = tope(Math.max(W / 1440, H / 800) * (W < 600 ? 0.68 : 1), 0.6, 1.7), eo = 1.2 * k, ea = 0.95 * k;
-    const MECE = 2.45, mueve = (s) => { const f = 0.7, q = tope(s, 0, MECE); return (q < f ? q * q / (2 * f) : q > MECE - f ? MECE - f - (MECE - q) ** 2 / (2 * f) : q - f / 2); };
-    const olas = (g, w, h, z, s) => { const q = mueve(s); ondas(g, w, h, eo * z, -40 * q, 0.13 * Math.sin(q * 1.4), ROSA, NUDE); };
-    const lamina = (hacer) => (w, h, z) => { const c = hoja(w, h); hacer(c.getContext('2d', { alpha: false }), w, h, z); return c; };
+    const k = tope(Math.max(W / 1440, H / 800) * (W < 600 ? 0.68 : 1), 0.6, 1.7), eo = 1.6 * k, ea = 0.95 * k;
     const pasa = (t, barre, ang) => ({ t, barre, ang, dura: 0.95 }), P1 = pasa(0, NUDE, 197), P2 = pasa(3.3, TINTA, 344);
     return {
-      ciclo: 13,
+      ciclo: 14.2,
       eventos: [
         P1, ...trazos('n', W, H, 0.92 * k, ROSA, P1),
-        P2, ...trazos('v', W, H, 0.8 * k, VERDE, P2),
-        pasa(6.5, lamina((g, w, h, z) => olas(g, w, h, z, 0)), 190),
-        { t: 7.5, cada: olas, dura: MECE },
-        pasa(10, lamina((g, w, h, z) => agua(g, w, h, ea * z)), 350),
+        P2, ...trazos('v', W, H, 0.8 * k, BLANCO, P2),
+        { ...pasa(6.5, true, 190), mueve: (g, w, h, z, s) => ondas(g, w, h, eo * z, s, ROSA, NUDE) },
+        { ...pasa(10.4, true, 350), mueve: (g, w, h, z, s) => agua(g, w, h, ea * z, s) },
       ],
     };
   };

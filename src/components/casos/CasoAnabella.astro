@@ -13,19 +13,14 @@ const { year } = Astro.props;
 const P = 'projects/anabella-pmu';
 const p = [0, 1, 2, 3, 4].map((n) => get(C, 'p', n));
 const A = `0 0 ${M.a.b.join(' ')}`, N = `0 0 ${M.nombre.b.join(' ')}`, L = M.logo;
-/* blanco y negro mandan y los tonos de piel acompañan: [nombre, name, color, ancho, uso, use] */
-const colores: [string, string, string, number, string, string][] = [
-  ['Tinta', 'Ink', '#1d1d1b', 3, 'El trazo, el nombre y los fondos.', 'The stroke, the name and the backgrounds.'],
-  ['Blanco', 'White', '#ffffff', 3, 'El papel y el aire alrededor del trazo.', 'The paper and the air around the stroke.'],
-  ['Nude', 'Nude', '#f0ded0', 1.4, 'Labios, pestañas y turnos.', 'Lips, lashes and bookings.'],
-  ['Rosa viejo', 'Dusty rose', '#ae887b', 1.4, 'Neutralización y cursos.', 'Neutralization and courses.'],
-  ['Topo', 'Taupe', '#ae9c8f', 1.4, 'Las cejas.', 'Brows.'],
+/* blanco y negro mandan y los tonos de piel acompañan: [nombre, name, color, ancho] */
+const colores: [string, string, string, number][] = [
+  ['Tinta', 'Ink', '#1d1d1b', 3], ['Blanco', 'White', '#ffffff', 3], ['Nude', 'Nude', '#f0ded0', 1.4], ['Rosa viejo', 'Dusty rose', '#ae887b', 1.4], ['Topo', 'Taupe', '#ae9c8f', 1.4],
 ];
 /* los verdes se usan muy poco: comparten una sola franja */
-const verdes: [string, string, string, string, string][] = [
-  ['Verde claro', 'Light green', '#e2f9b8', 'Un patrón y los mensajes.', 'One pattern and messages.'],
-  ['Oliva', 'Olive', '#a7b579', 'El estudio.', 'The studio.'],
-];
+const verdes: [string, string, string][] = [['Verde claro', 'Light green', '#e2f9b8'], ['Oliva', 'Olive', '#a7b579']];
+/* muestra de tipografía, igual que en los otros casos de marca */
+const letras: [string, string, number][] = [['Titular', 'Headline', 40], ['Subtítulo', 'Subhead', 28], ['Destacado', 'Highlight', 20]];
 const patrones = ['pat-nude.webp', 'pat-trazos.webp', 'pat-ondas.svg', 'pat-agua.svg'];
 /* destacadas: texto, fondo y letra, como en las piezas entregadas */
 const destacadas: [string[], string, string, boolean?][] = [
@@ -81,9 +76,9 @@ const publicaciones: [string, string][] = [
           <div class="cz-pieza t4" style="background:#1d1d1b;color:#fff"><svg class="ana-simple" viewBox={`0 0 ${M.simple.b.join(' ')}`} role="img" aria-label="Versión simplificada del símbolo, sin textura"><path d={M.simple.d} /></svg></div>
           <div class="cz-pieza t8" style="background:#fff"><svg class="ana-nombre" viewBox={N} role="img" aria-label="Nombre Anabella PMU en Barlow Condensed"><use href="#ana-n" /></svg></div>
         </div>
-        <div class="cz-tipo ana-tipo">
-          <div><h3 class="cz-letra">Barlow Condensed</h3><p><T es="Recta, angosta y con aire entre las letras, para que se luzca el trazo. Mayúsculas en el nombre, minúsculas en las piezas." en="Straight, narrow and with air between the letters, so the stroke stands out. Uppercase in the name, lowercase in the pieces." /></p></div>
-          <div class="cz-letra ana-muestra"><p><T es="Maquillaje permanente" en="Permanent makeup" /></p><p><T es="Cejas, labios y línea de pestañas, trazo por trazo." en="Brows, lips and lash line, stroke by stroke." /></p></div>
+        <div class="cz-tipo">
+          <div><p class="cz-aa" aria-hidden="true">Aa</p><h3 class="cz-letra">Barlow Condensed</h3></div>
+          <ul class="cz-letra cz-tam">{letras.map(([es, en, t]) => <li><span style={`font-size:${t}px`}><T es={es} en={en} /></span><em>{t} pt</em></li>)}</ul>
         </div>
       </div>
     </div>
@@ -93,14 +88,14 @@ const publicaciones: [string, string][] = [
     <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise">Color</h2><p class="cz-lead rise"><T es={p[2].es} en={p[2].en} /></p></div></div>
   </section>
   <div class="cz-franjas pte-color ana-color" style={`--brocha:url(${link(`/${P}/brocha.webp`)});--brocha-h:url(${link(`/${P}/brocha-h.webp`)})`}>
-    {colores.map(([es, en, hex, k, uso, use], i) => <div class="cz-franja" style={`background:${hex};color:${i ? '#16150f' : '#fff'};--b:${(i * 37) % 100}%;--k:${k}`}><h3><T es={es} en={en} /><small>{hex}</small></h3><p><T es={uso} en={use} /></p></div>)}
-    <div class="cz-franja ana-par" style="--b:85%;--k:1.4">{verdes.map(([es, en, hex, uso, use]) => <div style={`background:${hex}`}><h3><T es={es} en={en} /><small>{hex}</small></h3><p><T es={uso} en={use} /></p></div>)}</div>
+    {colores.map(([es, en, hex, k], i) => <div class="cz-franja" style={`background:${hex};color:${i ? '#16150f' : '#fff'};--b:${(i * 37) % 100}%;--k:${k}`}><h3><T es={es} en={en} /><small>{hex}</small></h3></div>)}
+    <div class="cz-franja ana-par" style="--b:85%;--k:1.4">{verdes.map(([es, en, hex]) => <div style={`background:${hex}`}><h3><T es={es} en={en} /><small>{hex}</small></h3></div>)}</div>
   </div>
 
   <section class="cz-s pte-pat" id="s-04">
     <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Patrones" en="Patterns" /></h2><p class="cz-lead rise"><T es={p[3].es} en={p[3].en} /></p></div></div>
   </section>
-  <div class="cz-pared ana-pared" role="img" aria-label="Los cuatro patrones de Anabella PMU, uno detrás del otro: trazos finos en rosa viejo sobre nude, pinceladas en verde claro sobre negro, ondas finas en nude sobre rosa viejo y el nombre como marca de agua sobre blanco">
+  <div class="cz-pared ana-pared" role="img" aria-label="Los cuatro patrones de Anabella PMU, uno detrás del otro: trazos finos en rosa viejo sobre nude, pinceladas blancas sobre negro, ondas finas en nude sobre rosa viejo que se mueven como el agua y el nombre como marca de agua sobre blanco">
     <div class="cz-franjas cz-pats">{patrones.map((f) => <div class="cz-franja" style={`background-image:url(${link(`/${P}/${f}`)})`}></div>)}</div>
     <canvas data-pincel="pared" data-trazos={link(`/${P}/trazos.json`)}></canvas>
   </div>
