@@ -285,12 +285,18 @@ html:not([lang='en']) .pte-en, html[lang='en'] .pte-es { display: none; }
   .pte-largos i { animation-direction: reverse; animation-duration: 34s; }
   .pte-dest ul { animation: pte-dest 22s linear infinite; }
   .pte-wifi path { animation: pte-senal 2.8s ease-in-out calc(2.4s + var(--k) * 0.12s) infinite; }
+  /* la persona se estira apenas: el arco sube y las piernas se alargan, siempre con el mismo grosor */
+  .pte-e path { transform-origin: 0 190.2px; animation: pte-arriba 6.4s cubic-bezier(0.45, 0, 0.3, 1) 0.9s infinite; }
+  .pte-e path:last-child { animation-name: pte-alarga; }
+  .cz-anim .cz-franja:not(.ve) .pte-e path { animation-play-state: paused; }
 }
 @keyframes pte-capa { 0%, 33.3% { z-index: 3; } 33.4%, 66.6% { z-index: 2; } 66.7%, 100% { z-index: 1; } }
 @keyframes pte-abre { 0% { clip-path: circle(0 at 50% 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); } 12%, 100% { clip-path: circle(145% at 50% 100%); } }
 @keyframes pte-abre-2 { 0%, 1.2% { clip-path: circle(0 at 50% 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); } 13.2%, 100% { clip-path: circle(145% at 50% 100%); } }
 @keyframes pte-abre-3 { 0%, 2.4% { clip-path: circle(0 at 50% 100%); animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); } 14.4%, 100% { clip-path: circle(145% at 50% 100%); } }
 @keyframes pte-senal { 0%, 55%, 100% { opacity: 1; } 25% { opacity: 0.35; } }
+@keyframes pte-arriba { 0%, 62%, 100% { transform: none; } 26%, 34% { transform: translateY(calc(var(--e) * -1px)); } }
+@keyframes pte-alarga { 0%, 62%, 100% { transform: none; } 26%, 34% { transform: scaleY(calc(1 + var(--e) / 52.2)); } }
 @keyframes pte-dest { to { transform: translateX(-50%); } }
 
 /* por qué está cada color */

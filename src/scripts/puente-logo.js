@@ -18,7 +18,6 @@ window.puenteLogo = function (svg) {
   /* medidas de la persona, tomadas del boceto */
   var AXILA = 138, ESC = 0.8, CORTO = 0.42, FINO = 2.8, CAB = 219, RCAB = 20.5, MANO = 266;
   var T = { crece: [0, 1], sube: [1.4, 2.25], dobla: [2.45, 3.65], empuje: [3.72, 4.35], arco: [4.05, 5.15] }, FIN = 5.2;
-  var sola = svg.classList.contains('pte-sola'), FINAL = sola ? 4 : GR; /* sola: hace el puente y sigue siendo una persona, no llega a ser el logo */
   function giro(s) { return 180 * lim((s - RECTO) / (Math.PI * EJE)); }
 
   var ex = [], ey = [], eh = [];
@@ -67,7 +66,7 @@ window.puenteLogo = function (svg) {
       h = rumbo(s + ds / 2); var e = mez(ESC, 1, dobla(s)) * (1 + 0.035 * estira - 0.02 * respira); x += Math.cos(h) * ds * e; y -= Math.sin(h) * ds * e;
     }
     /* el grosor crece junto con el arco, parejo en todas las líneas, y está completo cuando apoya las manos */
-    var eng = Math.pow(suave(tr(t, T.dobla[0], T.dobla[1] - 0.05)), 0.7), f0 = FINO * mez(0.12, 1, nace), gr = mez(f0, FINAL, eng), k = mez(1, 0.5, eng), linea = sola || eng <= 0;
+    var eng = Math.pow(suave(tr(t, T.dobla[0], T.dobla[1] - 0.05)), 0.7), f0 = FINO * mez(0.12, 1, nace), gr = mez(f0, GR, eng), k = mez(1, 0.5, eng), linea = eng <= 0;
     function gros() { return gr; }
     function crecer(p) { return [mez(X0, p[0], kx), mez(PISO, p[1], ky)]; }
     var trazo = '', relleno = '';
@@ -99,17 +98,17 @@ window.puenteLogo = function (svg) {
       dibuja(F, gf);
     });
     /* la línea que separa las piernas */
-    var P = [], g = [], fin = mez(mez(52, 90, sb), 112.5, wm), gp = sola ? gr : mez(f0, 8.25, eng); for (i = 0; i <= 26; i++) { s = fin * i / 26; P.push(en(s, sola ? 0 : -0.3 * eng)); g.push(gp); } if (!sola) P[0][1] += 1.2 * eng; dibuja(P, g);
+    var P = [], g = [], fin = mez(mez(52, 90, sb), 112.5, wm), gp = mez(f0, 8.25, eng); for (i = 0; i <= 26; i++) { s = fin * i / 26; P.push(en(s, -0.3 * eng)); g.push(gp); } P[0][1] += 1.2 * eng; dibuja(P, g);
     fina.setAttribute('d', trazo); fina.setAttribute('stroke-width', (2 * gr).toFixed(2)); cuerpo.setAttribute('d', relleno);
 
     /* cabeza: un círculo abierto que se va cerrando; acompaña el arco y recién al final se apoya en el cuerpo */
-    var wc = sola ? 0 : suave(tr(t, T.dobla[0] + 0.5, T.dobla[1] + 0.2));
-    var sc = mez(mez(CAB, CAB + 3, sb), sola ? 220 : 230.9, wm) + 3 * respira, dc = 15.7 * wc, c = en(sc, dc);
-    var R = mez(RCAB, sola ? 18.5 : 15.9, eng), rg = sola ? gr * 2 : mez(f0 * 2, 15.15, eng), kr = nace, cc = [mez(X0, c[0], kx), mez(PISO, c[1], kc)];
+    var wc = suave(tr(t, T.dobla[0] + 0.5, T.dobla[1] + 0.2));
+    var sc = mez(mez(CAB, CAB + 3, sb), 230.9, wm) + 3 * respira, dc = 15.7 * wc, c = en(sc, dc);
+    var R = mez(RCAB, 15.9, eng), rg = mez(f0 * 2, 15.15, eng), kr = nace, cc = [mez(X0, c[0], kx), mez(PISO, c[1], kc)];
     cabeza.setAttribute('cx', cc[0].toFixed(2)); cabeza.setAttribute('cy', cc[1].toFixed(2)); cabeza.setAttribute('r', (R * kr).toFixed(2)); cabeza.setAttribute('stroke-width', rg.toFixed(2));
     /* donde la cabeza toca el cuerpo, la unión se redondea como en el logo */
     var re = R + rg / 2, gb = gros(sc), borde = FUERA - gb, ov = dc + re - borde, ro = 4.2 * suave(lim(ov / 9)), un2 = '';
-    if (ro > 0.05 && !sola) [-1, 1].forEach(function (m) {
+    if (ro > 0.05) [-1, 1].forEach(function (m) {
       function raiz(D, dist) { var a = sc, b = sc + m * 60; for (var z = 0; z < 16; z++) { var x = (a + b) / 2, p = en(x, D); if (Math.hypot(p[0] - c[0], p[1] - c[1]) < dist) a = x; else b = x; } return a; }
       var sj = raiz(borde - ro, re + ro), f = en(sj, borde - ro), E = en(sj, borde), Ei = en(sj, borde + 2), sk = raiz(borde, re), Kp = en(sk, borde + 1.5);
       function hacia(p, l) { var x = p[0] - c[0], y = p[1] - c[1], h = Math.hypot(x, y); return [c[0] + x / h * l, c[1] + y / h * l]; }
@@ -132,10 +131,10 @@ window.puenteLogo = function (svg) {
   }
 
   function cuadro(t) {
-    pose(Math.min(t, FIN)); if (arco) traza(t);
+    pose(Math.min(t, FIN)); traza(t);
     if (nombre) nombre.style.opacity = suave(tr(t, T.arco[0] + 0.1, T.arco[1]));
-    /* al final queda el logo original en lugar del dibujo, que calza justo; la personita sola se queda como está */
-    var listo = !sola && t >= FIN;
+    /* al final queda el logo original en lugar del dibujo, que calza justo */
+    var listo = t >= FIN;
     fig.style.opacity = listo ? 0 : tr(t, 0, 0.12);
     real.forEach(function (r) { r.style.visibility = listo ? 'visible' : 'hidden'; });
   }
