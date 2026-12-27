@@ -8,10 +8,11 @@ import Ficha from './Ficha.astro';
 import Siguiente from './Siguiente.astro';
 import Barra from './Barra.astro';
 import Entrada from './Entrada.astro';
+import Video from './Video.astro';
 interface Props { year: string }
 const { year } = Astro.props;
 const P = 'projects/anabella-pmu';
-const p = [0, 1, 2, 3, 4].map((n) => get(C, 'p', n));
+const p = [0, 1, 2, 3, 4, 5].map((n) => get(C, 'p', n));
 const A = `0 0 ${M.a.b.join(' ')}`, N = `0 0 ${M.nombre.b.join(' ')}`, L = M.logo;
 /* blanco y negro mandan y los tonos de piel acompañan: [nombre, name, color, ancho] */
 const colores: [string, string, string, number][] = [
@@ -39,7 +40,7 @@ const publicaciones: [string, string][] = [
   ['post2', 'Publicación de Anabella PMU en Instagram: el símbolo muy grande y el nombre al lado'],
 ];
 ---
-<div class="cz cz-ana">
+<div class="cz cz-ana" style={`--quieta:url(${link(`/${P}/intro-quieta.webp`)});--quieta-celu:url(${link(`/${P}/intro-celu-quieta.webp`)})`}>
   {/* las animaciones arrancan antes de que se vea nada; si el pincel no llega a cargar, quedan los dibujos quietos */}
   <script is:inline>
     (function () {
@@ -135,6 +136,12 @@ const publicaciones: [string, string][] = [
       </div>
     </div>
   </div>
+
+  <section class="cz-s pte-pat" id="s-06">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Animación" en="Animation" /></h2><p class="cz-lead rise"><T es={p[5].es} en={p[5].en} /></p></div></div>
+  </section>
+  {/* el final del video pinta la hoja de blanco y engancha con el principio: se repite sin corte */}
+  <Video src={`${P}/intro.mp4`} celu={`${P}/intro-celu.mp4`} poster={`${P}/intro.webp`} label="Las pestañas se pintan trazo por trazo, una pincelada negra las cubre y aparece el logo de Anabella PMU en blanco" sonido />
 
   <Siguiente id="puente" nombre="Puente" />
 </div>

@@ -8,7 +8,7 @@ export const anabella: CaseContent = {
   theme: { wine: '#AE887B', coral: '#AE9C8F', cream: '#F0DED0', night: '#1D1D1B' },
   meta: {
     context: { es: 'Cliente · Maquillaje permanente', en: 'Client · Permanent makeup' },
-    role: { es: 'Identidad visual · Patrones · Piezas para redes', en: 'Visual identity · Patterns · Social media pieces' },
+    role: { es: 'Identidad visual · Patrones · Piezas para redes · Motion', en: 'Visual identity · Patterns · Social media pieces · Motion' },
     tools: 'Illustrator',
   },
   intro: {
@@ -65,6 +65,12 @@ export const anabella: CaseContent = {
       t: 'p',
       es: 'En las publicaciones mandan el trazo y el vacío, en blanco y negro. El color acompaña en las historias destacadas, una por cada tema.',
       en: 'In the posts the stroke and the empty space lead, in black and white. Color keeps them company in the story highlights, one for each topic.',
+    },
+    { t: 'h', n: '06', es: 'Animación', en: 'Animation' },
+    {
+      t: 'p',
+      es: 'Una pieza corta para abrir o cerrar videos: las pestañas se pintan trazo por trazo, una pincelada negra las cubre y aparece el logo.',
+      en: 'A short piece to open or close videos: the lashes are painted stroke by stroke, a black brushstroke covers them and the logo appears.',
     },
   ],
 };

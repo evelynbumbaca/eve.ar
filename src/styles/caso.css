@@ -188,6 +188,7 @@
 .cz-duo { display: grid; grid-template-columns: 1fr 1fr; }
 .cz-duo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.12; object-fit: cover; }
 .cz-vid { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #ddd; }
+@media (max-width: 640px) { .cz-vid.cz-alto { aspect-ratio: 9 / 16; object-fit: cover; } }
 
 /* identidad */
 .cz-marca { display: grid; place-items: center; min-height: 66svh; padding: 56px 24px; }
@@ -676,6 +677,14 @@ body:has(.cz) { --maxw: 1928px; } /* el pie usa el mismo ancho que el caso */
 .cz-anim .ana-color [data-e='b'].ve { -webkit-mask-position: var(--b) 0%; mask-position: var(--b) 0%; }
 .ana-pared { background: #1d1d1b; }
 .cz-ana .ana-pared .cz-franja { background-size: 620px auto; } .cz-ana .ana-pared .cz-franja:nth-child(3) { background-size: 260px auto; } .cz-ana .ana-pared .cz-franja:nth-child(4) { background-size: 300px auto; }
+/* acá el fondo cambia de blanco a negro en pleno movimiento: la guía lateral va en negativo, igual que el logo y el menú */
+body:has(.cz-ana) .k-nav.cz-barra { mix-blend-mode: difference !important; filter: none !important; }
+.cz-ana .cz-son { box-shadow: 0 0 0 1px var(--ink-12); }
+/* animación: con "reducir movimiento" queda la marca quieta */
+@media (prefers-reduced-motion: reduce) {
+  .cz-ana .cz-vid { object-position: 300vw 0; background: #1d1d1b var(--quieta) center / cover; } .cz-ana .cz-son { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) { .cz-ana .cz-vid { background-image: var(--quieta-celu); } }
 /* redes: cada publicación abierta en un celular y el perfil en el medio (la base es .pte-ig) */
 .ana-ig { background: #f0ded0; } .ana-ig .pte-perfil { order: 1; } .ana-ig .ana-der { order: 2; }
 .ana-ig .cz-cel { color: #16150f; background: #fff; }
