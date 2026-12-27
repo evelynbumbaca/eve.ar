@@ -5,15 +5,15 @@
 import type { CaseContent } from './types';
 
 export const anabella: CaseContent = {
-  theme: { wine: '#AE887B', coral: '#A7B579', cream: '#F0DED0', night: '#1D1D1B' },
+  theme: { wine: '#AE887B', coral: '#AE9C8F', cream: '#F0DED0', night: '#1D1D1B' },
   meta: {
     context: { es: 'Cliente · Maquillaje permanente', en: 'Client · Permanent makeup' },
     role: { es: 'Identidad visual · Patrones · Piezas para redes', en: 'Visual identity · Patterns · Social media pieces' },
     tools: 'Illustrator',
   },
   intro: {
-    es: 'Anabella PMU hace maquillaje permanente: cejas, labios y línea de pestañas, trazo por trazo. De ahí sale su identidad, una A pintada con dos pinceladas.',
-    en: 'Anabella PMU does permanent makeup: brows, lips and lash line, stroke by stroke. That is where its identity comes from, an A painted with two brushstrokes.',
+    es: 'Anabella PMU hace maquillaje permanente: cejas, labios y línea de pestañas, trazo por trazo. Su identidad nace de la caligrafía japonesa: una A pintada con pincel, en blanco y negro y con mucho aire.',
+    en: 'Anabella PMU does permanent makeup: brows, lips and lash line, stroke by stroke. Its identity comes from Japanese calligraphy: an A painted with a brush, in black and white and with plenty of air.',
   },
   blocks: [
     {
@@ -21,50 +21,50 @@ export const anabella: CaseContent = {
       items: [
         {
           label: { es: 'Punto de partida', en: 'Starting point' },
-          es: 'Un estudio que empezaba una etapa nueva y necesitaba una imagen propia, lista para las redes y para mandar a imprimir.',
-          en: 'A studio starting a new chapter that needed an image of its own, ready for social media and for print.',
+          es: 'Un estudio con un gusto muy definido por lo oriental: la tinta, el pincel, los sellos, los espacios simples. Necesitaba una marca con ese mismo espíritu.',
+          en: 'A studio with a very clear taste for East Asian aesthetics: ink, brush, seals, simple spaces. It needed a brand with that same spirit.',
         },
         {
           label: { es: 'Objetivo', en: 'Objective' },
-          es: 'Una marca simple y delicada, con aire, que hable del trabajo a mano y que el estudio pueda usar por su cuenta.',
-          en: 'A simple, delicate brand with room to breathe, one that speaks of handwork and that the studio can use on its own.',
+          es: 'Decir mucho con muy poco: blanco y negro como base, el color apenas como compañía y un trazo que hable del trabajo a mano.',
+          en: 'To say a lot with very little: black and white as the base, color as quiet company and a stroke that speaks of handwork.',
         },
         {
           label: { es: 'Solución', en: 'Solution' },
-          es: 'Un símbolo de dos pinceladas, una tipografía condensada, seis colores, cuatro patrones y un set de piezas para Instagram.',
-          en: 'A symbol made of two brushstrokes, a condensed typeface, six colors, four patterns and a set of pieces for Instagram.',
+          es: 'Un símbolo de dos pinceladas, una tipografía angosta, tonos de piel que acompañan, cuatro patrones y un set de piezas para Instagram.',
+          en: 'A symbol made of two brushstrokes, a narrow typeface, skin tones as company, four patterns and a set of pieces for Instagram.',
         },
       ],
     },
     { t: 'h', n: '01', es: 'La idea', en: 'The idea' },
     {
       t: 'p',
-      es: 'La referencia es la caligrafía japonesa: pocos trazos, la textura del pincel a la vista y mucho espacio en blanco. La inicial del nombre se resuelve en dos pinceladas: una baja y se abre, y la otra sale del mismo punto y se afina hasta desaparecer, como un pelo dibujado en una ceja.',
-      en: 'The reference is Japanese calligraphy: few strokes, the texture of the brush in plain sight and plenty of white space. The initial of the name is solved in two brushstrokes: one comes down and opens out, and the other leaves from the same point and thins until it disappears, like a hair drawn on a brow.',
+      es: 'En la caligrafía japonesa alcanza con pocos trazos: se ve la textura del pincel y el espacio vacío también dibuja. La A se pinta de esa manera, con dos pinceladas de tinta. Al lado va el nombre, chico y con aire, como el sello que firma una obra.',
+      en: 'In Japanese calligraphy a few strokes are enough: the texture of the brush shows and the empty space draws too. The A is painted that way, with two strokes of ink. The name sits next to it, small and with air, like the seal that signs a piece.',
     },
     { t: 'h', n: '02', es: 'Identidad', en: 'Identity' },
     {
       t: 'p',
-      es: 'El símbolo va con el nombre o solo. Para los tamaños chicos hay una versión simplificada, sin la textura del pincel.',
-      en: 'The symbol goes with the name or on its own. For small sizes there is a simplified version, without the brush texture.',
+      es: 'El símbolo va con el nombre o solo, en blanco o en negro. Para los tamaños chicos hay una versión simplificada, sin la textura del pincel.',
+      en: 'The symbol goes with the name or on its own, in black or in white. For small sizes there is a simplified version, without the brush texture.',
     },
     { t: 'h', n: '03', es: 'Color', en: 'Color' },
     {
       t: 'p',
-      es: 'Tonos de piel y de pigmento para los servicios, y dos verdes para el estudio y su gente.',
-      en: 'Skin and pigment tones for the services, and two greens for the studio and its people.',
+      es: 'Blanco y negro, como la tinta sobre el papel. Los tonos de piel solo acompañan y ayudan a distinguir los servicios.',
+      en: 'Black and white, like ink on paper. The skin tones just keep them company and help tell the services apart.',
     },
     { t: 'h', n: '04', es: 'Patrones', en: 'Patterns' },
     {
       t: 'p',
-      es: 'Dos patrones nacen de las pinceladas. Los otros dos son más discretos: ondas finas y el nombre repetido como marca de agua.',
-      en: 'Two patterns come from the brushstrokes. The other two are quieter: fine waves and the name repeated as a watermark.',
+      es: 'Dos patrones salen de pinceladas sueltas. Los otros dos son más discretos: ondas finas, como el agua en los grabados japoneses, y el nombre repetido como marca de agua.',
+      en: 'Two patterns come from loose brushstrokes. The other two are quieter: fine waves, like the water in Japanese prints, and the name repeated as a watermark.',
     },
     { t: 'h', n: '05', es: 'Redes', en: 'Social media' },
     {
       t: 'p',
-      es: 'Los mismos elementos arman las publicaciones, la foto de perfil y las historias destacadas, una por cada tema.',
-      en: 'The same elements build the posts, the profile picture and the story highlights, one for each topic.',
+      es: 'En las publicaciones mandan el trazo y el vacío, siempre en blanco y negro. El color aparece recién en las historias destacadas, una por cada tema.',
+      en: 'In the posts the stroke and the empty space lead, always in black and white. Color only shows up in the story highlights, one for each topic.',
     },
   ],
 };

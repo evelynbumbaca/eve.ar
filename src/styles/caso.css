@@ -14,7 +14,7 @@
 .cz-black { --main: #f33283; --dark: #1d1d1d; --hi: #f33283; }
 .cz-magno { --main: #7f2704; --dark: #1f1410; --hi: #ea8bab; }
 .cz-puente { --main: #3c5245; --dark: #3c5245; --hi: #95bca9; }
-.cz-ana { --main: #ae887b; --dark: #1d1d1b; --hi: #e2f9b8; }
+.cz-ana { --main: #1d1d1b; --dark: #1d1d1b; --hi: #f0ded0; }
 .cz-planon { --main: #fc9347; --tint: #b7bce3; --dark: #28243c; --hi: #bcdc92; }
 .cz :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
 .cz img { max-width: 100%; }
@@ -644,22 +644,21 @@ body:has(.cz) { --maxw: 1928px; } /* el pie usa el mismo ancho que el caso */
 @media (max-width: 600px) { .pte-ig { flex-wrap: wrap; gap: 40px 24px; } .cz .pte-ig .cz-tel { width: calc(50% - 12px); } .cz .pte-ig .pte-perfil { order: -1; width: min(72vw, 300px); margin: 0 14vw; } }
 @media (min-width: 601px) and (max-width: 860px) { .cz .pte-ig .cz-tel { width: 23vw; } .cz .pte-ig .pte-perfil { width: 32vw; } .pte-ig { gap: 28px; } }
 
-/* ---------- Anabella PMU: todo se pinta con el pincel de la marca ---------- */
+/* ---------- Anabella PMU: blanco y negro, y todo se pinta con el pincel de la marca ---------- */
 .cz-ana .cz-letra { font-family: 'Anabella Barlow', sans-serif; font-weight: 600; }
 .ana-defs { position: absolute; }
-.cz-ana :is(.cz-hero, .ana-paso, .ana-post, .ana-pared) canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; visibility: hidden; }
+.cz-ana :is(.cz-hero, .ana-idea, .ana-post, .ana-pared) canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; visibility: hidden; }
 .ana-viva canvas.lista { visibility: visible !important; }
 .ana-viva :is(.ana-fijo, .ana-pared:not(.ana-quieta) .cz-pats) { visibility: hidden; }
 /* portada: el título se invierte con el fondo, justo donde pasa el pincel */
-.cz-ana .cz-hero { color: var(--ink); background: #f0ded0; }
+.cz-ana .cz-hero { color: var(--ink); background: #fff; }
 .cz-ana .cz-hero::before { content: none; }
 .cz-ana .cz-hero .cz-w { color: rgb(248 246 232); mix-blend-mode: difference; }
 .cz-ana .cz-hero > .ana-fijo { position: absolute; top: 10.5%; left: 66.5%; height: 76%; translate: -50% 0; fill: #1d1d1b; }
 @media (max-aspect-ratio: 1/1) { .cz-ana .cz-hero { min-height: 76svh; } .cz-ana .cz-hero > .ana-fijo { top: 11.5%; left: 53%; height: min(69%, 124vw); } }
 /* la idea */
-.ana-idea { min-height: min(84svh, 760px); }
-.ana-paso { position: relative; width: clamp(150px, 19vw, 290px); aspect-ratio: 281 / 609; }
-.ana-paso .ana-fijo { display: block; width: 100%; height: 100%; fill: currentColor; }
+.ana-idea { position: relative; height: min(84svh, 760px); background: #1d1d1b; }
+.ana-idea .ana-fijo { position: absolute; inset: 0; margin: auto; width: 78%; height: 72%; fill: #fff; }
 /* identidad */
 .cz-ana .cz-pieza > svg { display: block; height: auto; fill: currentColor; }
 .cz-ana .cz-tab > .t5 { aspect-ratio: 1; } .cz-ana .cz-tab > .t4 { aspect-ratio: 1.12; }
@@ -667,39 +666,46 @@ body:has(.cz) { --maxw: 1928px; } /* el pie usa el mismo ancho que el caso */
 .cz-ana .ana-tipo { grid-template-columns: minmax(210px, 3fr) 8fr; align-items: center; gap: clamp(32px, 4.4vw, 72px) clamp(32px, 5vw, 84px); background: #f0ded0; color: #1d1d1b; padding: clamp(32px, 4.6vw, 76px) clamp(24px, 4vw, 64px); }
 .cz .ana-tipo h3 { font-weight: 600; font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.1; letter-spacing: 0.02em; margin: 0; }
 .cz .ana-tipo div p { margin-top: 12px; max-width: 30ch; line-height: 1.45; }
-.cz .ana-serv { margin: 0; color: #ae887b; font-size: clamp(3.4rem, 9.3vw, 9.6rem); line-height: 1; letter-spacing: 0.1em; }
+.cz .ana-serv { margin: 0; font-size: clamp(3.4rem, 9.3vw, 9.6rem); line-height: 1; letter-spacing: 0.1em; }
 .ana-serv span { display: block; }
-/* color: cada franja baja de una pincelada */
+/* color: cada franja baja de una pincelada; la tinta y el papel ocupan más, el resto acompaña */
+.ana-color .cz-franja, .ana-color .cz-franja:first-child { flex-grow: var(--k); }
+@media (hover: hover) and (min-width: 861px) { .ana-color .cz-franja:hover { flex-grow: calc(var(--k) + 0.5); } }
 .ana-color .cz-franja { -webkit-mask: var(--brocha) var(--b) 0% / 260% 260% no-repeat; mask: var(--brocha) var(--b) 0% / 260% 260% no-repeat; }
 .cz-anim .ana-color [data-e='b'] { clip-path: none; -webkit-mask-position: var(--b) 100%; mask-position: var(--b) 100%; transition: -webkit-mask-position 1.5s cubic-bezier(0.5, 0, 0.25, 1) calc(var(--t) * 1.7), mask-position 1.5s cubic-bezier(0.5, 0, 0.25, 1) calc(var(--t) * 1.7), flex-grow 0.8s var(--ease-out); }
 .cz-anim .ana-color [data-e='b'].ve { -webkit-mask-position: var(--b) 0%; mask-position: var(--b) 0%; }
-.ana-pared { background: #f0ded0; }
+.ana-pared { background: #1d1d1b; }
 .cz-ana .ana-pared .cz-franja { background-size: 620px auto; } .cz-ana .ana-pared .cz-franja:nth-child(3) { background-size: 260px auto; } .cz-ana .ana-pared .cz-franja:nth-child(4) { background-size: 300px auto; }
-/* redes */
-.cz-pieza.ana-mesa { padding: clamp(22px, 4vw, 60px) 0; box-shadow: none; }
-.ana-post { position: relative; width: 74%; aspect-ratio: 4 / 5; background: #fff; }
-.ana-post > .ana-fijo { display: block; width: 100%; height: auto; }
-.ana-redes { overflow: hidden; }
-.ana-dest { margin-top: calc(var(--cab) + 8px); }
-.ana-dest ul { display: flex; gap: clamp(14px, 1.7vw, 28px); width: max-content; list-style: none; animation: ana-pasa 62s linear infinite; }
-.ana-dest li { flex: none; width: clamp(132px, 15.5vw, 236px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; overflow: hidden; container-type: inline-size; }
-.ana-dest li > span { font-size: 17.4cqw; line-height: 0.86; letter-spacing: 0.1em; margin-right: -0.1em; }
-.ana-dest .ana-izq > span { justify-self: start; margin-left: 20cqw; }
-.ana-dest b { display: block; font-weight: inherit; }
-.ana-perfil { background: #fff; outline: 1px solid var(--ink-12); outline-offset: -1px; }
-.ana-perfil img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@keyframes ana-pasa { to { transform: translateX(calc(-50% - clamp(14px, 1.7vw, 28px) / 2)); } }
-@media (hover: hover) { .ana-dest:hover ul { animation-play-state: paused; } }
-@media (prefers-reduced-motion: reduce) { .ana-dest { overflow-x: auto; } .ana-dest ul { animation: none; padding-inline: var(--lado); } }
+/* redes: cada publicación abierta en un celular y el perfil en el medio (la base es .pte-ig) */
+.ana-ig { background: #f0ded0; } .ana-ig .pte-perfil { order: 1; } .ana-ig .ana-der { order: 2; }
+.ana-ig .cz-cel { color: #16150f; background: #fff; }
+.ana-ig svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ana-tapa { display: flex; align-items: center; gap: 3cqw; padding: 14cqw 5cqw 3.5cqw; } .ana-tapa svg { width: 7cqw; } .ana-tapa b { font-size: 5.4cqw; font-weight: 600; }
+.ana-quien { display: flex; align-items: center; gap: 3cqw; padding: 2.6cqw 5cqw; font-size: 4.5cqw; line-height: 1.2; } .ana-quien b { flex: 1; font-weight: 600; } .ana-quien svg { width: 6cqw; stroke-width: 2.6; }
+.cz-ana .ana-ig :is(.ana-quien, .ana-nav) img { width: 9cqw; height: 9cqw; border-radius: 50%; box-shadow: 0 0 0 1px var(--ink-12); }
+.ana-post { position: relative; width: 100%; aspect-ratio: 4 / 5; background: #fff; }
+.ana-ico { display: flex; align-items: center; gap: 4.4cqw; padding: 3.6cqw 5cqw 0; } .ana-ico svg { width: 7.4cqw; } .ana-ico svg:nth-child(4) { margin-left: auto; }
+.cz .ana-pie { margin: 0; padding: 2.8cqw 5cqw 0; font-size: 4.1cqw; line-height: 1.35; } .ana-pie b { font-weight: 600; }
+.ana-ico.ana-nav { position: absolute; left: 0; right: 0; bottom: 0; justify-content: space-between; padding: 3.4cqw 8cqw 7cqw; border-top: 1px solid var(--ink-12); } .ana-ico.ana-nav svg:nth-child(4) { margin-left: 0; }
+.cz-ana .ana-ig .ana-nav img { width: 7.4cqw; height: 7.4cqw; }
+.ana-ig .pte-av { background: #fff; overflow: hidden; box-shadow: 0 0 0 1px var(--ink-12); }
+.ana-ig .pte-bt > :first-child { background: #1d1d1b; } .ana-ig .pte-bt > :last-child { background: #efefef; }
+.ana-ig .pte-dest li { width: 27cqw; }
+.ana-ig .pte-dest li > span:first-child { width: 23cqw; margin-bottom: 0; background: none; box-shadow: none; container-type: inline-size; }
+.ana-ig .pte-dest li > span > span { font-size: 17.4cqw; line-height: 0.86; letter-spacing: 0.1em; margin-right: -0.1em; }
+.ana-ig .ana-izq > span { justify-self: start; margin-left: 20cqw; }
+.ana-ig .pte-dest b { display: block; font-weight: inherit; }
+.ana-ig .pte-red > span { background-color: #fff; } .ana-ig .pte-red .k { background: #1d1d1b; color: #fff; }
+.ana-ig .pte-red svg { width: 34%; fill: currentColor; stroke: none; } .ana-ig .pte-red .n svg { width: 62%; } .ana-ig .pte-red .s svg { width: 28%; }
+@media (max-width: 600px) { .ana-ig .pte-perfil { order: -1; } }
 @media (max-width: 860px) {
-  .cz-ana .ana-idea .cz-franja { flex: 1 1 0; padding: 40px 8px 44px; }
-  .ana-idea { min-height: 0; } .ana-paso { width: 23vw; }
+  .ana-idea { height: min(66svh, 116vw); }
   .cz-ana .ana-tipo { grid-template-columns: 1fr; }
   .cz .ana-serv { font-size: 12.6vw; }
   .cz-ana .ana-pared .cz-franja { background-size: 420px auto; } .cz-ana .ana-pared .cz-franja:nth-child(3) { background-size: 200px auto; } .cz-ana .ana-pared .cz-franja:nth-child(4) { background-size: 190px auto; }
   .cz-ana .cz-tab > .t4 { grid-column: span 5; } .cz-ana .cz-tab > .t8 { grid-column: span 7; } .ana-nombre { width: 66%; } .ana-simple { width: 24%; }
-  .cz-ana .cz-tab > .ana-mesa { grid-column: 1 / -1; padding: 9vw 0; } .ana-post { width: 72%; }
   /* en el celu las franjas son renglones: la pincelada va de izquierda a derecha */
+  .ana-color .cz-franja { min-height: calc(var(--k) * 52px); }
   .ana-color .cz-franja { -webkit-mask: var(--brocha-h) 0% var(--b) / 260% 460% no-repeat; mask: var(--brocha-h) 0% var(--b) / 260% 460% no-repeat; }
   .cz-anim .ana-color [data-e='b'] { -webkit-mask-position: 100% var(--b); mask-position: 100% var(--b); transition: -webkit-mask-position 1.3s cubic-bezier(0.5, 0, 0.25, 1), mask-position 1.3s cubic-bezier(0.5, 0, 0.25, 1); }
   .cz-anim .ana-color [data-e='b'].ve { -webkit-mask-position: 0% var(--b); mask-position: 0% var(--b); }

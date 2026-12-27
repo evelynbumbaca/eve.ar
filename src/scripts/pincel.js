@@ -1,6 +1,7 @@
 /* El pincel de Anabella PMU.
    Pinta los trazos reales de la marca por donde pasó el pincel: el dibujo final ya está entero y las cerdas lo van
    descubriendo. Para cambiar de fondo pasa un pincel enorme, así nunca hay un corte de una imagen a otra.
+   La marca es blanco y negro: tinta sobre papel y papel sobre tinta. El color solo acompaña en un patrón.
    Si algo falla o se piden menos animaciones, quedan los dibujos quietos que están debajo. */
 import M from '../data/anabella-marca.json';
 
@@ -9,7 +10,7 @@ const suave = (x) => { x = tope(x); return x * x * (3 - 2 * x); };
 const azar = (n) => { const x = Math.sin(n * 127.1 + 74.7) * 43758.5453; return x - Math.floor(x); };
 const ruido = (x) => { const i = Math.floor(x), f = x - i; return azar(i) + (azar(i + 1) - azar(i)) * f * f * (3 - 2 * f); };
 const hoja = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.ceil(w)), height: Math.max(1, Math.ceil(h)) });
-const SECA = 1.3, TINTA = '#1d1d1b', NUDE = '#f0ded0', ROSA = '#ae887b', VERDE = '#e2f9b8', OLIVA = '#a7b579', BLANCO = '#ffffff';
+const SECA = 1.1, TINTA = '#1d1d1b', NUDE = '#f0ded0', ROSA = '#ae887b', BLANCO = '#ffffff';
 
 /* el nombre se descubre con una pasada de izquierda a derecha */
 const A = M.a, renglon = (d) => ({ d, b: M.nombre.b, t: [{ c: [-2, M.nombre.b[1] / 2, M.nombre.b[0] + 2, M.nombre.b[1] / 2], w: M.nombre.b[1] * 1.15 }] });
@@ -61,7 +62,6 @@ function sello(f, k, color) {
   const cv = hoja(f.b[0] * k + MARGEN * 2, f.b[1] * k + MARGEN * 2), g = cv.getContext('2d');
   g.setTransform(k, 0, 0, k, MARGEN, MARGEN);
   g.fillStyle = color;
-  if (f.corte) g.clip(poligono(f.corte));
   g.fill(f.p = f.p || new Path2D(f.d));
   return cv;
 }
@@ -180,32 +180,26 @@ function agua(g, W, H, e) {
 
 /* cada lienzo tiene su guion: qué se pinta, dónde y cuándo. `ciclo`: cuánto dura la vuelta */
 const GUIONES = {
-  /* portada: la A entera, primero en tinta sobre nude; después la tinta cubre todo y la A queda en blanco; después, verde */
+  /* portada: la A en tinta sobre el papel; después la tinta cubre todo y la A queda en blanco */
   portada(W, H) {
     const alto = W > H, e = alto ? H * 0.76 / A.b[1] : Math.min(H * 0.69, W * 1.24) / A.b[1], x = (alto ? 0.665 : 0.53) * W - A.b[0] * e / 2, y = alto ? H * 0.105 : H * 0.115, G = [];
-    [[NUDE, TINTA, 198], [TINTA, BLANCO, 205], [VERDE, TINTA, 196]].forEach(([color, tinta, ang], i) => G.push({ t: i * 6.6, barre: color, dura: 1.75, ang }, { t: i * 6.6 + 1.15, f: A, x, y, e, color: tinta, lento: 1.5 }));
-    return { ciclo: 19.8, eventos: G };
+    [[BLANCO, TINTA, 198], [TINTA, BLANCO, 205]].forEach(([color, tinta, ang], i) => G.push({ t: i * 6.2, barre: color, dura: 1.45, ang }, { t: i * 6.2 + 1, f: A, x, y, e, color: tinta, lento: 1.4 }));
+    return { ciclo: 12.4, eventos: G };
   },
-  /* la idea: una pincelada, la otra y la A completa */
-  una: (W, H) => solo(W, H, mitad(0), NUDE, TINTA, 0.25),
-  otra: (W, H) => solo(W, H, mitad(1), VERDE, TINTA, 1.35),
-  entera: (W, H) => solo(W, H, A, TINTA, BLANCO, 2.5),
-  /* publicaciones y foto de perfil, en las medidas de las piezas originales */
-  post2: (W) => pieza(W, 1.6, [[A, 2.5214, -172, 125, 0, 1.5], [ANABELLA, 0.6457, 465, 597, 2.5], [PMU, 0.649, 465, 593, 2.75]]),
-  perfil: (W) => pieza(W, 0.4, [[A, 1.425, 289, 108, 0, 1.3]]),
+  /* la idea: se pinta la A y al lado aparece el nombre; la misma tinta lo tapa y vuelve a empezar */
+  idea(W, H) {
+    const { b, a, n } = M.logo, e = Math.min(H * 0.72 / b[1], W * 0.78 / b[0]), x = (W - b[0] * e) / 2, y = (H - b[1] * e) / 2, nombre = { x: x + n[0] * e, y: y + n[1] * e, e, color: BLANCO };
+    return { ciclo: 9.6, primera: 0.3, eventos: [{ t: 0, barre: TINTA, dura: 1, ang: 190 }, { t: 1, f: A, x: x + a[0] * e, y: y + a[1] * e, e: e * a[2], color: BLANCO, lento: 1.45 }, { t: 3.3, f: ANABELLA, ...nombre }, { t: 3.55, f: PMU, ...nombre }] };
+  },
+  /* publicación con la A enorme, en las medidas de la pieza original */
+  post2: (W) => pieza(W, 1.3, [[A, 2.5214, -172, 125, 0, 1.4], [ANABELLA, 0.6457, 465, 597, 2.1], [PMU, 0.649, 465, 593, 2.3]]),
 };
 /* una pieza sobre blanco: [figura, escala, x, y, cuándo, lento]; al final el blanco la tapa y vuelve a pintarse */
 function pieza(W, espera, L) {
   const k = W / 1080;
-  return { ciclo: 13, primera: espera, eventos: [{ t: 0, barre: BLANCO, dura: 1.5, ang: 190 }, ...L.map(([f, e, x, y, t, lento = 1]) => ({ t: 1.6 + t, f, x: x * k, y: y * k, e: e * k, color: TINTA, lento }))] };
+  return { ciclo: 10.5, primera: espera, eventos: [{ t: 0, barre: BLANCO, dura: 1.1, ang: 190 }, ...L.map(([f, e, x, y, t, lento = 1]) => ({ t: 1.4 + t, f, x: x * k, y: y * k, e: e * k, color: TINTA, lento }))] };
 }
-const post1 = (F) => (W) => pieza(W, 0.4, [[F.v3, 2.0424, -280, 126, 0, 1.2], [F.v1, 2.0409, 62, 49, 0.55, 1.2], [F.v5, 2.0369, 329, 993, 1.2, 1.2], [F.t4, 2.0361, 874, 685, 2.1, 1.2], [ANABELLA, 0.7142, 460, 651, 3], [PMU, 0.713, 461, 647, 3.25]]);
-const mitad = (n) => ({ ...A, t: [A.t[n]], corte: A.t[n].r });
-/* una figura centrada: se pinta, se queda, y el mismo fondo la tapa para volver a empezar */
-function solo(W, H, f, fondo, tinta, espera) {
-  const e = Math.min(H * 0.98 / A.b[1], W * 0.98 / A.b[0]);
-  return { ciclo: 9.5, primera: espera, eventos: [{ t: 0, barre: fondo, dura: 0.95, ang: 100 }, { t: 0.9 + espera * 0.55, f, x: (W - A.b[0] * e) / 2, y: (H - A.b[1] * e) / 2, e, color: tinta, lento: 1.3 }] };
-}
+const post1 = (F) => (W) => pieza(W, 0.4, [[F.v3, 2.0424, -280, 126, 0, 1.2], [F.v1, 2.0409, 62, 49, 0.45, 1.2], [F.v5, 2.0369, 329, 993, 1, 1.2], [F.t4, 2.0361, 874, 685, 1.75, 1.2], [ANABELLA, 0.7142, 460, 651, 2.5], [PMU, 0.713, 461, 647, 2.7]]);
 
 function lienzo(cv, guion) {
   const ctx = cv.getContext('2d', { alpha: false }), base = hoja(1, 1), b = base.getContext('2d', { alpha: false });
@@ -249,13 +243,13 @@ function lienzo(cv, guion) {
     if (T >= G.ciclo) { T -= G.ciclo; n = 0; [...activas, ...barridos].forEach((a) => { a.resta = G.ciclo; }); }
     /* cambio de fondo: pasa el pincel y después la pintura se seca, y las vetas se van de a poco */
     barridos = barridos.filter((o) => {
-      const s = T + (o.resta || 0) - o.ev.t, u = tope(s / o.ev.dura);
-      if (s >= o.ev.dura + SECA) { cubre(b, o.color); cubre(ctx, base); return false; }
+      const s = T + (o.resta || 0) - o.ev.t, u = tope(s / o.ev.dura), seca = o.ev.seca || SECA;
+      if (s >= o.ev.dura + seca) { cubre(b, o.color); cubre(ctx, base); return false; }
       if (u >= 1) {
         /* el color parejo, y encima las vetas cada vez más transparentes */
         if (!o.vetas) { o.vetas = hoja(cv.width, cv.height); o.vetas.getContext('2d').drawImage(base, 0, 0); }
         cubre(b, o.color);
-        b.globalAlpha = 1 - suave((s - o.ev.dura) / SECA); b.drawImage(o.vetas, 0, 0); b.globalAlpha = 1;
+        b.globalAlpha = 1 - suave((s - o.ev.dura) / seca); b.drawImage(o.vetas, 0, 0); b.globalAlpha = 1;
         cubre(ctx, base);
         return true;
       }
@@ -288,9 +282,8 @@ function lienzo(cv, guion) {
   }
   /* la primera vuelta arranca con el fondo ya puesto */
   function empezar() {
-    T = 0; n = 0; reponer();
-    const primera = G.eventos.findIndex((ev) => !ev.barre);
-    n = primera; T = Math.max(0, G.eventos[primera].t - (G.primera ?? 0.25));
+    T = Math.max(0, G.eventos.find((ev) => !ev.barre).t - (G.primera ?? 0.25));
+    reponer();
   }
   function cuadro(ahora) {
     id = requestAnimationFrame(cuadro);
@@ -319,25 +312,26 @@ function pared(J) {
       const f = F[id], X = ox + (x + i * mx) * e, Y = (y + (i & 1 ? my : 0) + j * 2 * my) * e, w = f.b[0] * k * e, h = f.b[1] * k * e;
       if (X > W || Y > H || X + w < 0 || Y + h < 0) return;
       const orden = tope(0.72 * (1 - (X + w / 2) / W) + 0.28 * (Y + h / 2) / H);
-      L.push({ t: t0 + tarda * tope(0.8 * orden + 0.2 * azar(i * 7 + j * 13 + q * 3.1)), f, x: X, y: Y, e: k * e, color, lento: 0.95 });
+      L.push({ t: t0 + tarda * tope(0.8 * orden + 0.2 * azar(i * 7 + j * 13 + q * 3.1)), f, x: X, y: Y, e: k * e, color, lento: 0.6 });
     });
     return L.sort((a, b) => a.t - b.t);
   }
   return (W, H) => {
     const k = tope(Math.max(W / 1440, H / 800) * (W < 600 ? 0.68 : 1), 0.6, 1.7), eo = 1.2 * k, ea = 0.95 * k;
-    const mueve = (s, dura) => { const f = 1.1, q = tope(s, 0, dura); return (q < f ? q * q / (2 * f) : q > dura - f ? dura - f - (dura - q) ** 2 / (2 * f) : q - f / 2); };
-    const olas = (g, w, h, z, s) => { const q = mueve(s, 5.2); ondas(g, w, h, eo * z, -34 * q, 0.13 * Math.sin(q * 0.9), ROSA, 'rgba(240, 222, 208, 0.82)'); };
+    const MECE = 2.1, mueve = (s) => { const f = 0.7, q = tope(s, 0, MECE); return (q < f ? q * q / (2 * f) : q > MECE - f ? MECE - f - (MECE - q) ** 2 / (2 * f) : q - f / 2); };
+    const olas = (g, w, h, z, s) => { const q = mueve(s); ondas(g, w, h, eo * z, -40 * q, 0.13 * Math.sin(q * 1.4), TINTA, NUDE); };
     const lamina = (hacer) => (w, h, z) => { const c = hoja(w, h); hacer(c.getContext('2d', { alpha: false }), w, h, z); return c; };
+    const pasa = { dura: 0.9, seca: 0.7 };
     return {
-      ciclo: 26,
+      ciclo: 13.4,
       eventos: [
-        { t: 0, barre: NUDE, dura: 1.6, ang: 197 },
-        ...trazos('n', W, H, 0.92 * k, ROSA, 0.75, 2.5),
-        { t: 6.4, barre: OLIVA, dura: 1.6, ang: 344 },
-        ...trazos('v', W, H, 0.8 * k, VERDE, 7.15, 2.2),
-        { t: 12.8, barre: lamina((g, w, h, z) => olas(g, w, h, z, 0)), dura: 1.7, ang: 190 },
-        { t: 15.8, cada: olas, dura: 5.2 },
-        { t: 21, barre: lamina((g, w, h, z) => agua(g, w, h, ea * z)), dura: 1.7, ang: 350 },
+        { t: 0, barre: TINTA, ang: 344, ...pasa },
+        ...trazos('v', W, H, 0.8 * k, BLANCO, 0.35, 0.8),
+        { t: 3.2, barre: NUDE, ang: 197, ...pasa },
+        ...trazos('n', W, H, 0.92 * k, ROSA, 3.5, 0.9),
+        { t: 6.5, barre: lamina((g, w, h, z) => olas(g, w, h, z, 0)), ang: 190, ...pasa },
+        { t: 8.1, cada: olas, dura: MECE },
+        { t: 10.22, barre: lamina((g, w, h, z) => agua(g, w, h, ea * z)), ang: 350, ...pasa },
       ],
     };
   };
