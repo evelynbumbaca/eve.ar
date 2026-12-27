@@ -1,0 +1,94 @@
+---
+import T from '../T.astro';
+import { puente as C } from '../../data/cases/puente';
+import { link } from '../../lib/link';
+import { get } from './comun';
+import Ficha from './Ficha.astro';
+import LogoPuente from './LogoPuente.astro';
+import Siguiente from './Siguiente.astro';
+import Barra from './Barra.astro';
+import Entrada from './Entrada.astro';
+interface Props { year: string }
+const { year } = Astro.props;
+const P = 'projects/puente';
+const p = [0, 1, 2, 3].map((n) => get(C, 'p', n)), b = get(C, 'brand');
+const osc = ['#3C5245'];
+const patrones = [['arcos', 'Patrón de arcos superpuestos en crudo sobre hueso'], ['largos', 'Patrón de arcos estirados sobre verde agua'], ['chicos', 'Patrón de símbolos chicos sobre verde bosque']];
+const iconos = [['clases', 'una computadora con una clase'], ['horarios', 'un reloj dentro del arco'], ['tienda', 'una bolsa'], ['yoga', 'una persona en postura de perro boca abajo'], ['ustedes', 'un grupo de personas meditando'], ['nosotras', 'dos personas meditando']];
+---
+<div class="cz cz-puente">
+  <header class="cz-hero">
+    <img class="cz-hv" src={link(`/${P}/degrade.webp`)} alt="" width="1920" height="1300" />
+    <LogoPuente class="pte-hero" label="Símbolo de Puente: arcos que forman un puente y un cuerpo arqueado" />
+    <div class="cz-w"><h1>Puente</h1></div>
+  </header>
+
+  <Ficha c={C} year={year} serv={{ es: 'Identidad de marca', en: 'Brand identity' }} />
+
+  <section class="cz-dec cz-lila" id="s-01">
+    <div class="cz-w">
+      <div><h2 class="rise"><T es="La idea" en="The idea" /></h2><p class="cz-lead rise"><T es={p[0].es} en={p[0].en} /></p></div>
+      <div class="pte-on"><LogoPuente label="Símbolo de Puente en un solo color" /></div>
+    </div>
+  </section>
+  <div class="cz-franjas pte-ideas">
+    <div class="cz-franja" style="background:#95bca9">
+      <svg class="pte-i" viewBox="0 0 120 92" aria-hidden="true" fill="none" stroke="#3c5245" stroke-width="12" stroke-linecap="round"><path d="M8 40a74 74 0 0 1 104 0M26 58a48.5 48.5 0 0 1 68 0M44 75a23 23 0 0 1 32 0" /></svg>
+      <div><h3><T es="Señal de wifi" en="Wifi signal" /></h3><p><T es="Conexión y expansión." en="Connection and expansion." /></p></div>
+    </div>
+    <div class="cz-franja" style="background:#dbd9cd">
+      <svg class="pte-i" viewBox="0 0 120 92" aria-hidden="true" fill="none" stroke-width="8" stroke-linecap="round"><path stroke="#3c5245" d="M6 86V60a54 54 0 0 1 108 0v26" /><path stroke="#bb97b1" d="M16 86V60a44 44 0 0 1 88 0v26" /><path stroke="#9d9777" d="M26 86V60a34 34 0 0 1 68 0v26" /><path stroke="#95bca9" d="M36 86V60a24 24 0 0 1 48 0v26" /></svg>
+      <div><h3><T es="Arcoíris" en="Rainbow" /></h3><p><T es="Conexión entre lo espiritual y lo terrenal." en="Connection between the spiritual and the earthly." /></p></div>
+    </div>
+    <div class="cz-franja" style="background:#3c5245;color:#dbd9cd">
+      <LogoPuente class="pte-i pte-p" solo={['b', 'c', 'e']} label="El cuerpo arqueado dentro del símbolo" />
+      <div><h3>Urdhva Dhanurasana</h3><p><T es="Arquitectura, sostén y bienestar." en="Architecture, support and well-being." /></p></div>
+    </div>
+  </div>
+
+  <img class="cz-sangre" src={link(`/${P}/puente-silla.jpg`)} alt="Práctica de yoga Iyengar: el cuerpo arqueado sobre una silla, en una sala de madera con sogas en la pared" width="2400" height="1600" loading="lazy" decoding="async" />
+
+  <section class="cz-s" id="s-02">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Identidad" en="Identity" /></h2><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div>
+      <div class="cz-ident">
+        <div class="cz-tab">
+          <div class="cz-pieza t7" style="background:#dbd9cd"><img class="pte-v" src={link(`/${P}/logo.svg`)} alt="Logo de Puente a color" width="379" height="391" loading="lazy" decoding="async" /></div>
+          <div class="cz-pieza t5" style={`background:url(${link(`/${P}/degrade.webp`)}) center / cover`}><LogoPuente class="pte-m" label="Símbolo de Puente en hueso sobre el degradé" /></div>
+          <div class="cz-pieza t4" style="background:#95bca9"><LogoPuente class="pte-m" color="#3c5245" label="Símbolo de Puente en verde bosque sobre verde agua" /></div>
+          <div class="cz-pieza t8" style="background:#3c5245"><LogoPuente class="pte-h" horiz color="#95bca9" texto="#dbd9cd" label="Logo horizontal de Puente, Yoga Iyengar online" /></div>
+        </div>
+        <div class="cz-pal">{b.swatches.map((s, i) => <div class="cz-col" style={`background:${s.hex};color:${osc.includes(s.hex) ? '#fff' : '#16150f'};flex:${[3, 2, 2, 3, 2][i]}`}><b><T es={s.name.es} en={s.name.en} /></b><span>{s.hex}</span></div>)}</div>
+        <div class="cz-tipo pte-tipo">
+          <div><img src={link(`/${P}/letra.svg`)} alt="A Day Without Sun, en mayúsculas" width="742" height="80" loading="lazy" decoding="async" /><p><T es="Títulos y destacados" en="Headlines and highlights" /></p></div>
+          <div><b class="cz-letra">Pompiere</b><p><T es="Subtítulos y textos" en="Subheads and body text" /></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cz-s pte-pat" id="s-03">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Patrones" en="Patterns" /></h2><p class="cz-lead rise"><T es={p[2].es} en={p[2].en} /></p></div></div>
+  </section>
+  <div class="cz-franjas cz-pats pte-pats">
+    {patrones.map(([f, alt]) => <div class={`cz-franja pte-${f}`} role="img" aria-label={alt}><i style={`background-image:url(${link(`/${P}/pat-${f}.webp`)})`}></i></div>)}
+  </div>
+
+  <section class="cz-s" id="s-04">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="Aplicaciones" en="Applications" /></h2><p class="cz-lead rise"><T es={p[3].es} en={p[3].en} /></p></div>
+      <div class="cz-tab">
+        <div class="cz-pieza t6 pte-ropa"><img src={link(`/${P}/musculosa.webp`)} alt="Musculosa blanca con el logo de Puente en el pecho" width="1007" height="1500" loading="lazy" decoding="async" /></div>
+        <ul class="cz-pieza t6 pte-iconos">{iconos.map(([f, alt]) => <li><img src={link(`/${P}/ico-${f}.svg`)} alt={`Ícono de Puente: ${alt}`} loading="lazy" decoding="async" /></li>)}</ul>
+      </div>
+      <div class="pte-fotos">
+        <img class="cz-pieza" src={link(`/${P}/equipo.jpg`)} alt="Las dos profesoras de Puente sentadas en el mat, con el símbolo de la marca detrás" width="2000" height="1617" loading="lazy" decoding="async" />
+        <img class="cz-pieza" src={link(`/${P}/perro.jpg`)} alt="Postura de perro boca abajo en la sala de práctica" width="1300" height="1950" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <Siguiente id="black-lounge" nombre="Black Lounge Studio" />
+</div>
+<Barra />
+<Entrada />

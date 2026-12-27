@@ -1,0 +1,85 @@
+/* ============================================================
+   Caso: Puente — identidad de marca para yoga Iyengar online (2025).
+   La página se arma en src/components/casos/CasoPuente.astro
+   ============================================================ */
+import type { CaseContent } from './types';
+
+export const puente: CaseContent = {
+  theme: { wine: '#3C5245', coral: '#BB97B1', cream: '#DBD9CD', night: '#24332B' },
+  meta: {
+    context: { es: 'Cliente · Yoga Iyengar online', en: 'Client · Online Iyengar yoga' },
+    role: { es: 'Identidad visual · Patrones · Íconos · Piezas para redes', en: 'Visual identity · Patterns · Icons · Social media pieces' },
+    tools: 'Illustrator',
+  },
+  intro: {
+    es: 'Puente enseña yoga Iyengar online. Su identidad parte de un arco que une dos lados: el cuerpo y la pantalla, lo espiritual y lo terrenal.',
+    en: 'Puente teaches Iyengar yoga online. Its identity starts from an arch that joins two sides: the body and the screen, the spiritual and the earthly.',
+  },
+  blocks: [
+    {
+      t: 'os',
+      items: [
+        {
+          label: { es: 'Punto de partida', en: 'Starting point' },
+          es: 'Una práctica que nace en la sala, con sogas, sillas y madera, y que también llega a cada casa a través de una pantalla.',
+          en: 'A practice born in the studio, with ropes, chairs and wood, that also reaches every home through a screen.',
+        },
+        {
+          label: { es: 'Objetivo', en: 'Objective' },
+          es: 'Una marca cálida y serena que hable de yoga y de conexión, y que se reconozca hasta en el tamaño de una foto de perfil.',
+          en: 'A warm, calm brand that speaks of yoga and connection, and is recognizable even at profile-picture size.',
+        },
+        {
+          label: { es: 'Solución', en: 'Solution' },
+          es: 'Un símbolo de arcos que reúne tres ideas en un solo trazo, con una paleta natural, patrones e íconos dibujados con la misma línea.',
+          en: 'A symbol made of arches that brings three ideas together in a single stroke, with a natural palette, patterns and icons drawn with the same line.',
+        },
+      ],
+    },
+    { t: 'h', n: '01', es: 'La idea', en: 'The idea' },
+    {
+      t: 'p',
+      es: 'El símbolo reúne la señal de wifi, el arcoíris y Urdhva Dhanurasana, la postura del arco hacia arriba.',
+      en: 'The symbol brings together the wifi signal, the rainbow and Urdhva Dhanurasana, the upward bow pose.',
+    },
+    { t: 'h', n: '02', es: 'Identidad', en: 'Identity' },
+    {
+      t: 'p',
+      es: 'Verdes, lila y tonos tierra para una marca serena. El símbolo funciona a color, en un solo tono y sobre el degradé, con el nombre o sin él.',
+      en: 'Greens, lilac and earthy tones for a calm brand. The symbol works in full color, in a single tone and over the gradient, with or without the name.',
+    },
+    { t: 'h', n: '03', es: 'Patrones', en: 'Patterns' },
+    {
+      t: 'p',
+      es: 'Los arcos del símbolo se repiten, se estiran y se achican para vestir historias, fondos y piezas impresas.',
+      en: 'The arches of the symbol repeat, stretch and shrink to dress stories, backgrounds and printed pieces.',
+    },
+    { t: 'h', n: '04', es: 'Aplicaciones', en: 'Applications' },
+    {
+      t: 'p',
+      es: 'Seis íconos con el mismo trazo ordenan las historias destacadas de Instagram, y el símbolo pasa de la pantalla a la ropa de práctica.',
+      en: 'Six icons with the same stroke organize the Instagram highlights, and the symbol moves from the screen to the practice clothes.',
+    },
+    {
+      t: 'brand',
+      es: 'Color y tipografía',
+      en: 'Color and typography',
+      logo: 'projects/puente/letra.svg',
+      icon: 'projects/puente/letra.svg',
+      swatches: [
+        { name: { es: 'Verde bosque', en: 'Forest green' }, tone: 'wine', hex: '#3C5245' },
+        { name: { es: 'Verde agua', en: 'Sea green' }, tone: 'sage', hex: '#95BCA9' },
+        { name: { es: 'Lila', en: 'Lilac' }, tone: 'coral', hex: '#BB97B1' },
+        { name: { es: 'Hueso', en: 'Bone' }, tone: 'cream', hex: '#DBD9CD' },
+        { name: { es: 'Crudo', en: 'Ecru' }, tone: 'lime', hex: '#9D9777' },
+      ],
+      labels: {
+        logo: { es: 'Logo', en: 'Logo' },
+        icon: { es: 'Símbolo', en: 'Symbol' },
+        palette: { es: 'Paleta', en: 'Palette' },
+        type: { es: 'Tipografía', en: 'Typography' },
+      },
+      font: { name: 'Pompiere', specs: [] },
+    },
+  ],
+};
