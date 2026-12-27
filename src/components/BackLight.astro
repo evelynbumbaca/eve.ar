@@ -4,6 +4,7 @@
    Se apaga despacio al llegar a un botón, una foto o una zona de cajas (OFF):
    ahí responde la propia pieza (ver HoverMotion). Nunca dibuja halos.
    En los packs sigue prendida y pasa POR DEBAJO: las cajas y la píldora son opacas.
+   Mientras corre la intro de la portada espera apagada; cuando termina, sale del punto y va hasta el mouse.
    En táctil o con "reducir movimiento" no existe.
    ============================================================ */
 ---
@@ -26,9 +27,9 @@
     const POWER = 0.5;
     const OFF = '[data-btn], a.card, .grid, .shop-grid, .portrait, .fcta, '
       + '.case :is(.frame, .k-gal-grid, .dk-card, .k-pe, .k-stat, .k-fbox, .k-facts, .lk-panel, .lk-card, .lk-sc, .lk-b)';
-    let mx = 0, my = 0, x = 0, y = 0, o = 0, vis = false, off = false, raf = 0;
+    let mx = 0, my = 0, x = 0, y = 0, o = 0, vis = false, off = false, raf = 0, espera = document.documentElement.classList.contains('arranque');
     const frame = () => {
-      const to = vis && !off ? POWER : 0, half = ball.offsetWidth / 2;
+      const to = vis && !off && !espera ? POWER : 0, half = ball.offsetWidth / 2;
       x += (mx - x) * 0.18; y += (my - y) * 0.18; o += (to - o) * (to ? 0.06 : 0.14);
       const still = Math.abs(mx - x) < 0.3 && Math.abs(my - y) < 0.3 && Math.abs(to - o) < 0.004;
       if (still) o = to;
@@ -37,6 +38,8 @@
       raf = still ? 0 : requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('eve:luz', (e) => { espera = false; [x, y] = (e as CustomEvent<number[]>).detail; o = 0; if (vis) kick(); }, { once: true });
+    if (espera) setTimeout(() => { espera = false; if (vis) kick(); }, 9000);
     addEventListener('pointermove', (e) => {
       mx = e.clientX; my = e.clientY;
       if (!vis) { vis = true; if (o < 0.01) { x = mx; y = my; } }

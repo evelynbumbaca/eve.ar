@@ -18,6 +18,8 @@ const SHOW_REVIEWS = false;
       // logo del inicio animado (cualquier puntero); estiramiento de letras = puntero fino
       if (!_r) document.documentElement.classList.add('morph-on');
       if (_f && !_r) document.documentElement.classList.add('home-fx');
+      // la intro del punto de luz se ve una vez por visita, y solo si se entra por arriba
+      if (!_r && window.ResizeObserver && !location.hash && !sessionStorage.getItem('eve-arranque')) { document.documentElement.classList.add('arranque'); setTimeout(function () { if (!window.__arranco) document.documentElement.classList.remove('arranque'); }, 3500); }
     } catch (e) {}
   </script>
 

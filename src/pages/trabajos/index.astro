@@ -90,4 +90,7 @@ import { projects, filters } from '../../data/site';
       });
     });
   });
+  // desde la portada se puede llegar con una disciplina ya elegida: /trabajos/?ver=motion
+  const ver = new URLSearchParams(location.search).get('ver');
+  if (ver) chips.find((c) => c.dataset.filter === ver)?.click();
 </script>
