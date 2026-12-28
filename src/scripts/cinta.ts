@@ -24,7 +24,7 @@ const BLANCO = [[0, 226, 223, 214], [0.45, 250, 243, 236], [1, 255, 220, 201]], 
 
 export function cinta(lienzo: HTMLCanvasElement) {
   const g = lienzo.getContext('2d')!;
-  let W = 0, dpr = 1, h = 110, em = 80, arriba = 0, n = 0, ciclo = 1, marcha = 100, corre = NaN, prisa = 0, ritmo = 1, foco = -1;
+  let W = 0, dpr = 1, h = 110, em = 80, arriba = 0, medio = 0, n = 0, ciclo = 1, marcha = 100, corre = NaN, prisa = 0, ritmo = 1, foco = -1;
   let X = new Float32Array(0), Y = X, TX = X, TY = X;          // el riel, en las medidas de la portada: lugar y dirección de cada punto
   const brillo = PAL.map(() => 1), prende = PAL.map(() => 1);
 
@@ -62,14 +62,15 @@ export function cinta(lienzo: HTMLCanvasElement) {
   return {
     get alto() { return h; },
     get arriba() { return arriba; },
+    get medio() { return medio; },                              // la altura del medio de la franja, sin la curva
     /* mide todo según la pantalla y dice cuánto lugar ocupa. `piso`: hasta dónde baja, medido desde abajo.
        `techo`: el alto que le dejan los proyectos; si no alcanza, es más chata y más finita.
        `falta`: los segundos de entrada que van a correr antes de que se vea entera */
     mide(ancho: number, altura: number, piso: number, falta = 0, techo = 1e4) {
       W = ancho; const pie = ancho < altura; dpr = Math.min(pie ? 3 : 2, devicePixelRatio || 1);
       h = Math.min(pie ? Math.min(ancho * 0.19, altura * 0.092, 120) : Math.min(ancho * 0.082, altura * 0.135, 156), Math.max(42, techo * 0.66)); em = h * 0.735;
-      const la = pie ? ancho * 1.5 : ancho * 1.18; let A = Math.min(ancho * (pie ? 0.05 : 0.0235), Math.max(0, techo - h) / 2); const alto = h + 2 * A;
-      const aire = Math.ceil(h * 0.7); arriba = Math.round(altura - piso - alto - aire); const caja = altura - arriba, y0 = altura - piso - alto / 2;
+      const la = pie ? ancho * 1.62 : ancho * 1.18; let A = Math.min(ancho * (pie ? 0.036 : 0.0235), Math.max(0, techo - h) / 2); const alto = h + 2 * A;
+      const aire = Math.ceil(h * 0.7); arriba = Math.round(altura - piso - alto - aire); const caja = altura - arriba, y0 = medio = altura - piso - alto / 2;
       /* el riel: sube hacia la derecha, como la órbita */
       const y = (x: number) => y0 + A * Math.sin(TAU * (x - ancho * 0.5) / la + Math.PI * 0.92), px: number[] = [], py: number[] = []; let x = -h;
       while (x < ancho + h) { px.push(x); py.push(y(x)); const m = (y(x + 0.5) - y(x - 0.5)); x += DS / Math.hypot(1, m); }

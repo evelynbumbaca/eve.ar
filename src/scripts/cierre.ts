@@ -69,6 +69,8 @@ export function cierre(raiz: HTMLElement) {
     g.save(); g.setTransform(dpr * s, 0, 0, dpr * s, dpr * ox, dpr * oy); V.pinta(g, u, tramo(P, A.v[1] - 0.02, A.v[1] + 0.12), 1 - tramo(P, A.v[1], A.vuelve[1])); g.restore();
     /* sobre la tinta es luz; sobre el papel, un tinte que se escapa */
     const R = mez(rl * mez(2, 1, j), rl * 2.2, suave(e)); g.globalCompositeOperation = 'source-atop'; luz(g, p, R * mez(0.5, 1, suave(e)), j * mez(0.8, 1, e)); g.globalCompositeOperation = 'destination-over'; luzPapel(g, p, R * 1.5, j);
+    /* mientras la sección todavía está subiendo, se apaga hacia su borde de arriba: así no se ve cortada */
+    const b0 = 1 - tramo(P, 0.8, 1); if (b0 > 0) { const d = g.createLinearGradient(0, 0, 0, H * 0.24); for (let i = 0; i <= 8; i++) d.addColorStop(i / 8, `rgba(0,0,0,${(b0 * (1 - suave(i / 8))).toFixed(3)})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = d; g.fillRect(0, 0, W, H * 0.24); }
   };
 
   /* ---------- sola: el cartel se arma ---------- */
@@ -80,7 +82,7 @@ export function cierre(raiz: HTMLElement) {
     /* cada palabra se prende al paso de la luz y se enfría detrás */
     palabras.forEach((w, i) => { const l = ren[Math.min(i, ren.length - 1)], b = l.b - em * 0.35, u = q < l.t0 ? -9 : (((q >= l.t1 ? l.b : (donde(q)[0] - deTitulo([0, 0], 0)[0]) / K) - caja[i].x) / em + 0.1 + 4.6 * tramo(q, l.t1 - 0.04, l.t1 + 0.7)); w.style.setProperty('--x', Math.min(u, (b - caja[i].x) / em + 6).toFixed(3)); });
     /* el botón aparece iluminado, desde su luz */
-    const a = tramo(q, Q.abre[0], Q.abre[1]), lejos = Math.hypot(Math.max(lb[0], bt.w - lb[0]), bt.h) + 90, r = a <= 0 ? 0 : mez(0, lejos, entraSale(a) * 0.5 + a * 0.5), mascara = a >= 1 ? '' : `radial-gradient(circle at ${lb[0].toFixed(1)}px 50%, #000 ${Math.max(0, r - 90).toFixed(1)}px, transparent ${Math.max(0.1, r).toFixed(1)}px)`; boton.style.maskImage = mascara; boton.style.setProperty('-webkit-mask-image', mascara);
+    const a = tramo(q, Q.abre[0], Q.abre[1]), lejos = Math.hypot(bt.w / 2, bt.h) + 90, r = a <= 0 ? 0 : mez(0, lejos, entraSale(a) * 0.5 + a * 0.5), mascara = a >= 1 ? '' : `radial-gradient(circle at 50% 100%, #000 ${Math.max(0, r - 90).toFixed(1)}px, transparent ${Math.max(0.1, r).toFixed(1)}px)`; boton.style.maskImage = mascara; boton.style.setProperty('-webkit-mask-image', mascara);
     /* "eve": la luz la cruza de derecha a izquierda y la deja encendida */
     const xl = q < Q.dobla ? 200 : q >= Q.cruza ? -40 - 60 * tramo(q, Q.cruza, Q.cruza + 0.35) : (x - ev.x) / esc, RO = 150; gOnda.setAttribute('cx', (xl + RO).toFixed(2)); gOnda.setAttribute('cy', ((y - ev.y) / esc * 0.4 + ALTO * 0.3).toFixed(2)); gOnda.setAttribute('r', (RO + 26).toFixed(2)); onda.style.visibility = q > Q.dobla - 0.25 ? 'visible' : 'hidden';
     const fin = suave(tramo(q, Q.cruza + 0.05, FIN)); brasa.style.opacity = lumbre.style.opacity = fin.toFixed(3);

@@ -26,7 +26,7 @@ export function arranque({ stage, eve, tela, cinta, demora }: Escena) {
   const enLogo = (ux: number, uy: number): Punto => [W / 2 + (ux - LARGO / 2) * caja.w * Z / LARGO, H * 0.5 + (uy - ALTO / 2) * caja.h * Z / ALTO];
   /* ---------- por dónde va la luz: cruza el logo, dobla con lo oscuro y vuelve por la franja ---------- */
   const donde = (q: number): Punto => {
-    const a = enLogo(-34, 33), b = enLogo(LARGO / 2, 22), c = enLogo(158, 27), xe = W * 0.86, ye = cinta.altura(xe), d: Punto = [Math.min(W * 1.02, c[0] + W * 0.03), mez(c[1], ye, 0.6)], xs = -W * 0.16;
+    const a = enLogo(-34, 33), b = enLogo(LARGO / 2, 22), c = enLogo(chico ? 143 : 158, 27), xe = W * 0.86, ye = cinta.altura(xe), d: Punto = [chico ? W * 0.9 : Math.min(W * 1.02, c[0] + W * 0.03), mez(c[1], ye, 0.6)], xs = -W * 0.16;
     const m = T.cruza / 2, vx = (c[0] - a[0]) / T.cruza, ve = -(xe - xs) / (T.sale - T.entra) * 0.82, vy = (ye - c[1]) / (T.entra - T.cruza);
     if (q < m) return [curva(q, 0, m, a[0], b[0], vx * 0.9, vx * 1.08), curva(q, 0, m, a[1], b[1], (b[1] - a[1]) / m * 1.5, 0)];
     if (q < T.cruza) return [curva(q, m, T.cruza, b[0], c[0], vx * 1.08, vx * 0.7), curva(q, m, T.cruza, b[1], c[1], 0, vy * 0.35)];
@@ -46,8 +46,10 @@ export function arranque({ stage, eve, tela, cinta, demora }: Escena) {
     svg.style.transform = t < T.camara[1] ? `translate(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px) scale(${c.z.toFixed(5)})` : '';
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tela.width, tela.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     /* lo oscuro: toda la pantalla, que baja con el borde curvo hasta ser la franja */
-    const e = cae(tramo(t, T.baja[0], T.baja[1])), f = cae(tramo(t, T.piso[0], T.piso[1])), panza = H * 0.13, curvo = (x: number) => 1 - Math.sqrt(Math.max(0, 1 - ((x - W / 2) / (W * 0.525)) ** 2));
-    cinta.contorno(g, (x, y, abajo) => (abajo ? y + (1 - f) * (H * 0.34 + panza) - panza * 0.6 * curvo(x) * Math.sin(Math.PI * f) : y - (1 - e) * (H * 1.02 + panza) + panza * curvo(x) * (1 - e ** 3)));
+    const e = cae(tramo(t, T.baja[0], T.baja[1])), f = cae(tramo(t, T.piso[0], T.piso[1])), panza = H * (chico ? 0.1 : 0.15), curvo = (x: number) => 1 - Math.sqrt(Math.max(0, 1 - ((x - W / 2) / (W * 0.525)) ** 2));
+    /* un arco parejo, igual que el telón; la curva de la franja recién aparece cuando se apoya */
+    const m = cinta.medio, r = cinta.alto / 2, ea = suave(tramo(e, 0.45, 1)), fa = suave(tramo(f, 0.35, 1));
+    cinta.contorno(g, (x, y, abajo) => (abajo ? mez(m + r, y, fa) + (1 - f) * (H * 0.34 + panza) - panza * 0.6 * curvo(x) * Math.sin(Math.PI * f) : mez(m - r, y, ea) - (1 - e) * (H * 1.02 + panza) + panza * curvo(x) * (1 - e ** 3)));
     g.fillStyle = TINTA; g.fill(); g.save(); g.clip();
     /* la luz sobre lo oscuro */
     const s = caja.w * Z / LARGO, enFranja = suave(tramo(t, T.gira, T.entra)), R = mez(chico ? 92 * s : 80 * s, cinta.alto * 3.2, enFranja), fuerza = suave(tramo(t, 0, 0.3)) * (1 - tramo(t, T.sale - 0.06, T.sale));

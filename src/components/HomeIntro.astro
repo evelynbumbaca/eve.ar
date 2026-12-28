@@ -209,7 +209,11 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
   }
   .m-bl { opacity: 0; }
   /* con la cinta puesta, en compu va arriba, a la altura del menú; al bajar pasa a su lugar de siempre, abajo */
-  @media (min-width: 641px) and (min-aspect-ratio: 1/1) { .m-rol { bottom: auto; top: calc(clamp(16px, 2.4vw, 28px) + 9px); translate: 0 -50%; line-height: 1; } }
+  @media (min-width: 641px) and (min-aspect-ratio: 1/1) {
+    .m-rol { bottom: auto; top: calc(clamp(16px, 2.4vw, 28px) + 9px); translate: 0 -50%; line-height: 1; }
+    /* sin animación, el logo chico del menú se ve desde el principio: el texto va a su lado */
+    :global(html:not(.morph-on)) .m-rol { left: calc(var(--pad) + 68px); }
+  }
   @media (prefers-reduced-motion: no-preference) {
       @keyframes cue { 0%, 100% { transform: scaleY(0.35); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
   }

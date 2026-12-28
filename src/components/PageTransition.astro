@@ -1,5 +1,6 @@
 ---
 /* Transición entre páginas: un panel oscuro sube y tapa la página, se navega, y en la página nueva el panel sigue subiendo y se va.
+   En el borde curvo lleva la luz: adelante cuando tapa y atrás cuando se va.
    Sin librerías. Se apaga con "reducir movimiento". El flag 'pt' en sessionStorage avisa a la página nueva que llega tapada. */
 ---
 
@@ -18,6 +19,15 @@
   .pt.cover, .pt.lift, html.pt-in .pt { visibility: visible; }
   .pt.cover { transform: translateY(-10vh); pointer-events: auto; }
   .pt.lift { transform: translateY(-125vh); transition-duration: 0.5s; }
+  .pt::before, .pt::after {
+    content: ''; position: absolute; left: 50%; width: min(130vw, 150vh); height: 62vh; translate: -50% -50%; opacity: 0;
+    background: radial-gradient(closest-side, rgba(240, 112, 70, 0.86), rgba(234, 98, 56, 0.7) 12%, rgba(226, 85, 45, 0.47) 27%, rgba(226, 85, 45, 0.27) 44%, rgba(226, 85, 45, 0.11) 63%, rgba(226, 85, 45, 0.03) 82%, transparent);
+  }
+  .pt::before { top: 5vh; }
+  .pt::after { top: calc(100% - 5vh); }
+  .pt.cover::before { animation: pt-luz 0.42s linear both; }
+  .pt.lift::after { animation: pt-luz 0.5s linear reverse both; }
+  @keyframes pt-luz { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
   /* la página nueva nace tapada (sin animar) hasta que el script la destapa */
   html.pt-in .pt { transform: translateY(-10vh); transition: none; }
   @media (prefers-reduced-motion: reduce) { .pt { display: none; } }
