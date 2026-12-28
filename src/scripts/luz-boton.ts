@@ -1,4 +1,4 @@
-/* La luz de los botones: el puntito que va después del texto (lo dibuja HoverMotion con ::after).
+/* La luz de los botones: la que va después del texto (la dibuja HoverMotion con ::after).
    Devuelve dónde está su centro, medido desde la esquina de arriba a la izquierda del botón. */
 export const luzDe = (b: HTMLElement): [number, number] => {
   const R = document.createRange(); R.selectNodeContents(b);

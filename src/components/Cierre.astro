@@ -1,10 +1,10 @@
 ---
 /* ============================================================
    Cierre — el final de la portada (#contacto).
-   1. Al bajar, el punto de luz de la portada vuelve y escribe la "v" del logo.
-   2. Se mete en la bolita de la v y nos lleva adentro: queda todo negro.
-   3. En lo oscuro prende "Trabajemos juntos", se queda de punto final, abre
-      el botón y cae en la v: se enciende el logo entero.
+   1. Al bajar, la luz de la portada vuelve y va mostrando la "v" del logo.
+   2. Se mete en la bolita de la v y nos lleva adentro: queda todo oscuro.
+   3. En lo oscuro cruza "Trabajemos juntos", dobla hasta el botón, vuelve
+      cruzando el logo entero y se queda encendida en la v.
    4. El formulario pasa por encima como una hoja, y abajo de todo vuelve el cartel.
    La parte 1 y 2 la maneja el scroll; la 3 corre sola (si se baja rápido, se apura).
    El movimiento está en scripts/cierre.ts. Sin JavaScript o con "reducir movimiento"
@@ -21,32 +21,30 @@ import LogoEve from './LogoEve.astro';
   <div class="ci-fijo" data-ci-fijo>
     <div class="ci-cartel" data-ci-cartel>
       <div class="ci-cab">
-        <h2 class="ci-t" data-ci-t><T class="ci-p" es="Trabajemos" en="Let's work" /> <span class="ci-fin-t"><T class="ci-p" es="juntos" en="together" /><i class="ci-punto" data-ci-punto></i></span></h2>
+        <h2 class="ci-t" data-ci-t><T class="ci-p" es="Trabajemos" en="Let's work" /> <T class="ci-p" es="juntos" en="together" /></h2>
         <a class="ci-btn" href={link('/contacto/')} data-form data-btn data-ci-btn><T es="Contame tu proyecto" en="Tell me about your project" /></a>
       </div>
       <div class="ci-marco">
         <div class="ci-eve" data-ci-eve aria-hidden="true">
-          <i class="ci-brasa"></i>
+          <i class="ci-brasa" data-ci-brasa></i>
           <LogoEve class="ci-logo" />
-          <svg class="ci-prende" viewBox="0 0 141.732 51.6241" data-ci-prende>
+          <LogoEve class="ci-onda" />
+          <LogoEve class="ci-lumbre" />
+          <svg width="0" height="0">
             <defs>
-              <radialGradient id="ci-g" gradientUnits="userSpaceOnUse" cx="54" cy="15" r="1">
-                <stop offset="0.66" stop-color="#faf9f5" /><stop offset="0.8" stop-color="#f3b9a2" /><stop offset="0.9" stop-color="#e2552d" /><stop offset="1" stop-color="#e2552d" stop-opacity="0" />
+              <radialGradient id="ci-g" gradientUnits="userSpaceOnUse" cx="54" cy="15" r="176">
+                <stop offset="0.6" stop-color="#faf9f5" /><stop offset="0.7" stop-color="#fbd5c3" /><stop offset="0.785" stop-color="#f2875d" /><stop offset="0.85" stop-color="#ffcdb5" /><stop offset="0.895" stop-color="#ee6a40" stop-opacity="0.72" /><stop offset="0.945" stop-color="#e2552d" stop-opacity="0.22" /><stop offset="1" stop-color="#e2552d" stop-opacity="0" />
               </radialGradient>
-              <radialGradient id="ci-f" gradientUnits="userSpaceOnUse" cx="54" cy="15" r="30">
-                <stop offset="0" stop-color="#e2552d" stop-opacity="0.85" /><stop offset="0.4" stop-color="#e2552d" stop-opacity="0.32" /><stop offset="1" stop-color="#e2552d" stop-opacity="0" />
+              <radialGradient id="ci-l" gradientUnits="userSpaceOnUse" cx="54" cy="15.05" r="58">
+                <stop offset="0" stop-color="#fff0e6" /><stop offset="0.035" stop-color="#ffdcc9" /><stop offset="0.075" stop-color="#fcae88" /><stop offset="0.13" stop-color="#ef7a4e" stop-opacity="0.96" /><stop offset="0.21" stop-color="#e65f36" stop-opacity="0.78" /><stop offset="0.34" stop-color="#e2552d" stop-opacity="0.42" /><stop offset="0.54" stop-color="#e2552d" stop-opacity="0.15" /><stop offset="0.78" stop-color="#e2552d" stop-opacity="0.035" /><stop offset="1" stop-color="#e2552d" stop-opacity="0" />
               </radialGradient>
             </defs>
-            <path fill="url(#ci-f)" data-ci-foco /><path fill="url(#ci-g)" data-ci-onda />
           </svg>
-          <i class="ci-bola" data-ci-bola></i>
         </div>
       </div>
       <FootDatos cartel />
     </div>
     <canvas class="ci-tela" data-ci-tela aria-hidden="true"></canvas>
-    <i class="ci-halo" data-ci-halo aria-hidden="true"></i>
-    <i class="ci-luz" data-ci-luz aria-hidden="true"></i>
   </div>
   <div class="ci-tramo" aria-hidden="true"></div>
 
@@ -76,7 +74,7 @@ import LogoEve from './LogoEve.astro';
 
   /* ---------- el cartel ---------- */
   .ci-cartel {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
+    position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column;
     padding: clamp(58px, 9.4svh, 96px) var(--pad) clamp(10px, 1.8svh, 20px);
   }
   .ci-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; }
@@ -84,8 +82,6 @@ import LogoEve from './LogoEve.astro';
     margin: 0; font-family: var(--sans); font-weight: 300; font-size: min(var(--fs-h1), 11.6svh); line-height: 1.12;
     letter-spacing: -0.035em; white-space: nowrap; color: var(--paper); transform-origin: 0 0;
   }
-  .ci-fin-t { white-space: nowrap; }
-  .ci-punto { display: inline-block; width: 0.135em; height: 0.135em; margin-left: 0.055em; border-radius: 50%; background: var(--orange); }
   .ci-btn {
     flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: clamp(48px, 4.4vw, 66px); padding: 0 clamp(26px, 2.5vw, 38px); border-radius: 99px;
     background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 500; font-size: clamp(1rem, 1.25vw, 1.25rem); letter-spacing: -0.005em; white-space: nowrap;
@@ -94,17 +90,18 @@ import LogoEve from './LogoEve.astro';
   /* el logo entero, lo más grande que entre */
   .ci-marco { flex: 1; min-height: 0; margin-block: clamp(10px, 2.4svh, 30px) clamp(8px, 2svh, 24px); container-type: size; display: grid; align-items: end; }
   .ci-eve { position: relative; width: 100%; width: min(100cqw, 100cqh * 2.7455); aspect-ratio: 141.732 / 51.6241; }
-  .ci-eve :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .ci-prende { display: none !important; }
-  /* la bolita de la v, encendida */
-  .ci-bola { position: absolute; left: 38.1%; top: 29.15%; width: 5.9%; aspect-ratio: 1; border-radius: 50%; background: var(--orange); translate: -50% -50%; }
+  .ci-eve :global(svg[viewBox]) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* la luz se quedó en la v: ilumina las letras (lumbre) y lo oscuro de atrás (brasa) */
+  .ci-eve :global(.ci-lumbre path) { fill: url(#ci-l); }
+  .ci-eve :global(.ci-onda) { display: none; }
+  .ci-eve :global(.ci-onda path) { fill: url(#ci-g); }
   .ci-brasa {
-    position: absolute; left: 38.1%; top: 29.15%; width: 62%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(226, 85, 45, 0.62), rgba(226, 85, 45, 0.24) 34%, rgba(226, 85, 45, 0.07) 66%, transparent);
+    position: absolute; left: 38.1%; top: 29.15%; width: 68%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(236, 100, 58, 0.72), rgba(226, 85, 45, 0.5) 12%, rgba(226, 85, 45, 0.3) 26%, rgba(214, 76, 38, 0.15) 44%, rgba(200, 66, 32, 0.055) 68%, rgba(190, 60, 28, 0.015) 86%, transparent);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .ci-brasa { animation: ci-respira 4.6s ease-in-out infinite; }
-    @keyframes ci-respira { 50% { opacity: 0.66; scale: 0.93; } }
+    .ci-brasa { animation: ci-respira 5.2s ease-in-out infinite; }
+    @keyframes ci-respira { 50% { scale: 0.9; } }
   }
 
   /* celu y pantallas angostas: título en dos renglones y botón de todo el ancho */
@@ -112,18 +109,15 @@ import LogoEve from './LogoEve.astro';
     .ci-cartel { padding-top: clamp(64px, 11svh, 104px); }
     .ci-cab { flex-direction: column; align-items: stretch; gap: clamp(18px, 3.2svh, 30px); }
     .ci-t { font-size: min(18.6vw, 13svh); line-height: 0.98; letter-spacing: -0.045em; }
-    .ci-t > :global(.ci-p) { display: block; width: max-content; }
+    .ci-t { display: flex; flex-direction: column; align-items: flex-start; }
+    .ci-t > :global(.ci-p) { width: max-content; }
     .ci-btn { min-height: 56px; }
   }
   @media (max-aspect-ratio: 1/1) and (min-width: 700px) { .ci-btn { align-self: flex-start; padding-inline: 38px; } }
 
   /* ---------- mientras corre la escena ---------- */
-  .ci-tela { position: absolute; left: 0; top: 0; width: 100%; height: 100lvh; pointer-events: none; display: none; }
-  .ci-luz, .ci-halo { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; }
-  .ci-luz { --r: 10px; z-index: 3; }
-  .ci-luz::before { content: ''; position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; background: var(--orange); transform: var(--f, none); }
-  .ci-halo { --h: 90px; z-index: 2; }
-  .ci-halo::before { content: ''; position: absolute; left: calc(var(--h) * -1); top: calc(var(--h) * -1); width: calc(var(--h) * 2); height: calc(var(--h) * 2); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--orange) 50%, transparent), color-mix(in srgb, var(--orange) 18%, transparent) 40%, transparent); }
+  /* la luz pasa por detrás del cartel */
+  .ci-tela { position: absolute; left: 0; top: 0; z-index: 0; width: 100%; height: 100lvh; pointer-events: none; display: none; }
 
   .ci-fijo.viva .ci-tela { display: block; }
   .ci-fijo.viva:not(.negro)::before { display: none; }
@@ -132,10 +126,10 @@ import LogoEve from './LogoEve.astro';
   /* el cartel armándose */
   .ci-fijo.arma :global(.ci-p) {
     --x: -9; margin: -0.2em -0.1em; padding: 0.2em 0.1em; color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
-    background-image: linear-gradient(90deg, var(--paper) calc((var(--x) - 2.3) * 1em), #f2ab91 calc((var(--x) - 1.2) * 1em), var(--orange) calc((var(--x) - 0.42) * 1em), #ff9a72 calc((var(--x) + 0.02) * 1em), transparent calc((var(--x) + 0.14) * 1em));
+    background-image: linear-gradient(90deg, var(--paper) calc((var(--x) - 2.7) * 1em), #fbd5c3 calc((var(--x) - 1.6) * 1em), #f2875d calc((var(--x) - 0.75) * 1em), #ffcdb5 calc(var(--x) * 1em), rgba(238, 106, 64, 0.7) calc((var(--x) + 0.5) * 1em), rgba(226, 85, 45, 0.2) calc((var(--x) + 1) * 1em), rgba(226, 85, 45, 0) calc((var(--x) + 1.6) * 1em));
   }
-  .ci-fijo.arma :global(.ci-logo), .ci-fijo.arma .ci-bola, .ci-fijo.arma .ci-brasa, .ci-fijo.arma .ci-punto { visibility: hidden; }
-  .ci-fijo.arma .ci-prende { display: block !important; }
+  .ci-fijo.arma :global(.ci-logo) { visibility: hidden; }
+  .ci-fijo.arma :global(.ci-onda) { display: block; }
   .ci-fijo.arma .ci-btn { pointer-events: none; }
 </style>
 

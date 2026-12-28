@@ -1,7 +1,7 @@
 ---
 /* ============================================================
    HoverMotion — respuesta al mouse de TODA la web (solo compu).
-   · Botones [data-btn]: llevan un puntito de luz después del texto. Al apuntarlos, la luz
+   · Botones [data-btn]: llevan una luz difusa después del texto. Al apuntarlos, la luz
      se abre desde ahí y los llena, y se corren unos px hacia el mouse; en el celu, al tocarlos.
      Colores: --fill / --fill-ink (encendido) y --punto (la luz en reposo).
    · Fotos (IMG): se inclinan apenas hacia el cursor; en las tarjetas, la
@@ -19,29 +19,29 @@
     transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), opacity 0.45s var(--ease-out),
       transform 0.55s var(--ease-out), translate 0.5s cubic-bezier(0.34, 1.5, 0.5, 1), scale 0.3s var(--ease-out);
   }
-  /* el puntito de luz */
+  /* la luz: sin redondel, se va apagando pareja desde el medio */
   [data-btn]::after {
-    content: ''; flex: none; width: 0.46em; height: 0.46em; margin-left: 0.78em; border-radius: 50%;
-    background: var(--punto, var(--orange)); box-shadow: 0 0 0.95em 0.14em color-mix(in srgb, var(--punto, var(--orange)) 62%, transparent);
-    transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), scale 0.5s cubic-bezier(0.34, 1.9, 0.5, 1);
+    --l: var(--punto, var(--orange)); content: ''; flex: none; width: 1.9em; height: 1.9em; margin: -0.6em -0.62em -0.6em 0.1em; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--l), color-mix(in srgb, var(--l) 74%, transparent) 16%, color-mix(in srgb, var(--l) 44%, transparent) 34%, color-mix(in srgb, var(--l) 19%, transparent) 56%, color-mix(in srgb, var(--l) 5%, transparent) 80%, transparent);
+    transition: scale 0.6s var(--ease-out), opacity 0.4s var(--ease-out);
   }
-  /* la luz abierta: crece desde el puntito, por detrás del texto */
+  /* la luz abierta: crece desde ahí, por detrás del texto, con el borde difuso */
   [data-btn]::before {
     content: ''; position: absolute; z-index: -1; pointer-events: none;
     left: var(--bx, 50%); top: var(--by, 50%); width: var(--bd, 640px); aspect-ratio: 1; border-radius: 50%;
-    background: var(--fill, var(--orange)); transform: translate(-50%, -50%) scale(0);
+    background: radial-gradient(closest-side, var(--fill, var(--orange)) 72%, transparent); transform: translate(-50%, -50%) scale(0);
     transition: transform 0.6s var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     [data-btn][data-btn]:not([disabled]):hover { color: var(--fill-ink, #fff) !important; }
     [data-btn]:not([disabled]):hover { border-color: var(--fill, var(--orange)); }
     [data-btn]:not([disabled]):hover::before { transform: translate(-50%, -50%) scale(1); }
-    [data-btn]:not([disabled]):hover::after { background: var(--punto-on, var(--fill-ink, #fff)); box-shadow: 0 0 0.95em 0.14em color-mix(in srgb, var(--punto-on, var(--fill-ink, #fff)) 55%, transparent); scale: 1.28; }
+    [data-btn]:not([disabled]):hover::after { --l: var(--punto-on, var(--fill-ink, #fff)); scale: 1.3; }
   }
   @media (hover: none) {
     [data-btn][data-btn]:not([disabled]):active { color: var(--fill-ink, #fff) !important; }
     [data-btn]:not([disabled]):active::before { transform: translate(-50%, -50%) scale(1); transition-duration: 0.35s; }
-    [data-btn]:not([disabled]):active::after { background: var(--punto-on, var(--fill-ink, #fff)); }
+    [data-btn]:not([disabled]):active::after { --l: var(--punto-on, var(--fill-ink, #fff)); }
   }
   [data-btn][data-btn]:focus-visible { color: var(--fill-ink, #fff) !important; }
   [data-btn]:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
@@ -63,7 +63,7 @@
     const desde = () => {
       const [x, y] = luzDe(b), w = b.offsetWidth;
       b.style.setProperty('--bx', `${x.toFixed(1)}px`); b.style.setProperty('--by', `${y.toFixed(1)}px`);
-      b.style.setProperty('--bd', `${(Math.hypot(Math.max(x, w - x), y) * 2.08).toFixed(0)}px`);
+      b.style.setProperty('--bd', `${(Math.hypot(Math.max(x, w - x), y) * 2.86).toFixed(0)}px`);
     };
     ['pointerenter', 'pointerdown', 'focus'].forEach((e) => b.addEventListener(e, desde));
   });

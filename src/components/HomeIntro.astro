@@ -65,8 +65,6 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
 
     <canvas class="cinta" data-cinta aria-hidden="true"></canvas>
     <canvas class="tela" data-tela aria-hidden="true"></canvas>
-    <i class="halo" data-halo aria-hidden="true"></i>
-    <i class="luz" data-luz aria-hidden="true"></i>
     <p class="meta m-rol mono" data-intro-role data-es="Diseñadora multimedia y UX/UI" data-en="Multimedia & UX/UI designer">Diseñadora multimedia y UX/UI</p>
     <p class="meta m-bl mono" data-intro-pie aria-hidden="true" data-es="Diseñadora multimedia y UX/UI" data-en="Multimedia & UX/UI designer">Diseñadora multimedia y UX/UI</p>
   </div>
@@ -152,8 +150,6 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
   .card.playing video { opacity: 1; }
   .card img, .card video { display: block; width: 100%; height: 100%; object-fit: cover; transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0) scale(var(--is, 1.08)); will-change: transform; }
   .card::after { content: ''; position: absolute; inset: 0; z-index: 2; background: var(--paper); opacity: var(--dim, 0); pointer-events: none; }
-  .card.naciendo { background: var(--orange); }
-  .card.naciendo::after { background: color-mix(in srgb, var(--orange) calc(var(--bo, 0) * 100%), var(--paper)); z-index: 4; }
   .card:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 
   /* la pieza del frente se mueve: paneo lento sobre la foto (si no tiene loop propio) + grano suave */
@@ -187,8 +183,8 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
   .ccap:not(.on-photo) .ccap-m { margin-top: 0; }
   .ccap i { font: 500 0.8125rem var(--sans); font-style: normal; white-space: nowrap; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 
-  /* ---------- lo que hace: una cinta con ondas, con un punto de luz entre palabra y palabra ----------
-     La cinta se dibuja en el lienzo. La lista es la misma en texto: la usan los lectores de pantalla, el
+  /* ---------- lo que hace: una franja en curva, con una luz entre palabra y palabra ----------
+     La franja se dibuja en el lienzo. La lista es la misma en texto: la usan los lectores de pantalla, el
      teclado y los buscadores, y se ve como una franja derecha si no hay JavaScript. */
   .cinta { position: absolute; left: 0; top: 0; width: 100%; z-index: 510; pointer-events: none; }
   .hago {
@@ -197,13 +193,10 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
   }
   :global(html.con-js) .hago { width: 1px; height: 1px; right: auto; padding: 0; overflow: hidden; clip-path: inset(50%); }
   .stage.apunta { cursor: pointer; }
+  /* la entrada arranca en lo oscuro: así, desde el primer instante */
+  :global(html.arranque) .stage { background: var(--ink); }
   :global(html.arranque) :is(.cinta, .meta, .card, .bn-name-slot) { visibility: hidden; }
   .tela { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 640; pointer-events: none; }
-  .luz, .halo { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; }
-  .luz { --r: 6px; z-index: 1002; }
-  .luz::before { content: ''; position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; background: var(--orange); transform: var(--f, none); }
-  .halo { --h: 50px; z-index: 1000; }
-  .halo::before { content: ''; position: absolute; left: calc(var(--h) * -1); top: calc(var(--h) * -1); width: calc(var(--h) * 2); height: calc(var(--h) * 2); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--orange) 48%, transparent), color-mix(in srgb, var(--orange) 18%, transparent) 40%, transparent); }
 
   /* ---------- meta ---------- */
   .meta {
@@ -281,7 +274,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
 </style>
 
 <script>
-  import { arranque, farol, rebota, DURA } from '../scripts/arranque';
+  import { arranque, DURA } from '../scripts/arranque';
   import { cinta as armaCinta } from '../scripts/cinta';
   const intro = document.querySelector<HTMLElement>('[data-intro]');
   const stage = document.querySelector<HTMLElement>('[data-stage]');
@@ -366,8 +359,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
     let opening = 0;                  // 0 = logo grande · 1 = logo en el menú y frase visible
     let UP = 0, up = 0;               // cuánto sube la escena para dejarle lugar a la cinta; vuelve al centro cuando se va
     const cinta = lienzo ? armaCinta(lienzo) : null;
-    let cintaY = 0;                   // dónde empieza el lienzo de la cinta
-    let luz: ReturnType<typeof arranque> | null = null;      // el punto de luz que abre la portada
+    let luz: ReturnType<typeof arranque> | null = null;      // la luz que abre la portada
     let giro = 1;                                            // la órbita acelera de a poco cuando se mira "motion"
     let foco = '';                                           // la palabra que se está mirando (branding, motion, uxui, editorial)
     const lejos = cards.map(() => 0);                        // cuánto se apaga cada proyecto cuando se mira otra disciplina
@@ -431,8 +423,8 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       }
       const MENU = 56, rolArriba = !!roleEl && roleEl.offsetTop < H * 0.3, piso = Math.max(18, Math.min(34, H * 0.034)) + (rolArriba ? 0 : (roleEl?.offsetHeight ?? 14) + Math.min(24, H * 0.022));
       const lugar = cinta?.mide(W, H, piso, document.documentElement.classList.contains('arranque') ? DURA : 0, H - piso - MENU - sobre - bajo + (rolArriba ? 10 : -14));   // los proyectos pasan por delante: apenas pueden pisar el borde negro, nunca las letras
-      const libre = lugar ? H - lugar.piso - lugar.alto - MENU - sobre - bajo : 0; cintaY = lugar?.arriba ?? 0;
-      UP = lugar ? Math.min(0, Math.round(MENU + libre * 0.58 + sobre - H / 2)) : 0;
+      const libre = lugar ? H - lugar.piso - lugar.alto - MENU - sobre - bajo : 0;
+      UP = lugar ? Math.min(0, Math.round(MENU + libre * 0.54 + sobre - H / 2)) : 0;
       stage.style.setProperty('--sube', UP.toFixed(1) + 'px');
       // el logo se apoya en píxeles enteros: así la intro lo dibuja exactamente donde después lo pinta el navegador
       const dib = eve?.querySelector('svg');
@@ -468,6 +460,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       const front = ch * 0.0425 * behind - H * 0.015;      // la pila se recentra sola
 
       let oi = -1;
+      const cam = luz?.activo ? luz.cam : { z: 1, x: 0, y: 0 };   // en la entrada, todo se aleja junto con el logo
       for (let i = 0; i < N; i++) {
         const r = i - q2;
         let X: number, Y: number, S: number, R: number, O: number, dim: number, cap: number;
@@ -483,19 +476,13 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         }
         // órbita: al juntarse gira un poco más y se acomoda en el centro
         const ob = ring(i, spin + g * 0.3);
-        const x = mix(ob.x - sx * 10, X, g);
-        const y = mix(ob.y + up, Y, g);
+        const x = mix((ob.x - sx * 10) * cam.z + cam.x, X, g);
+        const y = mix(ob.y * cam.z + up + cam.y, Y, g);
         const z = mix(ob.z, 0, g), ry = mix(ob.ry, 0, g);
         const el = cards[i];
-        const na = luz ? luz.nace(i) : 1, ap = lejos[i] * (1 - g);
-        const s = mix(ob.s, S, g) * (na < 1 ? mix(0.05, 1, rebota(clamp01(na / 0.9), 1.3)) : 1), rot = mix(0, R, g), o = (na > 0 ? mix(1, O, g) : 0) * (1 - 0.78 * ap), bl = ob.blur * (1 - g);
-        let ancho = 1;                                         // nace como un punto naranja y se abre hasta ser la tarjeta
-        if (na < 1) {
-          const q = smooth(clamp01((na - 0.08) / 0.55)); ancho = mix(0.75, 1, q);
-          el.classList.add('naciendo'); el.style.borderRadius = `${mix(cw / 2, 4, q).toFixed(1)}px / ${mix(ch / 2, 4, q).toFixed(1)}px`; el.style.setProperty('--bo', (1 - smooth(clamp01((na - 0.12) / 0.42))).toFixed(3));
-        } else if (el.classList.contains('naciendo')) { el.classList.remove('naciendo'); el.style.borderRadius = ''; }
+        const ap = lejos[i] * (1 - g), s = mix(ob.s * cam.z, S, g), rot = mix(0, R, g), o = mix(1, O, g) * (1 - 0.78 * ap), bl = ob.blur * (1 - g);
         const tx = sy * -7 * w * g, ty = sx * 9 * w * g;       // inclinación 3D con el cursor
-        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ry + ty).toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${(s * ancho).toFixed(4)},${s.toFixed(4)})`;
+        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ry + ty).toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
         el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : '';   // las de atrás, un poco desenfocadas
         if (g < 0.15 && ob.c > 0.97) oi = i;
         el.style.setProperty('--ix', (-sx * 22 * w * g + (r < 0 ? -r * 40 * (i % 2 ? 1 : -1) : 0)).toFixed(1) + 'px');
@@ -505,8 +492,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         // en la órbita, la mitad de adelante pasa por delante de "eve" (logo en 500) y la de atrás, por detrás
         el.style.zIndex = String(g < 0.5 ? (ob.c > 0 ? 520 + Math.round(ob.c * 40) : 200 + Math.round(ob.c * 100)) : 700 - Math.round(r * 10));
         el.style.pointerEvents = o < 0.3 ? 'none' : 'auto';
-        const velo = mix((1 - ob.c) / 2 * 0.5, dim, g);
-        el.style.setProperty('--dim', (na < 1 ? Math.max(velo, 1 - smooth(clamp01((na - 0.14) / 0.46))) : velo).toFixed(3));
+        el.style.setProperty('--dim', mix((1 - ob.c) / 2 * 0.5, dim, g).toFixed(3));
         const capRing = clamp01((ob.c - 0.9) / 0.1) * (1 - clamp01(g / 0.3));   // nombre de la que pasa por delante
         el.style.setProperty('--cap', Math.max(capRing, cap * clamp01((g - 0.7) / 0.3)).toFixed(3));
       }
@@ -530,13 +516,13 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
 
     if (reduce) {
       document.documentElement.classList.add('intro-static');
-      const quieta = () => { measure(); render(0, 0, 0, 0, 0); cinta?.paso(0, null, 0, true); cinta?.pinta(); };
+      const quieta = () => { measure(); render(0, 0, 0, 0, 0); cinta?.pinta(); };
       quieta(); addEventListener('resize', quieta, { passive: true });
     } else {
       let mx = 0, my = 0, sx = 0, sy = 0, su = 0, gd = 0, qd = 0, raf = 0, running = false, last = 0;
       let op = 0, px = -1e5, py = -1e5;
       let sv = 0, prevSu = 0, spin = 0, spinSpeed = 1, hovering = false;
-      let apunta = -1, faro: ReturnType<typeof farol> | null = null;
+      let apunta = -1;
       const mira = (j: number) => { foco = j < 0 ? '' : palabras[j]?.dataset.cat ?? ''; cinta?.mira(j); };   // qué palabra se está mirando
       const OPEN_DUR = 0.65;                       // segundos que dura la apertura completa
       const openTarget = (u: number) => (u > 0.4 ? 1 : 0);
@@ -545,7 +531,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       const renderOpen = () => {
         const e = easeOut(clamp01(op / 0.4));      // el logo se contrae y se difumina en su lugar
         if (eve) {
-          if (e < 0.001) { eve.style.opacity = ''; eve.style.transform = ''; eve.style.filter = ''; eve.style.visibility = luz && !luz.logo ? 'hidden' : ''; }
+          if (e < 0.001) { eve.style.opacity = ''; eve.style.transform = ''; eve.style.filter = ''; eve.style.visibility = ''; }
           else {
             // se desvanece más rápido de lo que se difumina, y al terminar se oculta del todo (sin restos borrosos)
             const fade = clamp01(e * 1.8);
@@ -603,15 +589,15 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         const orbitOn = gd < 0.999 && !document.hidden;
         if (orbitOn) spin += dt / LOOP * spinSpeed * (luz?.impulso ?? 1) * giro;
         giro += ((foco === 'motion' ? 7 : 1) - giro) * k(3, dt);
-        if (luz?.activo) { if (u > 0.02) luz.termina(); else luz.paso(Math.min(0.12, paso)); }   // en equipos lentos la intro dura lo mismo
         if (cinta && op < 1) {
           /* la palabra que está bajo el mouse (la cinta se mueve sola, así que se mira en cada cuadro) */
-          const b = px > -9e4 ? stage.getBoundingClientRect() : null, dentro: [number, number] | null = b && !hovering && op < 0.02 && !luz?.activo ? [px - b.left, py - b.top - cintaY] : null, j = dentro ? cinta.en(...dentro) : -1;
+          const b = px > -9e4 ? stage.getBoundingClientRect() : null, j = b && !hovering && op < 0.02 && !luz?.activo ? cinta.en(px - b.left, py - b.top) : -1;
           if (j !== apunta) { apunta = j; stage.classList.toggle('apunta', j >= 0); mira(j); }
-          cinta.paso(dt, dentro, sv, foco !== '');
-          /* al bajar, la misma luz se la lleva: corre de una punta a la otra */
-          const f = clamp01(op / 0.72), cola = f > 0 ? -1.12 + 2.24 * (f * f * (3 - 2 * f)) : -1.12; cinta.pinta(cola <= -1 ? -1 : cola, luz ? luz.cinta : 1);
-          if (faro && !luz?.activo) { const [x, y] = f > 0 && f < 1 ? cinta.punta(cola, -1) : [0, 0]; faro([x, y + cintaY], cinta.radio * 1.15, cinta.radio * 11, f > 0 && f < 1 ? Math.min(1, f * 8, (1 - f) * 8) : 0, 0.2, 0); }
+          cinta.paso(luz?.activo ? paso * luz.apuro : dt, luz?.activo ? 0 : sv, foco !== '');
+          if (luz?.activo) { if (u > 0.02) luz.termina(); else luz.paso(Math.min(0.12, paso)); }   // en equipos lentos la entrada dura lo mismo
+          /* al bajar, la franja sigue de largo y se va por abajo */
+          const f = clamp01(op / 0.6); if (lienzo) lienzo.style.transform = f > 0 ? `translateY(${(f * f * (3 - 2 * f) * (H - cinta.arriba)).toFixed(1)}px)` : '';
+          if (!luz?.activo) cinta.pinta();
         }
         cards.forEach((c, i) => { const t = (foco === 'branding' || foco === 'uxui') && c.dataset.cat !== foco ? 1 : 0; lejos[i] += (t - lejos[i]) * k(8, dt); });
         renderOpen();
@@ -620,7 +606,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         // letras del logo: se estiran cerca del cursor (solo con puntero fino y el logo en reposo)
         let lettersMoving = false;
         if (fine && letters.length) {
-          const active = op < 0.02 && lcx.length === letters.length;
+          const active = op < 0.02 && lcx.length === letters.length && !luz?.activo;
           letters.forEach((l, i) => {
             let tg = 1;
             if (active) tg = 1 + 0.12 * smooth(clamp01(1 - Math.hypot(px - lcx[i], py - lcy[i]) / 300));
@@ -768,24 +754,18 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); running = false; } else kick(); });
       addEventListener('load', () => { measure(); luz?.mide(); measureLetters(); kick(); }, { once: true });
       measure(); su = prevSu = scrollU();
-      /* el punto de luz */
-      const tela = document.querySelector<HTMLCanvasElement>('[data-tela]'), punto = document.querySelector<HTMLElement>('[data-luz]'), halo = document.querySelector<HTMLElement>('[data-halo]'), raiz = document.documentElement;
-      if (punto && halo) faro = farol(punto, halo);
-      if (eve && tela && punto && halo && cinta && raiz.classList.contains('arranque') && su < 0.05) {
-        luz = arranque({
-          stage, eve, tela, luz: punto, halo, n: N, demora: raiz.classList.contains('pt-in') ? 0.5 : 0.12,
-          angulo: (i) => (i / N + spin) * Math.PI * 2,
-          orbita: (th) => { const x = ORB_R * Math.cos(th), zr = ORB_R * Math.sin(th), y = zr * Math.sin(TILT), f = PERSP / (PERSP - zr * Math.cos(TILT)); return [W / 2 + (x * Math.cos(SKEW) - y * Math.sin(SKEW)) * f, H / 2 + up + (x * Math.sin(SKEW) + y * Math.cos(SKEW)) * f, Math.sin(th)]; },
-          cinta: (u) => { const [x, y] = cinta.punta(u); return [x, y + cintaY]; }, cruce: cinta.cruce, radio: () => cinta.radio,
-        });
-        luz.mide(); try { sessionStorage.setItem('eve-arranque', '1'); } catch { /* sin memoria: se vuelve a ver */ }
+      /* la entrada: la luz que muestra el logo y lo oscuro que baja */
+      const tela = document.querySelector<HTMLCanvasElement>('[data-tela]'), raiz = document.documentElement;
+      if (eve && tela && cinta && raiz.classList.contains('arranque') && su < 0.05) {
+        luz = arranque({ stage, eve, tela, cinta, demora: raiz.classList.contains('pt-in') ? 0.4 : 0.05 });
+        try { sessionStorage.setItem('eve-arranque', '1'); } catch { /* sin memoria: se vuelve a ver */ }
         ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => luz?.apura(), { passive: true, once: true }));
       }
       (window as unknown as { __arranco: boolean }).__arranco = true; raiz.classList.remove('arranque');
       /* las palabras de la cinta llevan a Trabajos, ya filtrado */
       stage.addEventListener('click', (e) => {
         if (!cinta || luz?.activo || op > 0.02 || (e.target as Element).closest('a, button')) return;
-        const b = stage.getBoundingClientRect(), j = cinta.en(e.clientX - b.left, e.clientY - b.top - cintaY); if (j >= 0) palabras[j].click();
+        const b = stage.getBoundingClientRect(), j = cinta.en(e.clientX - b.left, e.clientY - b.top); if (j >= 0) palabras[j].click();
       });
       palabras.forEach((p, j) => { p.addEventListener('focus', () => { if (p.matches(':focus-visible')) { if (scrollU() > 0.02) jumpTo(0); cinta?.centra(j); mira(j); kick(); } }); p.addEventListener('blur', () => { mira(-1); kick(); }); });
       op = opening = openTarget(su); gd = gatherTarget(su); qd = cardTarget(su);
