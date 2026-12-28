@@ -3,8 +3,8 @@
    HoverMotion — respuesta al mouse de TODA la web (solo compu).
    · Botones [data-btn]: por abajo asoma una luz difusa. Al apuntarlos, sube con el borde
      curvo (igual que el telón entre páginas) y los llena, y se corren unos px hacia el mouse;
-     en el celu, al tocarlos. Colores: --fill / --fill-ink (encendido), --punto (la luz en
-     reposo) y --punto-on (la luz cuando ya está lleno).
+     en el celu, al tocarlos. Colores: --fill / --fill-ink (encendido), --luz (la luz en
+     reposo) y --luz-on (la luz cuando ya está lleno).
    · Fotos (IMG): se inclinan apenas hacia el cursor; en las tarjetas, la
      imagen de adentro se corre al revés (profundidad).
    · Cajas con texto (BOX): se levantan unos px. Los packs lo hacen por CSS.
@@ -23,7 +23,7 @@
   /* la luz: asoma por el borde de abajo y se va apagando pareja */
   @property --l { syntax: '<color>'; inherits: false; initial-value: transparent; }
   [data-btn]::after {
-    --l: var(--punto, var(--orange)); content: ''; position: absolute; z-index: -1; pointer-events: none;
+    --l: var(--luz, var(--orange)); content: ''; position: absolute; z-index: -1; pointer-events: none;
     left: 50%; top: 100%; width: min(94%, 17em); height: 4.3em; transform: translate(-50%, -50%);
     background: radial-gradient(closest-side, color-mix(in srgb, var(--l) 88%, transparent), color-mix(in srgb, var(--l) 80%, transparent) 14%, color-mix(in srgb, var(--l) 61%, transparent) 30%, color-mix(in srgb, var(--l) 38%, transparent) 46%, color-mix(in srgb, var(--l) 18%, transparent) 64%, color-mix(in srgb, var(--l) 5%, transparent) 82%, transparent);
     transition: --l 0.45s var(--ease-out), scale 0.6s var(--ease-out);
@@ -39,16 +39,16 @@
     [data-btn][data-btn]:not([disabled]):hover { color: var(--fill-ink, #fff) !important; }
     [data-btn]:not([disabled]):hover { border-color: var(--fill, var(--orange)); }
     [data-btn]:not([disabled]):hover::before { transform: translate(-50%, -50%); }
-    [data-btn]:not([disabled]):hover::after { --l: var(--punto-on, #ffc6ae); scale: 1.12; }
+    [data-btn]:not([disabled]):hover::after { --l: var(--luz-on, #ffc6ae); scale: 1.12; }
   }
   @media (hover: none) {
     [data-btn][data-btn]:not([disabled]):active { color: var(--fill-ink, #fff) !important; }
     [data-btn]:not([disabled]):active::before { transform: translate(-50%, -50%); transition-duration: 0.3s; }
-    [data-btn]:not([disabled]):active::after { --l: var(--punto-on, #ffc6ae); }
+    [data-btn]:not([disabled]):active::after { --l: var(--luz-on, #ffc6ae); }
   }
   [data-btn][data-btn]:focus-visible { color: var(--fill-ink, #fff) !important; }
   [data-btn]:focus-visible::before { transform: translate(-50%, -50%); }
-  [data-btn]:focus-visible::after { --l: var(--punto-on, #ffc6ae); }
+  [data-btn]:focus-visible::after { --l: var(--luz-on, #ffc6ae); }
   [data-btn]:not([disabled]):active { scale: 0.97; }
   @media (prefers-reduced-motion: reduce) {
     [data-btn][data-btn], [data-btn]::before, [data-btn]::after { transition: none; }
