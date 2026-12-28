@@ -52,11 +52,23 @@ const pone = (que: () => HTMLCanvasElement) => (g: Lienzo, p: Punto, R: number, 
 };
 export const luzFranja = pone(enFranja);
 
+/* la luz del mouse (BackLight): pintada sobre el color del papel y con el mismo grano, para que no se marquen anillos */
+export function lumbre() {
+  const n = 320, m = n / 2, c = document.createElement('canvas'), g = c.getContext('2d')!; c.width = c.height = n;
+  const im = g.createImageData(n, n), d = im.data;
+  for (let y = 0, i = 0; y < n; y++) for (let x = 0; x < n; x++, i += 4) {
+    const r = Math.min(1, Math.hypot(x + 0.5 - m, y + 0.5 - m) / m), a = 0.92 * baja(r, 0.5, 1.6) * borde(r), T = tono([[0, 255, 205, 172], [0.7, 251, 190, 152]], r);
+    for (let k = 0; k < 3; k++) d[i + k] = mez([250, 249, 245][k], T[k], a) + azar() - 0.5; d[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0); return c;
+}
+
 /* ---------- la página iluminada ----------
    La luz sobre toda la página, calculada en un mapa chico que el navegador agranda: así es pareja aunque se
    mueva rápido y deje estela. Donde no llega, el papel está en penumbra. */
 export interface Foco { x: number; y: number; R: number; f: number }   // dónde, de qué tamaño y con cuánta fuerza
 const CAE = Float32Array.from({ length: 513 }, (_, i) => { const r = Math.sqrt(i / 512); return 0.88 * baja(r, 0.46, 1.5) * borde(r); }), LEJOS = Float32Array.from({ length: 513 }, (_, i) => { const r = Math.sqrt(i / 512); return baja(r, 0.5, 2) * borde(r); });
+const GRANO = Float32Array.from({ length: 8192 }, () => (azar() - 0.5) * 1.7);
 export function pagina(lienzo: HTMLCanvasElement) {
   const g = lienzo.getContext('2d')!; let w = 0, h = 0, c = 6, im: ImageData, A = new Float32Array(0);
   return {
@@ -70,7 +82,7 @@ export function pagina(lienzo: HTMLCanvasElement) {
       }
       for (let j = 0, n = 0, m = 0; j < h; j++) { const dy = ((j + 0.5) * c - l.y) ** 2; for (let i = 0; i < w; i++, n++, m += 4) {
         const a = A[n], q = (((i + 0.5) * c - l.x) ** 2 + dy) * k2, b = noche > 0 ? noche * (1 - (q < 1 ? LEJOS[(q * 512) | 0] : 0)) : 0;
-        const r1 = 250 - 34 * b, g1 = 249 - 46 * b, b1 = 245 - 57 * b; D[m] = r1 + (255 - r1) * a + 0.5; D[m + 1] = g1 + (206 + 18 * a - g1) * a + 0.5; D[m + 2] = b1 + (172 + 26 * a - b1) * a + 0.5; D[m + 3] = 255;
+        const r1 = 250 - 34 * b, g1 = 249 - 46 * b, b1 = 245 - 57 * b; D[m] = r1 + (255 - r1) * a + GRANO[m & 8191]; D[m + 1] = g1 + (206 + 18 * a - g1) * a + GRANO[(m + 1) & 8191]; D[m + 2] = b1 + (172 + 26 * a - b1) * a + GRANO[(m + 2) & 8191]; D[m + 3] = 255;
       } }
       g.putImageData(im, 0, 0);
     },

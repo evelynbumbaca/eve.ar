@@ -212,7 +212,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
     .m-bl, .m-rol { max-width: calc(100vw - var(--pad) * 2); line-height: 1.5; }
   }
   .m-bl { opacity: 0; }
-  .m-rol { bottom: calc(var(--loma, 58px) + clamp(18px, 2.7vh, 26px)); }   /* apoyado arriba de la franja */
+  .m-rol { bottom: calc(var(--loma, 72px) + clamp(14px, 2vh, 20px)); }   /* apoyado arriba de la franja */
   @media (prefers-reduced-motion: no-preference) {
       @keyframes cue { 0%, 100% { transform: scaleY(0.35); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
   }
@@ -426,9 +426,10 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         sobre = Math.max(sobre, m - y); bajo = Math.max(bajo, y + m);
       }
       const lugar = cinta?.mide(W, H, document.documentElement.classList.contains('arranque') ? DURA : 0);
-      stage.style.setProperty('--loma', (lugar?.puntas ?? 0).toFixed(0) + 'px');
+      // el texto de abajo se apoya en la franja: a la altura que ella tiene justo donde el texto termina
+      if (cinta && roleEl) stage.style.setProperty('--loma', (H - cinta.cresta(Math.min(W / 2, roleEl.offsetLeft + roleEl.offsetWidth))).toFixed(0) + 'px');
       // en el celu el texto de abajo ocupa casi todo el ancho: los trabajos pasan por arriba de él
-      const MENU = 56, rol = roleEl && roleEl.offsetWidth > W * 0.45 ? H - roleEl.offsetTop + 10 : 0, piso = lugar ? Math.max(lugar.medio + 12, rol) : 0;
+      const MENU = 56, rol = roleEl && roleEl.offsetWidth > W * 0.45 ? H - roleEl.offsetTop + 10 : 0, piso = lugar ? Math.max(lugar + 12, rol) : 0;
       UP = lugar ? Math.min(0, Math.round(MENU + (H - piso - MENU - sobre - bajo) * 0.5 + sobre - H / 2)) : 0;
       stage.style.setProperty('--sube', UP.toFixed(1) + 'px');
       // el logo se apoya en píxeles enteros: así la intro lo dibuja exactamente donde después lo pinta el navegador

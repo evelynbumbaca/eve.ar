@@ -35,7 +35,7 @@ import LogoEve from './LogoEve.astro';
                 <stop offset="0.6" stop-color="#faf9f5" /><stop offset="0.74" stop-color="#f6e6da" /><stop offset="0.82" stop-color="#fff8f0" /><stop offset="0.88" stop-color="#eed9c8" /><stop offset="0.93" stop-color="#b39b8a" stop-opacity="0.8" /><stop offset="0.97" stop-color="#5c4e43" stop-opacity="0.5" /><stop offset="1" stop-color="#241f1a" stop-opacity="0" />
               </radialGradient>
               <radialGradient id="ci-l" gradientUnits="userSpaceOnUse" cx="54" cy="15.05" r="58">
-                <stop offset="0" stop-color="#fffaf4" /><stop offset="0.07" stop-color="#ffeede" /><stop offset="0.16" stop-color="#fbd9c2" stop-opacity="0.95" /><stop offset="0.3" stop-color="#f6cbb0" stop-opacity="0.72" /><stop offset="0.5" stop-color="#f5cdb5" stop-opacity="0.36" /><stop offset="0.75" stop-color="#f7dccb" stop-opacity="0.1" /><stop offset="1" stop-color="#faf9f5" stop-opacity="0" />
+                <stop offset="0" stop-color="#fffcf8" /><stop offset="0.07" stop-color="#fff3e8" /><stop offset="0.16" stop-color="#fbe5d6" stop-opacity="0.95" /><stop offset="0.3" stop-color="#f8dccb" stop-opacity="0.7" /><stop offset="0.5" stop-color="#f7dfd1" stop-opacity="0.36" /><stop offset="0.75" stop-color="#f8e8de" stop-opacity="0.1" /><stop offset="1" stop-color="#faf9f5" stop-opacity="0" />
               </radialGradient>
             </defs>
           </svg>
@@ -61,7 +61,7 @@ import LogoEve from './LogoEve.astro';
   .cierre { position: relative; overflow: clip; --ra: clamp(26px, 3.2vw, 48px); }
   .ci-fijo { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; color: var(--paper); }
   /* el negro llega hasta el fondo de la pantalla aunque en el celu se esconda la barra del navegador */
-  .ci-fijo::before { content: ''; position: absolute; inset: 0 0 auto; height: 100lvh; background: var(--ink); }
+  .ci-fijo::before { content: ''; position: absolute; inset: -1px 0 auto; height: calc(100lvh + 3px); background: var(--ink); }
   .ci-tramo { height: 100svh; }
   :global(html.morph-on) .ci-tramo { height: 270svh; }
   .ci-abajo { height: 100lvh; }

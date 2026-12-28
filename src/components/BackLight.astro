@@ -14,16 +14,18 @@
 <style>
   .backlight { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; } /* bajo <main> (z:1) */
   .backlight i {
-    position: absolute; left: 0; top: 0; width: 48vmax; aspect-ratio: 1; border-radius: 50%; opacity: 0;
-    background: radial-gradient(closest-side, rgb(255 205 172 / 0.920), rgb(255 203 170 / 0.857) 8%, rgb(254 201 167 / 0.732) 17%, rgb(254 200 165 / 0.581) 25%, rgb(253 198 162 / 0.431) 33%, rgb(253 196 160 / 0.298) 42%, rgb(252 194 158 / 0.190) 50%, rgb(252 192 155 / 0.111) 58%, rgb(251 191 153 / 0.058) 67%, rgb(251 190 152 / 0.026) 75%, rgb(251 190 152 / 0.009) 83%, rgb(251 190 152 / 0.002) 92%, rgb(251 190 152 / 0.000));
+    position: absolute; left: 0; top: 0; width: 48vmax; aspect-ratio: 1; opacity: 0;
     will-change: transform, opacity;
   }
+  .backlight :global(canvas) { display: block; width: 100%; height: 100%; }
   @media (prefers-reduced-motion: reduce) { .backlight { display: none; } }
 </style>
 
 <script>
+  import { lumbre } from '../scripts/luz';
   const ball = document.querySelector<HTMLElement>('[data-backlight]');
   if (ball && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    ball.append(lumbre());
     const POWER = 0.62, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
     const OFF = '[data-btn], a.card, .grid, .shop-grid, .portrait, .fcta, '
       + '.case :is(.frame, .k-gal-grid, .dk-card, .k-pe, .k-stat, .k-fbox, .k-facts, .lk-panel, .lk-card, .lk-sc, .lk-b)';

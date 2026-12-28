@@ -60,7 +60,7 @@ export function cinta(lienzo: HTMLCanvasElement) {
 
   return {
     get arriba() { return arriba; },
-    /* mide todo según la pantalla y dice cuánto ocupa: en el medio y en las puntas. `falta`: los segundos de entrada que van a correr antes de que se quede quieta en su lugar */
+    /* mide todo según la pantalla y dice cuánto ocupa de alto en el medio. `falta`: los segundos de entrada que van a correr antes de que se quede quieta en su lugar */
     mide(ancho: number, altura: number, falta = 0) {
       W = ancho; H = altura; const pie = ancho < altura; dpr = Math.min(pie ? 3 : 2, devicePixelRatio || 1);
       em = Math.min(pie ? tope(ancho * 0.056, 18, 30) : tope(ancho * 0.0185, 18, 36), altura * 0.05); comba = Math.min(ancho * (pie ? 0.03 : 0.0165), altura * 0.05, 32); alto = Math.round(comba + em * 1.92);
@@ -71,7 +71,7 @@ export function cinta(lienzo: HTMLCanvasElement) {
       marcha = tope(ancho * 0.034, 30, 60); ciclo = PAL.reduce((s, p) => s + p.w * em + AIRE * em, 0);
       const caja = H - arriba; lienzo.style.top = arriba + 'px'; lienzo.style.height = caja + 'px'; lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(caja * dpr);
       if (Number.isNaN(corre)) corre = -cruce(AIRE * em * 0.94) - marcha * falta;             // la primera vez, "Branding" arranca a la izquierda
-      return { medio: alto, puntas: alto - comba };
+      return alto;
     },
     /* avanza el tiempo. vel: velocidad del scroll, que la apura; parada: alguien está mirando una palabra */
     paso(dt: number, vel: number, parada: boolean) {
