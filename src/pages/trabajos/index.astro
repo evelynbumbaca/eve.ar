@@ -13,17 +13,22 @@ import { projects, filters } from '../../data/site';
 
       <div class="works-bar">
         <p class="works-legend mono cap"><T k="footer.work" /></p>
-        <div class="filters" role="group" aria-label="Filtros">
-          {filters.map((f, i) => (
-            <button
-              class:list={['chip', { 'is-on': i === 0 }]}
-              data-filter={f.key}
-              data-es={f.label.es}
-              data-en={f.label.en}
-              type="button"
-              aria-pressed={i === 0 ? 'true' : 'false'}
-            >{f.label.es}</button>
-          ))}
+        <div class="filtros">
+          <div class="filters" role="group" aria-label="Filtros">
+            {filters.map((f, i) => (
+              <button
+                class:list={['chip', { 'is-on': i === 0 }]}
+                data-filter={f.key}
+                data-es={f.label.es}
+                data-en={f.label.en}
+                type="button"
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >{f.label.es}</button>
+            ))}
+          </div>
+          <div class="filters capa" data-capa aria-hidden="true">
+            {filters.map((f) => <span class="chip" data-es={f.label.es} data-en={f.label.en}>{f.label.es}</span>)}
+          </div>
         </div>
       </div>
 
@@ -31,6 +36,8 @@ import { projects, filters } from '../../data/site';
         {projects.map((p) => <ProjectCard project={p} />)}
       </div>
     </div>
+    <canvas class="vuelan" data-vuelan aria-hidden="true"></canvas>
+    <p class="visually-hidden" aria-live="polite" data-cuantos></p>
   </article>
 
   <SiteFooter />
@@ -46,22 +53,34 @@ import { projects, filters } from '../../data/site';
     padding-bottom: clamp(18px, 3vh, 30px);
     border-bottom: 1px solid var(--line);
     margin-bottom: clamp(24px, 4vh, 48px);
+    --aire: clamp(12px, 1.15vw, 17px);
   }
   .works-legend { color: var(--ink-45); font-size: 12px; }
-  .filters { display: flex; flex-wrap: wrap; gap: clamp(16px, 2.2vw, 32px); }
+  /* el selector: la palabra elegida va sobre una pastilla negra que se desliza (scripts/selector.ts). Las palabras quedan
+     alineadas con el margen; la pastilla sobresale apenas */
+  .filtros { position: relative; margin-inline: calc(var(--aire) * -1); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0 2px; }
   .chip {
-    font-family: var(--sans);
-    font-size: var(--fs-body);
-    min-height: 44px; padding: 0 4px;
-    color: var(--ink-60);
+    display: inline-flex; align-items: center; font-family: var(--sans); font-size: var(--fs-body); line-height: 1; white-space: nowrap;
+    min-height: 44px; padding: 0 var(--aire); color: var(--ink-60); position: relative;
     transition: color var(--dur-micro) var(--ease-quint);
   }
-  .chip:hover { color: var(--ink); }
+  .chip::before { content: ''; position: absolute; z-index: -1; inset: 3px 0; border-radius: 99px; background: var(--ink-06); scale: 0.7 0.8; opacity: 0; transition: scale 0.35s var(--ease-out), opacity 0.25s var(--ease-out); }
+  .filters:not(.capa) .chip { isolation: isolate; }
+  @media (hover: hover) { .filters:not(.capa) .chip:not(.is-on):hover { color: var(--ink); } .filters:not(.capa) .chip:not(.is-on):hover::before { scale: 1; opacity: 1; } }
   .chip.is-on { color: var(--ink); }
+  .chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-radius: 99px; }
+  .capa { position: absolute; inset: 0; background: var(--ink); pointer-events: none; clip-path: inset(0 100% 0 0); }
+  .capa .chip { color: var(--paper); }
+
+  /* las hojas que se vuelan y se acomodan al elegir */
+  .vuelan { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; display: none; }
+  .grid.cambiando :global(.revfill) { transition: none !important; transform: none !important; }
+  .grid :global(.card-meta.espera) { opacity: 0; transition: opacity 0.14s linear; }
 
   /* ritmo de museo: piezas con aire */
   .grid {
-    display: grid;
+    display: grid; align-content: start;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(44px, 7vh, 96px) clamp(24px, 3.2vw, 56px);
   }
@@ -70,27 +89,28 @@ import { projects, filters } from '../../data/site';
     /* celu: una columna, piezas grandes (coherente con el home) */
     .grid { grid-template-columns: 1fr; gap: 32px; }
   }
-  @media (max-width: 640px) { .filters { row-gap: 0; } }
 </style>
 
 <script>
-  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('.card'));
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const f = chip.dataset.filter;
-      chips.forEach((c) => {
-        const on = c === chip;
-        c.classList.toggle('is-on', on);
-        c.setAttribute('aria-pressed', String(on));
-      });
-      cards.forEach((card) => {
-        const show = f === 'all' || card.dataset.cat === f;
-        card.classList.toggle('is-hidden', !show);
-      });
-    });
-  });
+  import { acomoda, pastilla } from '../../scripts/selector';
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('button.chip'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.grid .card'));
+  const mueve = pastilla(document.querySelector<HTMLElement>('[data-capa]')!, chips), grilla = acomoda(document.querySelector<HTMLElement>('.works-bar')!, document.querySelector<HTMLElement>('.grid')!, cards, document.querySelector<HTMLCanvasElement>('[data-vuelan]')!);
+  const cuantos = document.querySelector<HTMLElement>('[data-cuantos]')!;
+  let actual = 0;
+  const elige = (i: number, anima = true) => {
+    if (i < 0 || (i === actual && anima)) return;
+    const f = chips[i].dataset.filter!, va = (c: HTMLElement) => f === 'all' || c.dataset.cat === f, n = cards.filter(va).length;
+    chips.forEach((c, k) => { c.classList.toggle('is-on', k === i); c.setAttribute('aria-pressed', String(k === i)); });
+    mueve(i, anima); grilla.cambia(va, i > actual ? 1 : -1, anima); actual = i;
+    if (!anima) return;
+    cuantos.textContent = document.documentElement.lang === 'en' ? `${n} projects` : `${n} trabajos`;
+    // queda anotado en la dirección: al volver de un caso, sigue elegido lo mismo
+    history.replaceState(history.state, '', f === 'all' ? location.pathname : `?ver=${f}`);
+  };
+  chips.forEach((chip, i) => chip.addEventListener('click', () => elige(i)));
+  document.querySelector('.filtros')?.addEventListener('pointerenter', () => grilla.prepara(), { once: true });
   // desde la portada se puede llegar con una disciplina ya elegida: /trabajos/?ver=motion
   const ver = new URLSearchParams(location.search).get('ver');
-  if (ver) chips.find((c) => c.dataset.filter === ver)?.click();
+  elige(Math.max(0, chips.findIndex((c) => c.dataset.filter === ver)), false);
 </script>
