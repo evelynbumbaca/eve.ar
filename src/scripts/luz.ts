@@ -1,9 +1,9 @@
 /* ============================================================
-   La luz de la página: un resplandor difuso, sin redondel ni borde (baja pareja desde el centro).
-   Es la misma en la entrada, en la franja y en el final. Se dibuja una sola vez y después se estira y se mueve.
-   · `luz`: para pintar sobre lo oscuro (tibia en el medio, naranja alrededor).
-   · `luzFranja`: las que van entre palabra y palabra: más anchas y parejas, para que no se vea un punto.
-   · `luzPapel`: para pintar sobre el fondo claro (un naranja que se va aclarando).
+   La luz de la página. Hay una sola regla: la luz está en la página, así que LO NEGRO SIEMPRE LA TAPA.
+   · Sobre el papel es un resplandor suave, sin redondel ni borde: es la que sigue al mouse (BackLight). En la
+     entrada, además, saca de la penumbra a toda la página (`pagina`).
+   · Detrás de lo negro no se ve. Solo asoma por las letras, que son como ventanas (`ventana`).
+   · `luzFranja`: las lucecitas que separan las palabras de la franja.
    ============================================================ */
 export type Punto = [number, number];
 type Lienzo = CanvasRenderingContext2D;
@@ -29,7 +29,7 @@ export const tono = (P: number[][], x: number): [number, number, number] => {
 /* ---------- el resplandor ---------- */
 const LADO = 512;
 const azar = (() => { let z = 7; return () => (z = (z * 16807) % 2147483647) / 2147483647; })();
-/* un pelín de grano en la transparencia: sin eso, en lo oscuro se marcan anillos */
+/* un pelín de grano en la transparencia: sin eso se marcan anillos */
 const resplandor = (color: number[][], fuerza: (r: number) => number) => {
   let c: HTMLCanvasElement | null = null;
   return () => {
@@ -43,47 +43,60 @@ const resplandor = (color: number[][], fuerza: (r: number) => number) => {
   };
 };
 const baja = (r: number, s: number, n: number) => Math.exp(-((r / s) ** n)), borde = (r: number) => (1 - r * r) ** 2;
-const enOscuro = resplandor([[0, 255, 178, 140], [0.12, 246, 124, 82], [0.3, 228, 88, 48], [0.6, 206, 70, 35], [1, 180, 56, 26]], (r) => (0.84 * baja(r, 0.27, 1.35) + 0.11 * baja(r, 0.7, 2)) * borde(r));
-const enFranja = resplandor([[0, 252, 154, 112], [0.18, 241, 112, 70], [0.4, 226, 85, 45], [1, 180, 56, 26]], (r) => (0.82 * baja(r, 0.34, 1.6) + 0.08 * baja(r, 0.75, 2)) * borde(r));
-const enPapel = resplandor([[0, 226, 85, 45], [1, 226, 85, 45]], (r) => 0.46 * baja(r, 0.44, 1.5) * borde(r));
+const enFranja = resplandor([[0, 255, 240, 226], [0.2, 247, 212, 190], [0.5, 190, 150, 128], [1, 110, 84, 68]], (r) => (0.9 * baja(r, 0.2, 1.5) + 0.1 * baja(r, 0.55, 1.6)) * borde(r));
 
 const pone = (que: () => HTMLCanvasElement) => (g: Lienzo, p: Punto, R: number, fuerza = 1, estira = 0, ang = 0) => {
   if (fuerza <= 0.002 || R <= 0) return; g.save(); g.globalAlpha *= tope(fuerza); g.translate(p[0], p[1]);
   if (estira) { g.rotate(ang); g.scale(1 + estira, 1 - estira * 0.42); }
   g.drawImage(que(), -R, -R, 2 * R, 2 * R); g.restore();
 };
-export const luz = pone(enOscuro), luzFranja = pone(enFranja), luzPapel = pone(enPapel);
+export const luzFranja = pone(enFranja);
 
-/* grano muy fino para lo oscuro: le da cuerpo a la luz */
-let tramaG: HTMLCanvasElement | null = null;
-export const grano = (g: Lienzo, w: number, h: number, a: number) => {
-  if (!tramaG) { tramaG = document.createElement('canvas'); tramaG.width = tramaG.height = 192; const t = tramaG.getContext('2d')!, im = t.createImageData(192, 192); for (let i = 0; i < im.data.length; i += 4) { im.data[i] = 14; im.data[i + 1] = 13; im.data[i + 2] = 10; im.data[i + 3] = 255 * azar(); } t.putImageData(im, 0, 0); }
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.fillStyle = g.createPattern(tramaG, 'repeat')!; g.fillRect(0, 0, w, h); g.restore();
-};
+/* ---------- la página iluminada ----------
+   La luz sobre toda la página, calculada en un mapa chico que el navegador agranda: así es pareja aunque se
+   mueva rápido y deje estela. Donde no llega, el papel está en penumbra. */
+export interface Foco { x: number; y: number; R: number; f: number }   // dónde, de qué tamaño y con cuánta fuerza
+const CAE = Float32Array.from({ length: 513 }, (_, i) => { const r = Math.sqrt(i / 512); return 0.88 * baja(r, 0.46, 1.5) * borde(r); }), LEJOS = Float32Array.from({ length: 513 }, (_, i) => { const r = Math.sqrt(i / 512); return baja(r, 0.5, 2) * borde(r); });
+export function pagina(lienzo: HTMLCanvasElement) {
+  const g = lienzo.getContext('2d')!; let w = 0, h = 0, c = 6, im: ImageData, A = new Float32Array(0);
+  return {
+    mide(W: number, H: number) { c = Math.max(5, Math.sqrt(W * H / 30000)); w = lienzo.width = Math.ceil(W / c); h = lienzo.height = Math.ceil(H / c); im = g.createImageData(w, h); A = new Float32Array(w * h); },
+    /* la primera luz es la que está ahora; las demás, su estela */
+    pinta(luces: Foco[], noche: number) {
+      A.fill(0); const D = im.data, [l] = luces, k2 = 1 / (l.R * 2.3) ** 2;
+      for (const { x, y, R, f } of luces) {
+        if (f < 0.004) continue; const x0 = Math.max(0, Math.floor((x - R) / c)), x1 = Math.min(w, Math.ceil((x + R) / c)), y1 = Math.min(h, Math.ceil((y + R) / c)), k = 512 / (R * R);
+        for (let j = Math.max(0, Math.floor((y - R) / c)); j < y1; j++) { const dy = ((j + 0.5) * c - y) ** 2; for (let i = x0, n = j * w + x0; i < x1; i++, n++) { const q = (((i + 0.5) * c - x) ** 2 + dy) * k; if (q < 512) A[n] += CAE[q | 0] * f * (1 - A[n]); } }
+      }
+      for (let j = 0, n = 0, m = 0; j < h; j++) { const dy = ((j + 0.5) * c - l.y) ** 2; for (let i = 0; i < w; i++, n++, m += 4) {
+        const a = A[n], q = (((i + 0.5) * c - l.x) ** 2 + dy) * k2, b = noche > 0 ? noche * (1 - (q < 1 ? LEJOS[(q * 512) | 0] : 0)) : 0;
+        const r1 = 250 - 34 * b, g1 = 249 - 46 * b, b1 = 245 - 57 * b; D[m] = r1 + (255 - r1) * a + 0.5; D[m + 1] = g1 + (206 + 18 * a - g1) * a + 0.5; D[m + 2] = b1 + (172 + 26 * a - b1) * a + 0.5; D[m + 3] = 255;
+      } }
+      g.putImageData(im, 0, 0);
+    },
+    nada() { g.clearRect(0, 0, w, h); },
+  };
+}
 
-/* ---------- las letras que la luz va mostrando ----------
-   Un mapa chico (una celda por unidad del logo) recuerda cuánto se iluminó cada lugar y cuán tibio está.
-   Donde la luz ya pasó queda encendido; recién iluminado es naranja y se va enfriando. */
+/* ---------- las letras como ventanas ----------
+   La luz pasa por detrás de lo negro y se ve solo a través de las letras. Cuando se enciende, quedan del color del papel.
+   Se calcula en un mapa chico (una celda por unidad del logo) y se recorta con la forma de las letras. */
 export const LARGO = 141.732, ALTO = 51.6241;                 // tamaño del logo
-export function revela(letras: string[]) {
-  const forma = new Path2D(letras.join(' ')), w = 142, h = 52, luzEn = new Float32Array(w * h), calor = new Float32Array(w * h);
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const m = c.getContext('2d')!, im = m.createImageData(w, h), d = im.data;
-  const T = Array.from({ length: 65 }, (_, i) => tono([[0, 250, 249, 245], [0.28, 253, 214, 196], [0.62, 250, 142, 102], [0.86, 255, 190, 158], [1, 255, 232, 217]], i / 64));
-  const LLENO = 27, NADA = 78, TIBIO = 25;                    // hasta dónde alumbra, en unidades del logo
+export const PAPEL = '#faf9f5';
+export const VENTANA = [[0, 22, 21, 15], [0.1, 36, 32, 26], [0.3, 92, 78, 67], [0.55, 179, 155, 138], [0.78, 238, 217, 200], [1, 255, 248, 240]];
+export function ventana(letras: string[]) {
+  const forma = new Path2D(letras.join(' ')), w = 142, h = 52, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const m = c.getContext('2d')!, im = m.createImageData(w, h), d = im.data, C = Array.from({ length: 129 }, (_, i) => tono(VENTANA, i / 128));
   return {
     forma,
-    get listo() { return luzEn[0] > 0.999 && luzEn[w - 1] > 0.999 && calor[w * 26 + w - 2] < 0.004 && calor[w * 26 + 1] < 0.004; },
-    /* la luz está en p (en las medidas del logo) y pasaron dt segundos */
-    paso(p: Punto, dt: number, fuerza = 1) {
-      const k = Math.exp(-dt / 0.15);
-      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
-        const r = Math.hypot(x + 0.5 - p[0], y + 0.5 - p[1]), a = r > NADA ? 0 : suave(tope((NADA - r) / (NADA - LLENO))) * fuerza; if (a > luzEn[i]) luzEn[i] = a;
-        const q = calor[i] * k, n = r > 90 ? 0 : Math.exp(-((r / TIBIO) ** 2)) * fuerza; calor[i] = n > q ? n : q;
+    /* con el lienzo puesto en las medidas del logo. p: dónde está la luz; fuerza: cuánto alumbra; prende: de 0 a 1, cuánto se encendió todo (se abre desde la luz);
+       cola: hacia dónde queda un rato lo que ya iluminó (1: a la izquierda, -1: a la derecha) */
+    pinta(g: Lienzo, p: Punto, fuerza: number, prende: number, cola = 1) {
+      if (prende >= 1) { g.fillStyle = PAPEL; g.fill(forma); return; }
+      for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j += 4) {
+        const dx = x + 0.5 - p[0], dy = y + 0.5 - p[1], a = Math.hypot(dx / (dx * cola < 0 ? 50 : 27), dy / 34), v = Math.exp(-(a ** 1.7)) * fuerza, k = suave(tope((prende * 270 - Math.hypot(dx, dy)) / 110)), t = C[(Math.max(v, k) * 128) | 0];
+        d[j] = mez(t[0], 250, k); d[j + 1] = mez(t[1], 249, k); d[j + 2] = mez(t[2], 245, k); d[j + 3] = 255;
       }
-    },
-    /* con el lienzo ya puesto en las medidas del logo */
-    pinta(g: Lienzo) {
-      for (let i = 0, j = 0; i < luzEn.length; i++, j += 4) { const a = luzEn[i], t = T[(calor[i] * 64) | 0], k = (1 - a) ** 0.6; d[j] = mez(t[0], 232, k); d[j + 1] = mez(t[1], 90, k); d[j + 2] = mez(t[2], 50, k); d[j + 3] = a * 255; }   // lo que recién empieza a verse es naranja, como la luz
       m.putImageData(im, 0, 0); g.save(); g.clip(forma); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, w, h); g.restore();
     },
   };

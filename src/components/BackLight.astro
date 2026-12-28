@@ -1,55 +1,61 @@
 ---
 /* ============================================================
-   BackLight — luz naranja muy suave que acompaña al mouse, SOLO en el fondo.
-   Se apaga despacio al llegar a un botón, una foto o una zona de cajas (OFF):
-   ahí responde la propia pieza (ver HoverMotion). Nunca dibuja halos.
-   En los packs sigue prendida y pasa POR DEBAJO: las cajas y la píldora son opacas.
-   Mientras corre la intro de la portada espera apagada; cuando termina, sale de donde quedó la luz de la intro y va hasta el mouse.
-   En táctil o con "reducir movimiento" no existe.
+   BackLight — la luz de la página. Hay una sola, difusa, y va por DEBAJO de todo: nunca dibuja halos.
+   · Sigue al mouse con un poco de inercia. Se apaga despacio al llegar a un botón, una foto o una zona de
+     cajas (OFF): ahí responde la propia pieza (ver HoverMotion). En los packs sigue prendida y pasa por
+     debajo: las cajas y la píldora son opacas.
+   · En la portada tiene dos escenas. Mientras corre la entrada espera apagada, y cuando termina sale de donde
+     quedó ('eve:luz') y va hasta el mouse. En el final deja al mouse y se va a escribir la "v" ('eve:guia').
+   · En táctil solo se ve en esas escenas. Con "reducir movimiento" no existe.
    ============================================================ */
 ---
-
 <div class="backlight" aria-hidden="true"><i data-backlight></i></div>
 
 <style>
   .backlight { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; } /* bajo <main> (z:1) */
   .backlight i {
-    position: absolute; left: 0; top: 0; width: 40vmax; aspect-ratio: 1; border-radius: 50%; opacity: 0;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--orange) 82%, transparent), transparent);
-    filter: blur(40px); will-change: transform, opacity;
+    position: absolute; left: 0; top: 0; width: 48vmax; aspect-ratio: 1; border-radius: 50%; opacity: 0;
+    background: radial-gradient(closest-side, rgb(255 205 172 / 0.920), rgb(255 203 170 / 0.857) 8%, rgb(254 201 167 / 0.732) 17%, rgb(254 200 165 / 0.581) 25%, rgb(253 198 162 / 0.431) 33%, rgb(253 196 160 / 0.298) 42%, rgb(252 194 158 / 0.190) 50%, rgb(252 192 155 / 0.111) 58%, rgb(251 191 153 / 0.058) 67%, rgb(251 190 152 / 0.026) 75%, rgb(251 190 152 / 0.009) 83%, rgb(251 190 152 / 0.002) 92%, rgb(251 190 152 / 0.000));
+    will-change: transform, opacity;
   }
-  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .backlight { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .backlight { display: none; } }
 </style>
 
 <script>
   const ball = document.querySelector<HTMLElement>('[data-backlight]');
-  if (ball && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    const POWER = 0.5;
+  if (ball && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const POWER = 0.62, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
     const OFF = '[data-btn], a.card, .grid, .shop-grid, .portrait, .fcta, '
       + '.case :is(.frame, .k-gal-grid, .dk-card, .k-pe, .k-stat, .k-fbox, .k-facts, .lk-panel, .lk-card, .lk-sc, .lk-b)';
-    let mx = 0, my = 0, x = 0, y = 0, o = 0, vis = false, off = false, raf = 0, espera = document.documentElement.classList.contains('arranque');
+    let mx = 0, my = 0, x = 0, y = 0, o = 0, s = 1, vis = false, off = false, raf = 0, espera = document.documentElement.classList.contains('arranque');
+    /* a dónde la lleva el final de la portada: lugar, tamaño, fuerza y cuánto se le pega (1 = exacto) */
+    let guia: { x: number; y: number; r: number; f: number; pega: number } | null = null;
     const frame = () => {
-      const to = vis && !off && !espera ? POWER : 0, half = ball.offsetWidth / 2;
-      x += (mx - x) * 0.18; y += (my - y) * 0.18; o += (to - o) * (to ? 0.06 : 0.14);
-      const still = Math.abs(mx - x) < 0.3 && Math.abs(my - y) < 0.3 && Math.abs(to - o) < 0.004;
-      if (still) o = to;
-      ball.style.transform = `translate3d(${(x - half).toFixed(1)}px, ${(y - half).toFixed(1)}px, 0)`;
+      const half = ball.offsetWidth / 2, a = guia ?? { x: mx, y: my, r: half, f: vis && !off && !espera ? POWER : 0, pega: 0.18 };
+      if (guia && o < 0.01) { x = a.x; y = a.y; s = a.r / half; }
+      x += (a.x - x) * a.pega; y += (a.y - y) * a.pega; s += (a.r / half - s) * a.pega; o += (a.f - o) * Math.max(a.f > o ? 0.06 : 0.14, guia ? 0.2 : 0);
+      const still = Math.abs(a.x - x) < 0.3 && Math.abs(a.y - y) < 0.3 && Math.abs(a.f - o) < 0.004 && Math.abs(a.r / half - s) < 0.002;
+      if (still) o = a.f;
+      ball.style.transform = `translate3d(${(x - half).toFixed(1)}px, ${(y - half).toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
       ball.style.opacity = o.toFixed(3);
       raf = still ? 0 : requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    addEventListener('eve:luz', (e) => { espera = false; [x, y] = (e as CustomEvent<number[]>).detail; o = 0; if (vis) kick(); }, { once: true });
-    if (espera) setTimeout(() => { espera = false; if (vis) kick(); }, 9000);
-    addEventListener('pointermove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      if (!vis) { vis = true; if (o < 0.01) { x = mx; y = my; } }
-      kick();
-    }, { passive: true });
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target as Element;
-      const now = !t.closest?.('.pk-grid') && !!t.closest?.(OFF); // en los packs no se apaga: pasa por debajo de las cajas
-      if (now !== off) { off = now; kick(); }
-    }, { passive: true });
-    document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) { vis = false; kick(); } });
+    addEventListener('eve:guia', (e) => { guia = (e as CustomEvent<typeof guia>).detail; kick(); });
+    if (mouse) {
+      addEventListener('eve:luz', (e) => { espera = false; [x, y] = (e as CustomEvent<number[]>).detail; o = 0; if (vis) kick(); }, { once: true });
+      if (espera) setTimeout(() => { espera = false; if (vis) kick(); }, 9000);
+      addEventListener('pointermove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        if (!vis) { vis = true; if (o < 0.01) { x = mx; y = my; } }
+        kick();
+      }, { passive: true });
+      document.addEventListener('pointerover', (e) => {
+        const t = e.target as Element;
+        const now = !t.closest?.('.pk-grid') && !!t.closest?.(OFF); // en los packs no se apaga: pasa por debajo de las cajas
+        if (now !== off) { off = now; kick(); }
+      }, { passive: true });
+      document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) { vis = false; kick(); } });
+    }
   }
 </script>

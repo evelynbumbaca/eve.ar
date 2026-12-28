@@ -1,14 +1,14 @@
 /* ============================================================
-   La "v" del logo escrita por la luz: aparece por donde pasa, con el frente difuso,
-   y la tinta recién mostrada queda tibia un momento.
+   La "v" del logo escrita por la luz: aparece por donde pasa, con el frente difuso;
+   la tinta sale clara, como si la luz la atravesara, y enseguida se pone negra.
    Cada lugar de la letra sabe a qué altura del recorrido le toca; con eso alcanza para todo.
    ============================================================ */
 import { mez, suave, tono, tope, type Punto } from './luz';
 
 /* por dónde va la luz adentro de la letra, en las medidas del logo */
 const EJE = 'M 54.4 15.4 C 49.6 18.2 46.9 14.4 47.4 10.2 C 48 5.6 53 4.6 60 4.6 L 74.6 4.6 C 72 11.4 67.4 18 62.6 24.4 C 57 31.6 54.8 37 54.8 42 C 54.8 47.4 58.6 49.8 64 49 C 74 47.4 84 34.6 90 22.4 C 93 15.8 94 9.8 93.9 5';
-const FRENTE = 19, COLA = 20, X0 = 45, ANCHO = 56, ALTO = 54, Y0 = -1, FINO = 2;    // largo del frente difuso y de lo tibio; zona del mapa y celdas por unidad
-const TIBIO = Array.from({ length: 65 }, (_, i) => tono([[0, 22, 21, 15], [0.3, 92, 38, 24], [0.65, 196, 74, 41], [1, 240, 108, 66]], i / 64));
+const FRENTE = 19, COLA = 15, X0 = 45, ANCHO = 56, ALTO = 54, Y0 = -1, FINO = 2;    // largo del frente difuso y de lo tibio; zona del mapa y celdas por unidad
+const TIBIO = Array.from({ length: 65 }, (_, i) => tono([[0, 22, 21, 15], [0.3, 56, 48, 41], [0.65, 134, 111, 96], [1, 226, 196, 175]], i / 64));
 
 export function trazoV(letra: string) {
   const forma = new Path2D(letra), m = document.createElementNS('http://www.w3.org/2000/svg', 'path'); m.setAttribute('d', EJE);

@@ -2,9 +2,9 @@
 /* ============================================================
    Cierre — el final de la portada (#contacto).
    1. Al bajar, la luz de la portada vuelve y va mostrando la "v" del logo.
-   2. Se mete en la bolita de la v y nos lleva adentro: queda todo oscuro.
-   3. En lo oscuro cruza "Trabajemos juntos", dobla hasta el botón, vuelve
-      cruzando el logo entero y se queda encendida en la v.
+   2. Se mete atrás de la bolita de la v y nos lleva adentro: queda todo oscuro.
+   3. En lo oscuro pasa por detrás de "Trabajemos juntos", sigue hasta el botón, vuelve
+      por detrás del logo entero y se queda en la v.
    4. El formulario pasa por encima como una hoja, y abajo de todo vuelve el cartel.
    La parte 1 y 2 la maneja el scroll; la 3 corre sola (si se baja rápido, se apura).
    El movimiento está en scripts/cierre.ts. Sin JavaScript o con "reducir movimiento"
@@ -26,17 +26,16 @@ import LogoEve from './LogoEve.astro';
       </div>
       <div class="ci-marco">
         <div class="ci-eve" data-ci-eve aria-hidden="true">
-          <i class="ci-brasa" data-ci-brasa></i>
           <LogoEve class="ci-logo" />
           <LogoEve class="ci-onda" />
           <LogoEve class="ci-lumbre" />
           <svg width="0" height="0">
             <defs>
               <radialGradient id="ci-g" gradientUnits="userSpaceOnUse" cx="54" cy="15" r="176">
-                <stop offset="0.6" stop-color="#faf9f5" /><stop offset="0.7" stop-color="#fbd5c3" /><stop offset="0.785" stop-color="#f2875d" /><stop offset="0.85" stop-color="#ffcdb5" /><stop offset="0.895" stop-color="#ee6a40" stop-opacity="0.72" /><stop offset="0.945" stop-color="#e2552d" stop-opacity="0.22" /><stop offset="1" stop-color="#e2552d" stop-opacity="0" />
+                <stop offset="0.6" stop-color="#faf9f5" /><stop offset="0.74" stop-color="#f6e6da" /><stop offset="0.82" stop-color="#fff8f0" /><stop offset="0.88" stop-color="#eed9c8" /><stop offset="0.93" stop-color="#b39b8a" stop-opacity="0.8" /><stop offset="0.97" stop-color="#5c4e43" stop-opacity="0.5" /><stop offset="1" stop-color="#241f1a" stop-opacity="0" />
               </radialGradient>
               <radialGradient id="ci-l" gradientUnits="userSpaceOnUse" cx="54" cy="15.05" r="58">
-                <stop offset="0" stop-color="#fff0e6" /><stop offset="0.035" stop-color="#ffdcc9" /><stop offset="0.075" stop-color="#fcae88" /><stop offset="0.13" stop-color="#ef7a4e" stop-opacity="0.96" /><stop offset="0.21" stop-color="#e65f36" stop-opacity="0.78" /><stop offset="0.34" stop-color="#e2552d" stop-opacity="0.42" /><stop offset="0.54" stop-color="#e2552d" stop-opacity="0.15" /><stop offset="0.78" stop-color="#e2552d" stop-opacity="0.035" /><stop offset="1" stop-color="#e2552d" stop-opacity="0" />
+                <stop offset="0" stop-color="#fffaf4" /><stop offset="0.07" stop-color="#ffeede" /><stop offset="0.16" stop-color="#fbd9c2" stop-opacity="0.95" /><stop offset="0.3" stop-color="#f6cbb0" stop-opacity="0.72" /><stop offset="0.5" stop-color="#f5cdb5" stop-opacity="0.36" /><stop offset="0.75" stop-color="#f7dccb" stop-opacity="0.1" /><stop offset="1" stop-color="#faf9f5" stop-opacity="0" />
               </radialGradient>
             </defs>
           </svg>
@@ -91,17 +90,13 @@ import LogoEve from './LogoEve.astro';
   .ci-marco { flex: 1; min-height: 0; margin-block: clamp(10px, 2.4svh, 30px) clamp(8px, 2svh, 24px); container-type: size; display: grid; align-items: end; }
   .ci-eve { position: relative; width: 100%; width: min(100cqw, 100cqh * 2.7455); aspect-ratio: 141.732 / 51.6241; }
   .ci-eve :global(svg[viewBox]) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  /* la luz se quedó en la v: ilumina las letras (lumbre) y lo oscuro de atrás (brasa) */
+  /* la luz se quedó atrás de la v: se ve en las letras */
   .ci-eve :global(.ci-lumbre path) { fill: url(#ci-l); }
   .ci-eve :global(.ci-onda) { display: none; }
   .ci-eve :global(.ci-onda path) { fill: url(#ci-g); }
-  .ci-brasa {
-    position: absolute; left: 38.1%; top: 29.15%; width: 68%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(236, 100, 58, 0.72), rgba(226, 85, 45, 0.5) 12%, rgba(226, 85, 45, 0.3) 26%, rgba(214, 76, 38, 0.15) 44%, rgba(200, 66, 32, 0.055) 68%, rgba(190, 60, 28, 0.015) 86%, transparent);
-  }
   @media (prefers-reduced-motion: no-preference) {
-    .ci-brasa { animation: ci-respira 5.2s ease-in-out infinite; }
-    @keyframes ci-respira { 50% { scale: 0.9; } }
+    .ci-fijo:not(.viva) .ci-eve :global(.ci-lumbre) { animation: ci-respira 5.2s ease-in-out infinite; }
+    @keyframes ci-respira { 50% { opacity: 0.45; } }
   }
 
   /* celu y pantallas angostas: título en dos renglones y botón de todo el ancho */
@@ -116,7 +111,6 @@ import LogoEve from './LogoEve.astro';
   @media (max-aspect-ratio: 1/1) and (min-width: 700px) { .ci-btn { align-self: flex-start; padding-inline: 38px; } }
 
   /* ---------- mientras corre la escena ---------- */
-  /* la luz pasa por detrás del cartel */
   .ci-tela { position: absolute; left: 0; top: 0; z-index: 0; width: 100%; height: 100lvh; pointer-events: none; display: none; }
 
   .ci-fijo.viva .ci-tela { display: block; }
@@ -126,7 +120,7 @@ import LogoEve from './LogoEve.astro';
   /* el cartel armándose */
   .ci-fijo.arma :global(.ci-p) {
     --x: -9; margin: -0.2em -0.1em; padding: 0.2em 0.1em; color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
-    background-image: linear-gradient(90deg, var(--paper) calc((var(--x) - 2.7) * 1em), #fbd5c3 calc((var(--x) - 1.6) * 1em), #f2875d calc((var(--x) - 0.75) * 1em), #ffcdb5 calc(var(--x) * 1em), rgba(238, 106, 64, 0.7) calc((var(--x) + 0.5) * 1em), rgba(226, 85, 45, 0.2) calc((var(--x) + 1) * 1em), rgba(226, 85, 45, 0) calc((var(--x) + 1.6) * 1em));
+    background-image: linear-gradient(90deg, var(--paper) calc((var(--x) - 2.7) * 1em), #f6e6da calc((var(--x) - 1.1) * 1em), #fff8f0 calc((var(--x) - 0.35) * 1em), #eed9c8 calc((var(--x) + 0.1) * 1em), rgba(179, 155, 138, 0.8) calc((var(--x) + 0.55) * 1em), rgba(92, 78, 67, 0.5) calc((var(--x) + 1) * 1em), rgba(36, 31, 26, 0) calc((var(--x) + 1.6) * 1em));
   }
   .ci-fijo.arma :global(.ci-logo) { visibility: hidden; }
   .ci-fijo.arma :global(.ci-onda) { display: block; }

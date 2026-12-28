@@ -1,13 +1,12 @@
 /* ============================================================
-   El final de la portada. Es la misma luz de la entrada, que vuelve:
-   · con el scroll: escribe la "v" del logo, entra en su bolita y nos mete adentro;
-   · ya en lo oscuro, sola: cruza "Trabajemos juntos" y lo prende, dobla hasta el botón y lo abre,
-     vuelve cruzando "eve" de punta a punta y se queda en la v. Es un solo recorrido, sin cortes.
+   El final de la portada. Es la misma luz de la entrada, y va siempre por detrás de lo negro:
+   · con el scroll: escribe la "v" del logo, se mete atrás de su bolita (como un eclipse) y nos lleva adentro;
+   · ya en lo oscuro, sola: pasa por detrás de "Trabajemos juntos" y lo prende, sigue hasta el botón,
+     vuelve por detrás de "eve" de punta a punta y se queda en la v. No se ve la luz: se ve lo que alumbra.
    Hacia arriba se deshace todo. Los botones que llevan al formulario pasan de largo.
    ============================================================ */
-import { ALTO, LARGO, curva, entraSale, luz, luzPapel, mez, rebota, suave, tope, tramo, type Punto } from './luz';
+import { ALTO, LARGO, curva, entraSale, mez, rebota, suave, tope, tramo, type Punto } from './luz';
 import { trazoV } from './trazo';
-import { luzDe } from './luz-boton';
 
 /* con el scroll. Medido en pantallas desde que la sección asoma por abajo (1 = la ocupa entera) */
 const A = { junta: [0.3, 0.56], v: [0.52, 1.08], vuelve: [1.08, 1.28], entra: [1.24, 1.74] } as const;
@@ -20,7 +19,7 @@ const CV: Punto = [72.2, 25.6];                               // el medio de la 
 
 export function cierre(raiz: HTMLElement) {
   const $ = <E extends Element = HTMLElement>(s: string) => raiz.querySelector<E>(`[data-ci-${s}]`)!;
-  const fijo = $('fijo'), cartel = $('cartel'), titulo = $('t'), boton = $('btn'), eve = $('eve'), hoja = $('hoja'), brasa = $('brasa'), lumbre = raiz.querySelector<SVGElement>('.ci-lumbre')!, onda = raiz.querySelector<SVGElement>('.ci-onda')!;
+  const fijo = $('fijo'), cartel = $('cartel'), titulo = $('t'), boton = $('btn'), eve = $('eve'), hoja = $('hoja'), lumbre = raiz.querySelector<SVGElement>('.ci-lumbre')!, onda = raiz.querySelector<SVGElement>('.ci-onda')!;
   const tela = $<HTMLCanvasElement>('tela'), g = tela.getContext('2d')!, gOnda = raiz.querySelector('#ci-g')!;
   const palabras = Array.from(titulo.querySelectorAll<HTMLElement>('.ci-p')), datos = cartel.querySelector<HTMLElement>('.foot-datos')!;
   const V = trazoV(eve.querySelectorAll('.ci-logo path')[1].getAttribute('d')!);
@@ -43,7 +42,7 @@ export function cierre(raiz: HTMLElement) {
     /* renglones que recorre la luz, y cuánto tarda en cada uno */
     const dos = caja[1].y > caja[0].y + em * 0.4, total = Q.lee - Q.va, y = (r: Caja) => r.y + r.h * 0.56, ren1 = (r: Caja, b: number, t0: number, t1: number): Renglon => ({ a: r.x - em * 0.5, b: b + em * 0.35, y: y(r), t0, t1 });
     ren = dos ? [ren1(caja[0], caja[0].x + caja[0].w, Q.va, Q.va + total * 0.44), ren1(caja[1], caja[1].x + caja[1].w, Q.va + total * 0.62, Q.lee)] : [ren1(caja[0], x1, Q.va, Q.lee)];
-    bt = c(boton); lb = luzDe(boton); ev = c(eve); esc = ev.w / LARGO; boton.style.translate = '';
+    bt = c(boton); lb = dos ? [bt.w * 0.72, 0] : [0, bt.h / 2]; ev = c(eve); esc = ev.w / LARGO; boton.style.translate = '';
     /* el recorrido entero, de un tirón */
     const bp: Punto = [bt.x + lb[0], bt.y + lb[1]], ob: Punto = [ev.x + ev.w * 0.381, ev.y + ev.h * 0.2915], rt = Math.min(em * K * 2.1, W * 0.75), re = Math.max(ev.h * 1.05, W * 0.3), k = ev.h * 0.5;
     nudos = [[0, W / 2, H / 2, -W * 0.5, -H * 0.5, rl * 2.2]];
@@ -56,6 +55,7 @@ export function cierre(raiz: HTMLElement) {
     rl = Math.min(W * 0.42, H * 0.27); s0 = Math.min(0.6 * H / ALTO, 0.7 * W / 51.6); s1 = Math.hypot(W, alto) / 2 / RB * 1.08; tope1 = hoja.offsetTop / H;
     tela.width = Math.round(W * dpr); tela.height = Math.round(alto * dpr); mideCartel();
   };
+  const guia = (detail: { x: number; y: number; r: number; f: number; pega: number } | null) => dispatchEvent(new CustomEvent('eve:guia', { detail }));
   const limpia = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, tela.width, tela.height); g.setTransform(dpr, 0, 0, dpr, 0, 0); };
 
   /* ---------- con el scroll: la v y la entrada ---------- */
@@ -65,37 +65,33 @@ export function cierre(raiz: HTMLElement) {
     const ox = b[0] - BOLA[0] * s, oy = b[1] - BOLA[1] * s, en = (p: Punto): Punto => [ox + p[0] * s, oy + p[1] * s], u0 = tramo(P, A.v[0], A.v[1]), u = mez(u0, suave(u0), 0.6), j = suave(tramo(P, A.junta[0], A.junta[1]));
     /* de la punta de la v dobla y vuelve a la bolita */
     const v = suave(tramo(P, A.vuelve[0], A.vuelve[1])), f = V.punta(1), p = P < A.vuelve[0] ? en(V.punta(u)) : en([mez(f[0], BOLA[0], v), mez(f[1], BOLA[1], v) - 13 * 4 * v * (1 - v)]);
-    if (P < A.v[0]) p[1] -= (1 - j) * H * 0.05;
     g.save(); g.setTransform(dpr * s, 0, 0, dpr * s, dpr * ox, dpr * oy); V.pinta(g, u, tramo(P, A.v[1] - 0.02, A.v[1] + 0.12), 1 - tramo(P, A.v[1], A.vuelve[1])); g.restore();
-    /* sobre la tinta es luz; sobre el papel, un tinte que se escapa */
-    const R = mez(rl * mez(2, 1, j), rl * 2.2, suave(e)); g.globalCompositeOperation = 'source-atop'; luz(g, p, R * mez(0.5, 1, suave(e)), j * mez(0.8, 1, e)); g.globalCompositeOperation = 'destination-over'; luzPapel(g, p, R * 1.5, j);
-    /* mientras la sección todavía está subiendo, se apaga hacia su borde de arriba: así no se ve cortada */
-    const b0 = 1 - tramo(P, 0.8, 1); if (b0 > 0) { const d = g.createLinearGradient(0, 0, 0, H * 0.24); for (let i = 0; i <= 8; i++) d.addColorStop(i / 8, `rgba(0,0,0,${(b0 * (1 - suave(i / 8))).toFixed(3)})`); g.globalCompositeOperation = 'destination-out'; g.fillStyle = d; g.fillRect(0, 0, W, H * 0.24); }
+    /* la luz va por detrás de la tinta e ilumina la página: es la misma del mouse, que viene hasta acá (ver BackLight). Al entrar en la bolita asoma por todo su borde */
+    const o = fijo.getBoundingClientRect(); guia({ x: p[0] + o.left, y: p[1] + o.top, r: Math.max(rl * 2, RB * s * 3.2 * suave(tope(e * 5))), f: mez(0.72, 1, suave(e)) * suave(tope(j * 2.5)), pega: mez(0.16, 1, suave(tramo(P, A.v[0] - 0.02, A.v[0] + 0.12))) });
   };
 
   /* ---------- sola: el cartel se arma ---------- */
   const deTitulo = (p: Punto, e: number): Punto => { const k = K ** (1 - e); return [tb.x + d1[0] * (1 - e) + (p[0] - tb.x) * k, tb.y + d1[1] * (1 - e) + (p[1] - tb.y) * k]; };
   const donde = (t: number): [number, number, number] => { let i = 1; while (i < nudos.length - 1 && t > nudos[i][0]) i++; const a = nudos[i - 1], b = nudos[i]; return [curva(t, a[0], b[0], a[1], b[1], a[3], b[3]), curva(t, a[0], b[0], a[2], b[2], a[4], b[4]), mez(a[5], b[5], suave(tramo(t, a[0], b[0])))]; };
   const arma = () => {
-    const e = entraSale(tramo(q, Q.sube[0], Q.sube[1])), k = K ** (1 - e), [x, y, R] = donde(q), an = donde(Math.max(0, q - 0.012)), v = Math.hypot(x - an[0], y - an[1]) / 0.012;
+    const e = entraSale(tramo(q, Q.sube[0], Q.sube[1])), k = K ** (1 - e), [x, y] = donde(q);
     titulo.style.transform = e < 1 ? `translate(${(d1[0] * (1 - e)).toFixed(2)}px,${(d1[1] * (1 - e)).toFixed(2)}px) scale(${k.toFixed(4)})` : '';
     /* cada palabra se prende al paso de la luz y se enfría detrás */
     palabras.forEach((w, i) => { const l = ren[Math.min(i, ren.length - 1)], b = l.b - em * 0.35, u = q < l.t0 ? -9 : (((q >= l.t1 ? l.b : (donde(q)[0] - deTitulo([0, 0], 0)[0]) / K) - caja[i].x) / em + 0.1 + 4.6 * tramo(q, l.t1 - 0.04, l.t1 + 0.7)); w.style.setProperty('--x', Math.min(u, (b - caja[i].x) / em + 6).toFixed(3)); });
-    /* el botón aparece iluminado, desde su luz */
-    const a = tramo(q, Q.abre[0], Q.abre[1]), lejos = Math.hypot(bt.w / 2, bt.h) + 90, r = a <= 0 ? 0 : mez(0, lejos, entraSale(a) * 0.5 + a * 0.5), mascara = a >= 1 ? '' : `radial-gradient(circle at 50% 100%, #000 ${Math.max(0, r - 90).toFixed(1)}px, transparent ${Math.max(0.1, r).toFixed(1)}px)`; boton.style.maskImage = mascara; boton.style.setProperty('-webkit-mask-image', mascara);
+    /* el botón se enciende desde el lado por donde le llega la luz */
+    const a = tramo(q, Q.abre[0], Q.abre[1]), F = 120, lejos = Math.hypot(Math.max(lb[0], bt.w - lb[0]), bt.h) + F, r = a <= 0 ? 0 : mez(0, lejos, entraSale(a) * 0.5 + a * 0.5), mascara = a >= 1 ? '' : `radial-gradient(circle at ${lb[0].toFixed(1)}px ${lb[1].toFixed(1)}px, #000 ${Math.max(0, r - F).toFixed(1)}px, transparent ${Math.max(0.1, r).toFixed(1)}px)`; boton.style.maskImage = mascara; boton.style.setProperty('-webkit-mask-image', mascara);
     /* "eve": la luz la cruza de derecha a izquierda y la deja encendida */
     const xl = q < Q.dobla ? 200 : q >= Q.cruza ? -40 - 60 * tramo(q, Q.cruza, Q.cruza + 0.35) : (x - ev.x) / esc, RO = 150; gOnda.setAttribute('cx', (xl + RO).toFixed(2)); gOnda.setAttribute('cy', ((y - ev.y) / esc * 0.4 + ALTO * 0.3).toFixed(2)); gOnda.setAttribute('r', (RO + 26).toFixed(2)); onda.style.visibility = q > Q.dobla - 0.25 ? 'visible' : 'hidden';
-    const fin = suave(tramo(q, Q.cruza + 0.05, FIN)); brasa.style.opacity = lumbre.style.opacity = fin.toFixed(3);
-    limpia(); luz(g, [x, y], R, mez(1, 0.25, fin) * (1 - tramo(q, Q.llega, FIN)), Math.min(0.45, v / 4600), Math.atan2(y - an[1], x - an[0]));
+    lumbre.style.opacity = suave(tramo(q, Q.cruza + 0.05, FIN)).toFixed(3);
     const dt = tramo(q, Q.datos[0], Q.datos[1]); datos.style.opacity = dt.toFixed(3); datos.style.transform = dt < 1 ? `translateY(${((1 - rebota(dt, 0.6)) * 16).toFixed(1)}px)` : '';
   };
 
   /* ---------- qué se ve ---------- */
   const pon = (m: string) => {
-    if (m === modo) return; modo = m;
+    if (m === modo) return; if (m !== 'escena') guia(m === 'nada' ? null : { x: W / 2, y: H / 2, r: rl, f: 0, pega: 1 }); modo = m;
     fijo.classList.toggle('viva', m !== 'fin'); fijo.classList.toggle('negro', m === 'arma' || m === 'fin'); fijo.classList.toggle('arma', m === 'arma');
-    if (m === 'fin' || m === 'nada') limpia();
-    if (m === 'fin') { titulo.style.transform = boton.style.maskImage = datos.style.opacity = datos.style.transform = brasa.style.opacity = lumbre.style.opacity = ''; boton.style.removeProperty('-webkit-mask-image'); }
+    if (m !== 'escena') limpia();
+    if (m === 'fin') { titulo.style.transform = boton.style.maskImage = datos.style.opacity = datos.style.transform = lumbre.style.opacity = ''; boton.style.removeProperty('-webkit-mask-image'); }
     if (m === 'arma') mideCartel();
   };
   const muestra = () => {

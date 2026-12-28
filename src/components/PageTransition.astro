@@ -1,6 +1,6 @@
 ---
 /* Transición entre páginas: un panel oscuro sube y tapa la página, se navega, y en la página nueva el panel sigue subiendo y se va.
-   En el borde curvo lleva la luz: adelante cuando tapa y atrás cuando se va.
+   La luz va por detrás de lo negro y asoma por el borde curvo: ilumina la página que se tapa y la que aparece.
    Sin librerías. Se apaga con "reducir movimiento". El flag 'pt' en sessionStorage avisa a la página nueva que llega tapada. */
 ---
 
@@ -9,25 +9,25 @@
 <style is:global>
   .pt {
     position: fixed; left: 0; top: 0; width: 100%; height: 120vh; z-index: 200;
-    background: var(--ink, #161510);
-    border-radius: 50vw / 10vh;
     transform: translateY(120vh);
     transition: transform 0.42s cubic-bezier(0.65, 0, 0.25, 1);
     pointer-events: none; will-change: transform;
     visibility: hidden; /* en reposo no existe: así no aparece al hacer una captura de toda la página */
   }
+  .pt::after { content: ''; position: absolute; inset: 0; background: var(--ink, #161510); border-radius: 50vw / 10vh; }
   .pt.cover, .pt.lift, html.pt-in .pt { visibility: visible; }
   .pt.cover { transform: translateY(-10vh); pointer-events: auto; }
   .pt.lift { transform: translateY(-125vh); transition-duration: 0.5s; }
-  .pt::before, .pt::after {
-    content: ''; position: absolute; left: 50%; width: min(130vw, 150vh); height: 62vh; translate: -50% -50%; opacity: 0;
-    background: radial-gradient(closest-side, rgba(240, 112, 70, 0.86), rgba(234, 98, 56, 0.7) 12%, rgba(226, 85, 45, 0.47) 27%, rgba(226, 85, 45, 0.27) 44%, rgba(226, 85, 45, 0.11) 63%, rgba(226, 85, 45, 0.03) 82%, transparent);
+  /* la luz, atrás: asoma arriba cuando sube a tapar y abajo cuando se va */
+  .pt::before {
+    content: ''; position: absolute; left: 50%; top: 6vh; width: max(118vw, 120vh); height: 96vh; translate: -50% -50%; opacity: 0;
+    background: radial-gradient(closest-side, rgba(255, 214, 184, 0.92), rgba(253, 206, 174, 0.74) 22%, rgba(251, 200, 166, 0.46) 42%, rgba(249, 192, 156, 0.2) 64%, rgba(248, 188, 152, 0.05) 84%, rgba(248, 188, 152, 0));
   }
-  .pt::before { top: 5vh; }
-  .pt::after { top: calc(100% - 5vh); }
+  .pt.lift::before { top: calc(100% - 6vh); }
   .pt.cover::before { animation: pt-luz 0.42s linear both; }
-  .pt.lift::after { animation: pt-luz 0.5s linear reverse both; }
-  @keyframes pt-luz { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+  .pt.lift::before { animation: pt-luz-va 0.54s linear both; }
+  @keyframes pt-luz { 0% { opacity: 0; } 30%, 100% { opacity: 1; } }
+  @keyframes pt-luz-va { 0% { opacity: 0; } 25%, 45% { opacity: 1; } 65% { opacity: 0.62; } 85% { opacity: 0.14; } 100% { opacity: 0; } }
   /* la página nueva nace tapada (sin animar) hasta que el script la destapa */
   html.pt-in .pt { transform: translateY(-10vh); transition: none; }
   @media (prefers-reduced-motion: reduce) { .pt { display: none; } }

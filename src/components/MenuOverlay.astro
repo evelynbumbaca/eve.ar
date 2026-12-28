@@ -1,7 +1,7 @@
 ---
 /* ============================================================
-   MenuOverlay — el menú. Una luz difusa alumbra desde atrás la página donde estás
-   y viaja hasta la palabra que apuntás.
+   MenuOverlay — el menú. La luz va por detrás de lo negro: no se ve, se ve en las palabras.
+   Alumbra la página donde estás y viaja hasta la palabra que apuntás.
    ============================================================ */
 import { nav, site } from '../data/site';
 import T from './T.astro';
@@ -14,14 +14,13 @@ const esta = (h: string) => { const u = limpia(link(h)); return !h.includes('#')
 ---
 
 <div class="overlay" id="overlay">
-  <nav aria-label="Principal">
+  <nav aria-label="Principal" data-ov-nav>
     {nav.map((n) => (
       <a href={link(n.href)} aria-current={esta(n.href) ? 'page' : undefined}>
         <span data-es={n.es} data-en={n.en}>{n.es}</span>
         {n.tagEs && <sup class="nav-tag mono" data-es={n.tagEs} data-en={n.tagEn}>{n.tagEs}</sup>}
       </a>
     ))}
-    <i class="ov-luz" data-ov-luz aria-hidden="true"></i>
   </nav>
 
   <div class="meta">
@@ -83,15 +82,16 @@ const esta = (h: string) => { const u = limpia(link(h)); return !h.includes('#')
   .overlay nav a[aria-current] { opacity: 1; }
   .overlay nav:has(a:hover) a { opacity: 0.55; }
   .overlay nav:has(a:hover) a:hover, .overlay nav a:focus-visible { opacity: 1; }
-  /* la luz: atrás de las palabras, sin borde; viaja y se asienta suave */
-  .ov-luz {
-    position: absolute; left: 0; top: 0; z-index: -1; width: 7.4em; height: 4em; margin: -2em 0 0 -3.7em; font-size: clamp(34px, 7vw, 82px); pointer-events: none;
-    background: radial-gradient(closest-side, rgba(240, 112, 70, 0.8), rgba(234, 98, 56, 0.66) 12%, rgba(226, 85, 45, 0.45) 27%, rgba(214, 76, 39, 0.26) 44%, rgba(200, 66, 32, 0.11) 63%, rgba(190, 60, 28, 0.03) 82%, transparent);
-    translate: var(--lx, 0) var(--ly, 0); scale: 0.4; opacity: 0; transition: translate 0.6s cubic-bezier(0.25, 1.1, 0.4, 1), scale 0.3s var(--ease), opacity 0.2s var(--ease);
+  /* la luz: viaja por detrás y aclara la parte de cada palabra que tiene cerca */
+  @property --lx { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  @property --ly { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  @property --la { syntax: '<number>'; inherits: true; initial-value: 0; }
+  .overlay nav { --la: 0; transition: --la 0.2s var(--ease); }
+  .overlay nav.lista { --la: 1; transition: --la 0.7s 0.2s var(--ease-out), --lx 0.6s cubic-bezier(0.25, 1.1, 0.4, 1), --ly 0.6s cubic-bezier(0.25, 1.1, 0.4, 1); }
+  .overlay nav a > span:first-child {
+    display: inline-block; color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: radial-gradient(3.1em 1.7em at calc(var(--lx) - var(--x0, 0px)) calc(var(--ly) - var(--y0, 0px)), rgb(255 226 206 / var(--la)), rgb(252 214 190 / calc(var(--la) * 0.8)) 34%, rgb(249 214 194 / calc(var(--la) * 0.32)) 66%, rgb(247 230 220 / 0)), linear-gradient(#f7f6f3, #f7f6f3);
   }
-  @media (max-width: 640px) { .ov-luz { font-size: clamp(42px, 13.2vw, 58px); } }
-  :global(body.menu-open) .ov-luz.lista { scale: 1; opacity: 1; transition: translate 0.6s cubic-bezier(0.25, 1.1, 0.4, 1), scale 0.8s 0.24s var(--ease-out), opacity 0.6s 0.24s var(--ease-out); }
-  :global(body.menu-leaving) .ov-luz { opacity: 0; }
   .overlay nav .nav-tag {
     font-size: 12px;
     letter-spacing: 0.12em;
@@ -125,7 +125,7 @@ const esta = (h: string) => { const u = limpia(link(h)); return !h.includes('#')
   /* se eligió otra página: el fondo oscuro queda y solo se van los textos */
   :global(body.menu-leaving) .overlay :is(nav a, .meta) { opacity: 0 !important; transition: opacity 0.12s linear !important; }
   @media (prefers-reduced-motion: reduce) {
-    .overlay, :global(body.menu-open) .overlay, .overlay nav a, .overlay .meta, .ov-luz { transition: none !important; }
+    .overlay, :global(body.menu-open) .overlay, .overlay nav, .overlay nav a, .overlay .meta { transition: none !important; }
   }
   /* celu: las dos líneas del pie van juntas en una fila; si el celu es muy angosto, la segunda pasa abajo */
   @media (max-width: 640px) {
@@ -140,22 +140,24 @@ const esta = (h: string) => { const u = limpia(link(h)); return !h.includes('#')
 </style>
 
 <script>
-  const caja = document.querySelector<HTMLElement>('.overlay nav'), luz = document.querySelector<HTMLElement>('[data-ov-luz]');
-  if (caja && luz) {
+  const caja = document.querySelector<HTMLElement>('[data-ov-nav]');
+  if (caja) {
     const items = Array.from(caja.querySelectorAll<HTMLAnchorElement>('a')), aca = caja.querySelector<HTMLAnchorElement>('a[aria-current]');
     /* atrás del final de la palabra (del último renglón, si ocupa dos) */
     const va = (a: HTMLAnchorElement | null) => {
-      luz.classList.toggle('lista', !!a); if (!a) return;
+      caja.classList.toggle('lista', !!a); if (!a) return;
       const R = document.createRange(); R.selectNodeContents(a.querySelector('span')!);
       const r = Array.from(R.getClientRects()).pop(), c = a.getBoundingClientRect(), em = parseFloat(getComputedStyle(a).fontSize); if (!r) return;
-      luz.style.setProperty('--lx', `${(a.offsetLeft + r.right - c.left - em * 0.5).toFixed(1)}px`);
-      luz.style.setProperty('--ly', `${(a.offsetTop + r.top - c.top + r.height / 2 + em * 0.1).toFixed(1)}px`);
+      caja.style.setProperty('--lx', `${(a.offsetLeft + r.right - c.left - em * 0.6).toFixed(1)}px`);
+      caja.style.setProperty('--ly', `${(a.offsetTop + r.top - c.top + r.height / 2).toFixed(1)}px`);
     };
+    /* cada palabra sabe dónde está, para saber qué parte le toca */
+    const mide = () => items.forEach((a) => { const s = a.querySelector<HTMLElement>('span')!; s.style.setProperty('--x0', `${a.offsetLeft + s.offsetLeft}px`); s.style.setProperty('--y0', `${a.offsetTop + s.offsetTop}px`); });
     items.forEach((a) => { ['pointerenter', 'focus', 'pointerdown'].forEach((e) => a.addEventListener(e, () => va(a))); });
     caja.addEventListener('pointerleave', () => { if (!document.body.classList.contains('menu-leaving')) va(aca); });
     /* cada vez que se abre, arranca en la página actual */
     let abierto = false;
-    new MutationObserver(() => { const x = document.body.classList.contains('menu-open'); if (x !== abierto) { abierto = x; if (x) va(aca); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    addEventListener('resize', () => { if (abierto) va(aca); }, { passive: true });
+    new MutationObserver(() => { const x = document.body.classList.contains('menu-open'); if (x !== abierto) { abierto = x; if (x) { mide(); va(aca); } } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('resize', () => { if (abierto) { mide(); va(aca); } }, { passive: true });
   }
 </script>

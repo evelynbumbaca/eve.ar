@@ -1,86 +1,114 @@
 /* ============================================================
-   La entrada de la portada, en dos segundos y medio:
-   1. todo oscuro; una luz difusa cruza y va mostrando "eve";
-   2. lo oscuro baja con el borde curvo, como el telón de las transiciones: por donde pasa
-      aparece la página, y el logo cambia de blanco a negro en el mismo borde;
-   3. abajo se queda convertido en la franja, y la luz la recorre prendiendo las palabras.
+   La entrada de la portada, en tres segundos. La luz está siempre atrás de lo negro:
+   1. todo oscuro; la luz pasa por detrás y se va viendo que dice "eve", solo a través de las letras;
+   2. se enciende;
+   3. lo negro cae con el borde curvo, como el telón de las transiciones, y la luz que tenía atrás ilumina la página
+      (que arranca en penumbra). El logo cambia de blanco a negro en el mismo borde;
+   4. la luz queda suelta y da una vuelta y media, rápida, alrededor del logo: por donde pasa aparecen los trabajos;
+   5. lo negro se apoya abajo de todo y queda como la franja, con las palabras que entran corriendo y se calman.
    Se ve una vez por visita y cualquier gesto (rueda, dedo, teclado, clic) la termina enseguida.
    ============================================================ */
-import { ALTO, LARGO, curva, grano, luz, luzPapel, mez, revela, suave, tope, tramo, type Punto } from './luz';
+import { ALTO, LARGO, mez, pagina, suave, tope, tramo, ventana, type Foco } from './luz';
 import { TINTA, type Cinta } from './cinta';
 
 /* tiempos, en segundos */
-const T = { cruza: 0.95, camara: [0.84, 1.88], baja: [0.86, 1.92], piso: [1.4, 2], gira: 1.38, entra: 1.78, sale: 2.36, fin: 2.5 } as const;
+const T = { pasa: [0.04, 0.9], prende: [0.86, 1.2], baja: [1.04, 1.96], camara: [1.02, 1.94], franja: [1.66, 2.9], fin: 3 } as const;
 export const DURA = T.fin;                                    // para que la franja sepa dónde va a estar cada palabra
+const TAU = Math.PI * 2, ADELANTE = Math.PI / 2, VUELTAS = 1.5;   // la vuelta sale de adelante (abajo del logo) y termina atrás
 /* arranca despacio y se apoya suave */
 const cae = (x: number) => mez(suave(x), 1 - (1 - x) ** 2.6, 0.45 * x);
 
-export interface Escena { stage: HTMLElement; eve: HTMLElement; tela: HTMLCanvasElement; cinta: Cinta; demora: number }
+type Camara = { z: number; x: number; y: number };
+export interface Escena {
+  stage: HTMLElement; eve: HTMLElement; tela: HTMLCanvasElement; fondo: HTMLCanvasElement; cinta: Cinta;
+  n: number;                                                  // cuántos proyectos hay
+  orbita: (th: number, cam: Camara) => [number, number, number];   // punto de la órbita en la pantalla y si está adelante (1) o atrás (-1)
+  angulo: (i: number) => number;                              // dónde está cada proyecto ahora
+  demora: number;                                             // segundos de espera antes de empezar
+}
 
-export function arranque({ stage, eve, tela, cinta, demora }: Escena) {
-  const g = tela.getContext('2d')!, svg = eve.querySelector('svg')!, logo = revela(Array.from(svg.querySelectorAll('path')).map((p) => p.getAttribute('d')!));
-  let W = 0, H = 0, dpr = 1, chico = false, caja = { x: 0, y: 0, w: 1, h: 1 }, Z = 2, t = -demora, hecho = 0, apuro = 1, activo = true, final: Punto = [0, 0];
+export function arranque({ stage, eve, tela, fondo, cinta, n, orbita, angulo, demora }: Escena) {
+  const g = tela.getContext('2d')!, papel = pagina(fondo), svg = eve.querySelector('svg')!, logo = ventana(Array.from(svg.querySelectorAll('path')).map((e) => e.getAttribute('d')!));
+  let W = 0, H = 0, dpr = 1, chico = false, caja = { x: 0, y: 0, w: 1, h: 1 }, Z = 2, t = -demora, apuro = 1, activo = true, suelta = 1.5, caida = 0;
+  const nacio: number[] = Array(n).fill(-1), falta: number[] = [];
 
   /* ---------- cámara: "eve" empieza grande y en el medio, y termina en su lugar ---------- */
-  const camara = (q = t) => { const e = cae(tramo(q, T.camara[0], T.camara[1])), z = Z ** (1 - e); return { z, x: mez(W / 2 - caja.x - caja.w / 2, 0, e), y: mez(H * 0.5 - caja.y - caja.h / 2, 0, e) }; };
-  const enLogo = (ux: number, uy: number): Punto => [W / 2 + (ux - LARGO / 2) * caja.w * Z / LARGO, H * 0.5 + (uy - ALTO / 2) * caja.h * Z / ALTO];
-  /* ---------- por dónde va la luz: cruza el logo, dobla con lo oscuro y vuelve por la franja ---------- */
-  const donde = (q: number): Punto => {
-    const a = enLogo(-34, 33), b = enLogo(LARGO / 2, 22), c = enLogo(chico ? 143 : 158, 27), xe = W * 0.86, ye = cinta.altura(xe), d: Punto = [chico ? W * 0.9 : Math.min(W * 1.02, c[0] + W * 0.03), mez(c[1], ye, 0.6)], xs = -W * 0.16;
-    const m = T.cruza / 2, vx = (c[0] - a[0]) / T.cruza, ve = -(xe - xs) / (T.sale - T.entra) * 0.82, vy = (ye - c[1]) / (T.entra - T.cruza);
-    if (q < m) return [curva(q, 0, m, a[0], b[0], vx * 0.9, vx * 1.08), curva(q, 0, m, a[1], b[1], (b[1] - a[1]) / m * 1.5, 0)];
-    if (q < T.cruza) return [curva(q, m, T.cruza, b[0], c[0], vx * 1.08, vx * 0.7), curva(q, m, T.cruza, b[1], c[1], 0, vy * 0.35)];
-    if (q < T.gira) return [curva(q, T.cruza, T.gira, c[0], d[0], vx * 0.7, 0), curva(q, T.cruza, T.gira, c[1], d[1], vy * 0.35, vy * 1.35)];
-    if (q < T.entra) return [curva(q, T.gira, T.entra, d[0], xe, 0, ve * 0.75), curva(q, T.gira, T.entra, d[1], ye, vy * 1.35, 0)];
-    const x = curva(q, T.entra, T.sale, xe, xs, ve * 0.75, ve * 1.3); return [x, cinta.altura(x)];
+  const camara = (q = t): Camara => { const e = cae(tramo(q, T.camara[0], T.camara[1])), z = Z ** (1 - e); return { z, x: mez(W / 2 - caja.x - caja.w / 2, 0, e), y: mez(H * 0.5 - caja.y - caja.h / 2, 0, e) }; };
+
+  /* ---------- lo negro: su borde de arriba en cada x ---------- */
+  const borde = (q: number, x: number) => {
+    const e = cae(tramo(q, T.baja[0], T.baja[1])), panza = H * (chico ? 0.1 : 0.15), c = 1 - Math.sqrt(Math.max(0, 1 - ((x - W / 2) / (W * 0.525)) ** 2)), f = suave(tramo(e, 0.55, 1));
+    return mez(cinta.cresta(W / 2) + panza * c * (1 - e ** 4), cinta.cresta(x), f) - (1 - e) * (cinta.cresta(W / 2) + panza + 4);
+  };
+
+  /* ---------- la luz sobre la página ---------- */
+  const gira = (u: number) => ADELANTE + VUELTAS * TAU * (1 - (1 - u ** 1.35) ** 2.15);
+  const sol = (q: number): Foco => {
+    const grande = chico ? H * 0.4 : Math.max(W * 0.36, H * 0.6), paso = chico ? W * 0.44 : Math.min(W * 0.19, 330), aparece = suave(tramo(q, T.baja[0], T.baja[0] + 0.22));
+    if (q <= suelta) return { x: mez(W / 2, orbita(ADELANTE, camara(suelta))[0], suave(tramo(q, T.baja[0], suelta))), y: borde(q, W / 2) + H * 0.03, R: grande, f: aparece };
+    /* se suelta con la velocidad que traía y dobla hacia la órbita */
+    const s = q - suelta, u = tramo(q, suelta, T.fin - 0.02), o = orbita(gira(u), camara(q)), fin = suave(tramo(u, 0.72, 1)), cx = caja.x + caja.w / 2, cy = caja.y + caja.h / 2, r = paso * mez(0.8, 1.12, (o[2] + 1) / 2);
+    return { x: mez(o[0], cx, fin * 0.75), y: mez(o[1], cy, fin * 0.75) + caida * s * Math.exp(-s / 0.085), R: mez(mez(grande, r, suave(tope(s / 0.3))), grande * 0.9, fin), f: aparece * (1 - suave(tramo(u, 0.74, 1))) };
   };
 
   const mide = () => {
     if (!activo) return; const b = stage.getBoundingClientRect(); W = b.width; H = b.height; chico = W < H; dpr = Math.min(chico ? 3 : 2, devicePixelRatio || 1, Math.sqrt(6e6 / (W * H)));
     svg.style.transform = ''; const q = svg.getBoundingClientRect(); caja = { x: q.left - b.left, y: q.top - b.top, w: q.width, h: q.height };
-    Z = Math.max(1, Math.min((chico ? 0.86 : 0.66) * W / caja.w, 0.56 * H / caja.h)); tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); pinta();
+    Z = Math.max(1, Math.min((chico ? 0.86 : 0.66) * W / caja.w, 0.56 * H / caja.h)); tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); papel.mide(W, H);
+    /* la luz se suelta cuando lo negro pasa por la parte de adelante de la órbita */
+    let a: number = T.baja[0], z: number = T.baja[1]; for (let i = 0; i < 20; i++) { const m = (a + z) / 2; if (borde(m, W / 2) + H * 0.03 < orbita(ADELANTE, camara(m))[1]) a = m; else z = m; } suelta = a; caida = (borde(a, W / 2) - borde(a - 0.02, W / 2)) / 0.02;
+    pinta();
+  };
+
+  /* ---------- la página, iluminada desde atrás de lo negro ---------- */
+  const ilumina = () => {
+    if (t < T.baja[0]) return papel.nada(); const l = sol(t), luces = [l];
+    /* la estela: lo que tarda el ojo en soltar una luz que pasa rápido */
+    for (let k = 1, a = l; k <= 14 && t - (k - 1) * 0.014 > suelta; k++) { const q = sol(Math.max(suelta, t - k * 0.014)); luces.push({ x: (q.x + a.x) / 2, y: (q.y + a.y) / 2, R: q.R * mez(1, 0.6, k / 14), f: q.f * (1 - k / 15) ** 1.2 * tope(Math.hypot(q.x - a.x, q.y - a.y) / (q.R * 0.7)) }); a = q; }
+    papel.pinta(luces, 1 - suave(tramo(t, suelta - 0.05, suelta + 0.8)));
   };
 
   const pinta = () => {
-    const c = camara(), p = donde(Math.max(0, t)), an = donde(Math.max(0, t - 0.012)), v = Math.hypot(p[0] - an[0], p[1] - an[1]) / 0.012, ang = Math.atan2(p[1] - an[1], p[0] - an[0]);
-    svg.style.transform = t < T.camara[1] ? `translate(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px) scale(${c.z.toFixed(5)})` : '';
+    const c = camara(); svg.style.transform = t < T.camara[1] ? `translate(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px) scale(${c.z.toFixed(5)})` : '';
+    ilumina();
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tela.width, tela.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    /* lo oscuro: toda la pantalla, que baja con el borde curvo hasta ser la franja */
-    const e = cae(tramo(t, T.baja[0], T.baja[1])), f = cae(tramo(t, T.piso[0], T.piso[1])), panza = H * (chico ? 0.1 : 0.15), curvo = (x: number) => 1 - Math.sqrt(Math.max(0, 1 - ((x - W / 2) / (W * 0.525)) ** 2));
-    /* un arco parejo, igual que el telón; la curva de la franja recién aparece cuando se apoya */
-    const m = cinta.medio, r = cinta.alto / 2, ea = suave(tramo(e, 0.45, 1)), fa = suave(tramo(f, 0.35, 1));
-    cinta.contorno(g, (x, y, abajo) => (abajo ? mez(m + r, y, fa) + (1 - f) * (H * 0.34 + panza) - panza * 0.6 * curvo(x) * Math.sin(Math.PI * f) : mez(m - r, y, ea) - (1 - e) * (H * 1.02 + panza) + panza * curvo(x) * (1 - e ** 3)));
-    g.fillStyle = TINTA; g.fill(); g.save(); g.clip();
-    /* la luz sobre lo oscuro */
-    const s = caja.w * Z / LARGO, enFranja = suave(tramo(t, T.gira, T.entra)), R = mez(chico ? 92 * s : 80 * s, cinta.alto * 3.2, enFranja), fuerza = suave(tramo(t, 0, 0.3)) * (1 - tramo(t, T.sale - 0.06, T.sale));
-    luz(g, p, R, fuerza * mez(0.94, 1, enFranja), Math.min(0.5, v / 4200), ang);
-    if (e < 1) grano(g, tela.width, tela.height, 0.07 * (1 - e));
-    /* "eve", encendida por donde pasó la luz */
-    if (e < 0.999) { g.save(); g.translate(caja.x + caja.w / 2 + c.x, caja.y + caja.h / 2 + c.y); g.scale(caja.w / LARGO * c.z, caja.h / ALTO * c.z); g.translate(-LARGO / 2, -ALTO / 2); if (logo.listo) { g.fillStyle = '#faf9f5'; g.fill(logo.forma); } else logo.pinta(g); g.restore(); }
-    /* las palabras de la franja */
-    const L = t > T.gira ? cinta.palabras(g, p[0]) : []; g.restore(); if (L.length) cinta.escapa(g, L);
-    /* lo que se escapa sobre el papel */
-    if (t > T.baja[0]) { g.save(); g.globalCompositeOperation = 'destination-over'; luzPapel(g, p, R * 1.1, fuerza * 0.9); g.restore(); }
-    final = p;
+    cinta.loma(g, (x) => borde(t, x)); g.fillStyle = TINTA; g.fill(); g.save(); g.clip();
+    /* "eve": una ventana en lo negro */
+    if (t < T.baja[1]) {
+      const u = tramo(t, T.pasa[0], T.pasa[1]), x = mez(-30, 146, mez(u, suave(u), 0.35)), y = 25 - 7 * Math.sin(Math.PI * u);
+      g.save(); g.translate(caja.x + caja.w / 2 + c.x, caja.y + caja.h / 2 + c.y); g.scale(caja.w / LARGO * c.z, caja.h / ALTO * c.z); g.translate(-LARGO / 2, -ALTO / 2);
+      logo.pinta(g, [x, y], suave(tramo(t, 0, 0.16)), tramo(t, T.prende[0], T.prende[1])); g.restore();
+    }
+    /* las palabras de la franja entran corriendo desde la derecha y se calman */
+    const f = tramo(t, T.franja[0], T.franja[1]); if (f > 0) cinta.palabras(g, W * (1 - f) ** 3.4, suave(tope(f / 0.12)));
+    g.restore();
   };
 
-  const fin = () => { activo = false; svg.style.transform = ''; tela.width = tela.height = 1; tela.style.display = 'none'; const b = stage.getBoundingClientRect(); dispatchEvent(new CustomEvent('eve:luz', { detail: [tope(final[0], 0, W) + b.left, final[1] + b.top] })); };
+  const fin = () => {
+    activo = false; nacio.fill(-99); svg.style.transform = ''; for (const c of [tela, fondo]) { c.width = c.height = 1; c.style.display = 'none'; }
+    const b = stage.getBoundingClientRect(); dispatchEvent(new CustomEvent('eve:luz', { detail: [caja.x + caja.w / 2 + b.left, caja.y + caja.h / 2 + b.top] }));
+  };
 
   mide();
   return {
     get activo() { return activo; },
     get apuro() { return apuro; },
     get cam() { return camara(); },                            // la portada entera se aleja junto con el logo
-    get rol() { return activo ? tramo(t, 1.75, 2.2) : 1; },
+    get rol() { return activo ? tramo(t, 2.1, 2.6) : 1; },
     /* cuánto más rápido gira la órbita: salen lanzados y se van calmando */
-    get impulso() { return activo && t > T.baja[0] ? 1 + 24 * Math.exp(-2.6 * (t - T.baja[0])) : 1; },
+    get impulso() { return activo && t > suelta ? 1 + 26 * Math.exp(-2.4 * (t - suelta)) : 1; },
+    /* cada proyecto: 0 = todavía no está, 1 = ya terminó de aparecer */
+    nace: (i: number) => (nacio[i] === -99 ? 1 : nacio[i] < 0 ? 0 : tope((t - nacio[i]) / 0.62)),
     apura: () => { if (activo) apuro = 4; },
     termina: () => { if (activo) fin(); },
     mide,
     paso(dt: number) {
       if (!activo) return; t += dt * apuro;
-      /* las letras se iluminan en pasos cortos y parejos: se ve igual en cualquier pantalla */
-      const s = caja.w * Z / LARGO, sy = caja.h * Z / ALTO; for (; hecho < Math.min(t, T.gira); hecho += 1 / 200) { const p = donde(hecho); if (!logo.listo || hecho < T.cruza) logo.paso([(p[0] - W / 2) / s + LARGO / 2, (p[1] - H * 0.5) / sy + ALTO / 2], 1 / 200, suave(tramo(hecho, 0, 0.22))); }
+      if (t >= suelta) {
+        /* aparecen cuando la luz pasa por su lugar */
+        if (!falta.length) for (let i = 0; i < n; i++) falta[i] = ((((angulo(i) - ADELANTE) % TAU) + TAU) % TAU) - angulo(i);
+        const u = tramo(t, suelta, T.fin - 0.02), va = gira(u) - ADELANTE; for (let i = 0; i < n; i++) if (nacio[i] < 0 && nacio[i] > -99 && (va >= falta[i] + angulo(i) || u > 0.62)) nacio[i] = t;
+      }
       if (t >= T.fin) fin(); else pinta();
     },
   };

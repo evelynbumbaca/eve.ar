@@ -20,7 +20,7 @@ import LogoEve from './LogoEve.astro';
 
 const works = projects.slice(0, 6);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-/* lo que hace: va escrito en la cinta con ondas, en este mismo orden (ver scripts/cinta.ts). [palabra, filtro de Trabajos] */
+/* lo que hace: va escrito en la franja negra apoyada en el borde de abajo, en este mismo orden (ver scripts/cinta.ts). [palabra, filtro de Trabajos] */
 const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion'], ['UX/UI', 'uxui'], ['Editorial', 'editorial']];
 ---
 
@@ -63,6 +63,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       <p class="bn-name-slot" aria-hidden="true" data-eve><LogoEve /></p>
     </div>
 
+    <canvas class="fondo" data-fondo aria-hidden="true"></canvas>
     <canvas class="cinta" data-cinta aria-hidden="true"></canvas>
     <canvas class="tela" data-tela aria-hidden="true"></canvas>
     <p class="meta m-rol mono" data-intro-role data-es="Diseñadora multimedia y UX/UI" data-en="Multimedia & UX/UI designer">Diseñadora multimedia y UX/UI</p>
@@ -183,20 +184,23 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
   .ccap:not(.on-photo) .ccap-m { margin-top: 0; }
   .ccap i { font: 500 0.8125rem var(--sans); font-style: normal; white-space: nowrap; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 
-  /* ---------- lo que hace: una franja en curva, con una luz entre palabra y palabra ----------
-     La franja se dibuja en el lienzo. La lista es la misma en texto: la usan los lectores de pantalla, el
+  /* ---------- lo que hace: una franja finita, pegada al borde de abajo ----------
+     Se dibuja en el lienzo (scripts/cinta.ts). La lista es la misma en texto: la usan los lectores de pantalla, el
      teclado y los buscadores, y se ve como una franja derecha si no hay JavaScript. */
   .cinta { position: absolute; left: 0; top: 0; width: 100%; z-index: 510; pointer-events: none; }
   .hago {
-    position: absolute; z-index: 510; left: 0; right: 0; bottom: calc(clamp(18px, 3.4vh, 34px) + 40px); display: flex; justify-content: space-around; gap: 0 1em; list-style: none; margin: 0; padding: 0.5em var(--pad);
-    background: var(--ink); color: var(--paper); font: 500 clamp(1.1rem, 5vw, 4.4rem)/1.1 var(--sans); letter-spacing: -0.03em; white-space: nowrap;
+    position: absolute; z-index: 510; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; gap: 0 1em; list-style: none; margin: 0; padding: 0.7em var(--pad);
+    background: var(--ink); color: var(--paper); font: 500 clamp(1rem, 2vw, 2.4rem)/1.1 var(--sans); letter-spacing: -0.03em; white-space: nowrap;
   }
   :global(html.con-js) .hago { width: 1px; height: 1px; right: auto; padding: 0; overflow: hidden; clip-path: inset(50%); }
   .stage.apunta { cursor: pointer; }
   /* la entrada arranca en lo oscuro: así, desde el primer instante */
   :global(html.arranque) .stage { background: var(--ink); }
   :global(html.arranque) :is(.cinta, .meta, .card, .bn-name-slot) { visibility: hidden; }
-  .tela { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 640; pointer-events: none; }
+  /* en la entrada: `tela` es lo negro; `fondo`, la luz sobre la página, por debajo del logo y de los trabajos */
+  .tela, .fondo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tela { z-index: 640; }
+  .fondo { z-index: 2; }
 
   /* ---------- meta ---------- */
   .meta {
@@ -208,12 +212,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
     .m-bl, .m-rol { max-width: calc(100vw - var(--pad) * 2); line-height: 1.5; }
   }
   .m-bl { opacity: 0; }
-  /* con la cinta puesta, en compu va arriba, a la altura del menú; al bajar pasa a su lugar de siempre, abajo */
-  @media (min-width: 641px) and (min-aspect-ratio: 1/1) {
-    .m-rol { bottom: auto; top: calc(clamp(16px, 2.4vw, 28px) + 9px); translate: 0 -50%; line-height: 1; }
-    /* sin animación, el logo chico del menú se ve desde el principio: el texto va a su lado */
-    :global(html:not(.morph-on)) .m-rol { left: calc(var(--pad) + 68px); }
-  }
+  .m-rol { bottom: calc(var(--loma, 58px) + clamp(18px, 2.7vh, 26px)); }   /* apoyado arriba de la franja */
   @media (prefers-reduced-motion: no-preference) {
       @keyframes cue { 0%, 100% { transform: scaleY(0.35); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
   }
@@ -280,6 +279,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
 <script>
   import { arranque, DURA } from '../scripts/arranque';
   import { cinta as armaCinta } from '../scripts/cinta';
+  import { rebota } from '../scripts/luz';
   const intro = document.querySelector<HTMLElement>('[data-intro]');
   const stage = document.querySelector<HTMLElement>('[data-stage]');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
@@ -425,10 +425,11 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         const m = ORB_BW * 0.375 / ORB_F * f * (1 - 0.15 * Math.max(0, -Math.sin(a)));
         sobre = Math.max(sobre, m - y); bajo = Math.max(bajo, y + m);
       }
-      const MENU = 56, rolArriba = !!roleEl && roleEl.offsetTop < H * 0.3, piso = Math.max(18, Math.min(34, H * 0.034)) + (rolArriba ? 0 : (roleEl?.offsetHeight ?? 14) + Math.min(24, H * 0.022));
-      const lugar = cinta?.mide(W, H, piso, document.documentElement.classList.contains('arranque') ? DURA : 0, H - piso - MENU - sobre - bajo + (rolArriba ? 10 : -14));   // los proyectos pasan por delante: apenas pueden pisar el borde negro, nunca las letras
-      const libre = lugar ? H - lugar.piso - lugar.alto - MENU - sobre - bajo : 0;
-      UP = lugar ? Math.min(0, Math.round(MENU + libre * 0.54 + sobre - H / 2)) : 0;
+      const lugar = cinta?.mide(W, H, document.documentElement.classList.contains('arranque') ? DURA : 0);
+      stage.style.setProperty('--loma', (lugar?.puntas ?? 0).toFixed(0) + 'px');
+      // en el celu el texto de abajo ocupa casi todo el ancho: los trabajos pasan por arriba de él
+      const MENU = 56, rol = roleEl && roleEl.offsetWidth > W * 0.45 ? H - roleEl.offsetTop + 10 : 0, piso = lugar ? Math.max(lugar.medio + 12, rol) : 0;
+      UP = lugar ? Math.min(0, Math.round(MENU + (H - piso - MENU - sobre - bajo) * 0.5 + sobre - H / 2)) : 0;
       stage.style.setProperty('--sube', UP.toFixed(1) + 'px');
       // el logo se apoya en píxeles enteros: así la intro lo dibuja exactamente donde después lo pinta el navegador
       const dib = eve?.querySelector('svg');
@@ -484,7 +485,9 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         const y = mix(ob.y * cam.z + up + cam.y, Y, g);
         const z = mix(ob.z, 0, g), ry = mix(ob.ry, 0, g);
         const el = cards[i];
-        const ap = lejos[i] * (1 - g), s = mix(ob.s * cam.z, S, g), rot = mix(0, R, g), o = mix(1, O, g) * (1 - 0.78 * ap), bl = ob.blur * (1 - g);
+        /* en la entrada aparecen cuando pasa la luz: primero son claridad y enseguida se define la imagen */
+        const na = luz?.activo ? luz.nace(i) : 1, brota = na < 1 ? mix(0.6, 1, rebota(na, 1.1)) : 1;
+        const ap = lejos[i] * (1 - g), s = mix(ob.s * cam.z, S, g) * brota, rot = mix(0, R, g), o = mix(1, O, g) * (1 - 0.78 * ap) * clamp01(na / 0.3), bl = ob.blur * (1 - g);
         const tx = sy * -7 * w * g, ty = sx * 9 * w * g;       // inclinación 3D con el cursor
         el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ry + ty).toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
         el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : '';   // las de atrás, un poco desenfocadas
@@ -496,7 +499,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         // en la órbita, la mitad de adelante pasa por delante de "eve" (logo en 500) y la de atrás, por detrás
         el.style.zIndex = String(g < 0.5 ? (ob.c > 0 ? 520 + Math.round(ob.c * 40) : 200 + Math.round(ob.c * 100)) : 700 - Math.round(r * 10));
         el.style.pointerEvents = o < 0.3 ? 'none' : 'auto';
-        el.style.setProperty('--dim', mix((1 - ob.c) / 2 * 0.5, dim, g).toFixed(3));
+        el.style.setProperty('--dim', Math.max(mix((1 - ob.c) / 2 * 0.5, dim, g), 1 - smooth(clamp01((na - 0.1) / 0.62))).toFixed(3));
         const capRing = clamp01((ob.c - 0.9) / 0.1) * (1 - clamp01(g / 0.3));   // nombre de la que pasa por delante
         el.style.setProperty('--cap', Math.max(capRing, cap * clamp01((g - 0.7) / 0.3)).toFixed(3));
       }
@@ -759,9 +762,12 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       addEventListener('load', () => { measure(); luz?.mide(); measureLetters(); kick(); }, { once: true });
       measure(); su = prevSu = scrollU();
       /* la entrada: la luz que muestra el logo y lo oscuro que baja */
-      const tela = document.querySelector<HTMLCanvasElement>('[data-tela]'), raiz = document.documentElement;
-      if (eve && tela && cinta && raiz.classList.contains('arranque') && su < 0.05) {
-        luz = arranque({ stage, eve, tela, cinta, demora: raiz.classList.contains('pt-in') ? 0.4 : 0.05 });
+      const tela = document.querySelector<HTMLCanvasElement>('[data-tela]'), fondo = document.querySelector<HTMLCanvasElement>('[data-fondo]'), raiz = document.documentElement;
+      if (eve && tela && fondo && cinta && raiz.classList.contains('arranque') && su < 0.05) {
+        luz = arranque({
+          stage, eve, tela, fondo, cinta, n: N, demora: raiz.classList.contains('pt-in') ? 0.4 : 0.05, angulo: (i) => (i / N + spin) * Math.PI * 2,
+          orbita: (th, c) => { const o = ring(0, th / (Math.PI * 2)), f = PERSP / (PERSP - o.z); return [W / 2 + (o.x * c.z + c.x) * f, H / 2 + UP + (o.y * c.z + c.y) * f, Math.sin(th)]; },
+        });
         try { sessionStorage.setItem('eve-arranque', '1'); } catch { /* sin memoria: se vuelve a ver */ }
         ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => luz?.apura(), { passive: true, once: true }));
       }
