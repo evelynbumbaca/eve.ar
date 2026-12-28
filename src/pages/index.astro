@@ -4,7 +4,7 @@ import HomeIntro from '../components/HomeIntro.astro';
 import PacksSection from '../components/PacksSection.astro';
 import Testimonials from '../components/Testimonials.astro';
 import FloatingCta from '../components/FloatingCta.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import Cierre from '../components/Cierre.astro';
 
 const SHOW_REVIEWS = false;
 ---
@@ -12,6 +12,7 @@ const SHOW_REVIEWS = false;
 <Base>
   {/* gate: activa el modo enhanced antes del primer paint */}
   <script is:inline>
+    document.documentElement.classList.add('con-js');
     try {
       var _f = matchMedia('(hover:hover) and (pointer:fine)').matches;
       var _r = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -29,6 +30,6 @@ const SHOW_REVIEWS = false;
   <PacksSection />
   {/* Reseñas ocultas hasta tener testimonios reales: para mostrarlas, poner SHOW_REVIEWS en true */}
   {SHOW_REVIEWS && <Testimonials />}
-  <SiteFooter big />
+  <Cierre />
   <FloatingCta />
 </Base>

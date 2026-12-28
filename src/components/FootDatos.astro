@@ -1,0 +1,67 @@
+---
+/* ============================================================
+   FootDatos — lugar, mail, redes y base legal.
+   Va al pie de todas las páginas (SiteFooter) y, en una sola fila
+   y sobre negro, en el cartel final de la portada (Cierre).
+   ============================================================ */
+import { social, site } from '../data/site';
+import T from './T.astro';
+
+const { cartel = false } = Astro.props;
+---
+
+<div class:list={['foot-datos', { cartel }]}>
+  <div class="foot-grid">
+    <p class="foot-place">
+      <svg class="flag" viewBox="0 0 32 20" width="21" height="13" aria-hidden="true">
+        <rect width="32" height="20" rx="2" fill="#74ACDF" />
+        <rect y="6.67" width="32" height="6.66" fill="#fff" />
+        <circle cx="16" cy="10" r="2.3" fill="#F6B40E" />
+        <rect x="0.25" y="0.25" width="31.5" height="19.5" rx="1.9" fill="none" stroke="rgba(22,21,15,0.2)" stroke-width="0.5" />
+      </svg>
+      Buenos Aires, Argentina
+    </p>
+    <a class="foot-mail" href={`mailto:${site.email}`}>{site.email}</a>
+    <nav class="foot-social" aria-label="Redes">
+      {social.map((s) => (
+        <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+      ))}
+    </nav>
+  </div>
+
+  <div class="foot-base">
+    <span>© {new Date().getFullYear()} {site.name} — {site.domain}</span>
+    <span><T k="footer.rights" /></span>
+  </div>
+</div>
+
+<style>
+  .foot-grid {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px 24px; padding: 22px 0; color: var(--ink-60);
+  }
+  .foot-place {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0;
+    font-family: var(--sans); font-size: var(--fs-small); letter-spacing: 0.02em;
+  }
+  .foot-place .flag { display: block; flex: none; border-radius: 2px; }
+  .foot-social { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-social a, .foot-mail {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--sans); font-size: var(--fs-small); letter-spacing: 0.02em; transition: opacity 0.2s var(--ease);
+  }
+  .foot-social a:hover, .foot-mail:hover { opacity: 0.55; }
+  .foot-base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(40px, 7vh, 72px);
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink-50);
+  }
+
+  /* en el cartel: todo en una fila, claro sobre negro */
+  .cartel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; }
+  .cartel .foot-grid { flex: 1 1 auto; justify-content: flex-start; gap: 0 clamp(20px, 2.6vw, 44px); padding: 0; color: rgba(250, 249, 245, 0.74); }
+  .cartel .foot-base { gap: 0 18px; margin: 0; color: rgba(250, 249, 245, 0.56); }
+  @media (max-width: 760px) {
+    .cartel .foot-grid { justify-content: space-between; }
+    .cartel .foot-base { width: 100%; justify-content: space-between; padding-top: 6px; }
+  }
+</style>

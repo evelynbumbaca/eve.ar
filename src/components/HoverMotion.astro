@@ -1,8 +1,9 @@
 ---
 /* ============================================================
    HoverMotion — respuesta al mouse de TODA la web (solo compu).
-   · Botones [data-btn]: se llenan de color desde el punto por donde entra
-     el mouse, y se corren unos px hacia él. Colores: --fill / --fill-ink.
+   · Botones [data-btn]: llevan un puntito de luz después del texto. Al apuntarlos, la luz
+     se abre desde ahí y los llena, y se corren unos px hacia el mouse; en el celu, al tocarlos.
+     Colores: --fill / --fill-ink (encendido) y --punto (la luz en reposo).
    · Fotos (IMG): se inclinan apenas hacia el cursor; en las tarjetas, la
      imagen de adentro se corre al revés (profundidad).
    · Cajas con texto (BOX): se levantan unos px. Los packs lo hacen por CSS.
@@ -13,12 +14,18 @@
 
 <style is:global>
   [data-btn][data-btn] {
-    position: relative; overflow: hidden; isolation: isolate;
+    position: relative; overflow: hidden; isolation: isolate; gap: 0;
     translate: var(--tx, 0px) var(--ty, 0px);
     transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), opacity 0.45s var(--ease-out),
       transform 0.55s var(--ease-out), translate 0.5s cubic-bezier(0.34, 1.5, 0.5, 1), scale 0.3s var(--ease-out);
   }
-  /* el círculo de color que crece desde el cursor, por detrás del texto */
+  /* el puntito de luz */
+  [data-btn]::after {
+    content: ''; flex: none; width: 0.46em; height: 0.46em; margin-left: 0.78em; border-radius: 50%;
+    background: var(--punto, var(--orange)); box-shadow: 0 0 0.95em 0.14em color-mix(in srgb, var(--punto, var(--orange)) 62%, transparent);
+    transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), scale 0.5s cubic-bezier(0.34, 1.9, 0.5, 1);
+  }
+  /* la luz abierta: crece desde el puntito, por detrás del texto */
   [data-btn]::before {
     content: ''; position: absolute; z-index: -1; pointer-events: none;
     left: var(--bx, 50%); top: var(--by, 50%); width: var(--bd, 640px); aspect-ratio: 1; border-radius: 50%;
@@ -27,13 +34,20 @@
   }
   @media (hover: hover) and (pointer: fine) {
     [data-btn][data-btn]:not([disabled]):hover { color: var(--fill-ink, #fff) !important; }
+    [data-btn]:not([disabled]):hover { border-color: var(--fill, var(--orange)); }
     [data-btn]:not([disabled]):hover::before { transform: translate(-50%, -50%) scale(1); }
+    [data-btn]:not([disabled]):hover::after { background: var(--punto-on, var(--fill-ink, #fff)); box-shadow: 0 0 0.95em 0.14em color-mix(in srgb, var(--punto-on, var(--fill-ink, #fff)) 55%, transparent); scale: 1.28; }
+  }
+  @media (hover: none) {
+    [data-btn][data-btn]:not([disabled]):active { color: var(--fill-ink, #fff) !important; }
+    [data-btn]:not([disabled]):active::before { transform: translate(-50%, -50%) scale(1); transition-duration: 0.35s; }
+    [data-btn]:not([disabled]):active::after { background: var(--punto-on, var(--fill-ink, #fff)); }
   }
   [data-btn][data-btn]:focus-visible { color: var(--fill-ink, #fff) !important; }
   [data-btn]:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
   [data-btn]:not([disabled]):active { scale: 0.97; }
   @media (prefers-reduced-motion: reduce) {
-    [data-btn][data-btn], [data-btn]::before { transition: none; }
+    [data-btn][data-btn], [data-btn]::before, [data-btn]::after { transition: none; }
     [data-btn]:not([disabled]):active { scale: none; }
   }
 
@@ -42,21 +56,27 @@
 </style>
 
 <script>
+  import { luzDe } from '../scripts/luz-boton';
+
+  /* de dónde sale la luz de cada botón y hasta dónde tiene que crecer */
+  document.querySelectorAll<HTMLElement>('[data-btn]').forEach((b) => {
+    const desde = () => {
+      const [x, y] = luzDe(b), w = b.offsetWidth;
+      b.style.setProperty('--bx', `${x.toFixed(1)}px`); b.style.setProperty('--by', `${y.toFixed(1)}px`);
+      b.style.setProperty('--bd', `${(Math.hypot(Math.max(x, w - x), y) * 2.08).toFixed(0)}px`);
+    };
+    ['pointerenter', 'pointerdown', 'focus'].forEach((e) => b.addEventListener(e, desde));
+  });
+
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     /* ---------- botones ---------- */
     document.querySelectorAll<HTMLElement>('[data-btn]').forEach((b) => {
-      const spot = (e: PointerEvent) => {
-        const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        b.style.setProperty('--bx', `${x.toFixed(0)}px`); b.style.setProperty('--by', `${y.toFixed(0)}px`);
-        b.style.setProperty('--bd', `${(Math.hypot(r.width, r.height) * 2.1).toFixed(0)}px`);
-      };
-      b.addEventListener('pointerenter', spot);
       b.addEventListener('pointermove', (e) => {
         const r = b.getBoundingClientRect();
         b.style.setProperty('--tx', `${(((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(1)}px`);
         b.style.setProperty('--ty', `${(((e.clientY - r.top) / r.height - 0.5) * 6).toFixed(1)}px`);
       }, { passive: true });
-      b.addEventListener('pointerleave', (e) => { spot(e); b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
+      b.addEventListener('pointerleave', () => { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
     });
 
     /* ---------- cajas ---------- */

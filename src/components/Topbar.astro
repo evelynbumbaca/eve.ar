@@ -41,6 +41,9 @@ import LogoEve from './LogoEve.astro';
   .wordmark::after, .lang::after, .burger::after { content: ''; position: absolute; inset: -14px -10px; min-height: 44px; }
   .wordmark { color: #fff; /* difference -> legible sobre cualquier fondo */ }
   .wordmark span { display: block; }
+  /* sobre el cartel del final ya está el logo gigante: el chico se esconde */
+  .wordmark { transition: opacity 0.35s var(--ease); }
+  :global(html.con-cartel) .wordmark { opacity: 0; pointer-events: none; }
   .wordmark :global(svg) { display: block; height: 15px; width: auto; }
   /* celu: el logo un poco más grande, a la par del menú */
   @media (max-width: 640px) { .wordmark :global(svg) { height: 19px; } .topbar { align-items: center; } }

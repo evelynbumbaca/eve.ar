@@ -1,0 +1,146 @@
+---
+/* ============================================================
+   Cierre — el final de la portada (#contacto).
+   1. Al bajar, el punto de luz de la portada vuelve y escribe la "v" del logo.
+   2. Se mete en la bolita de la v y nos lleva adentro: queda todo negro.
+   3. En lo oscuro prende "Trabajemos juntos", se queda de punto final, abre
+      el botón y cae en la v: se enciende el logo entero.
+   4. El formulario pasa por encima como una hoja, y abajo de todo vuelve el cartel.
+   La parte 1 y 2 la maneja el scroll; la 3 corre sola (si se baja rápido, se apura).
+   El movimiento está en scripts/cierre.ts. Sin JavaScript o con "reducir movimiento"
+   queda el cartel ya armado y la hoja que le pasa por encima.
+   ============================================================ */
+import { link } from '../lib/link';
+import T from './T.astro';
+import ContactForm from './ContactForm.astro';
+import FootDatos from './FootDatos.astro';
+import LogoEve from './LogoEve.astro';
+---
+
+<footer class="cierre" id="contacto" data-cierre>
+  <div class="ci-fijo" data-ci-fijo>
+    <div class="ci-cartel" data-ci-cartel>
+      <div class="ci-cab">
+        <h2 class="ci-t" data-ci-t><T class="ci-p" es="Trabajemos" en="Let's work" /> <span class="ci-fin-t"><T class="ci-p" es="juntos" en="together" /><i class="ci-punto" data-ci-punto></i></span></h2>
+        <a class="ci-btn" href={link('/contacto/')} data-form data-btn data-ci-btn><T es="Contame tu proyecto" en="Tell me about your project" /></a>
+      </div>
+      <div class="ci-marco">
+        <div class="ci-eve" data-ci-eve aria-hidden="true">
+          <i class="ci-brasa"></i>
+          <LogoEve class="ci-logo" />
+          <svg class="ci-prende" viewBox="0 0 141.732 51.6241" data-ci-prende>
+            <defs>
+              <radialGradient id="ci-g" gradientUnits="userSpaceOnUse" cx="54" cy="15" r="1">
+                <stop offset="0.66" stop-color="#faf9f5" /><stop offset="0.8" stop-color="#f3b9a2" /><stop offset="0.9" stop-color="#e2552d" /><stop offset="1" stop-color="#e2552d" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="ci-f" gradientUnits="userSpaceOnUse" cx="54" cy="15" r="30">
+                <stop offset="0" stop-color="#e2552d" stop-opacity="0.85" /><stop offset="0.4" stop-color="#e2552d" stop-opacity="0.32" /><stop offset="1" stop-color="#e2552d" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path fill="url(#ci-f)" data-ci-foco /><path fill="url(#ci-g)" data-ci-onda />
+          </svg>
+          <i class="ci-bola" data-ci-bola></i>
+        </div>
+      </div>
+      <FootDatos cartel />
+    </div>
+    <canvas class="ci-tela" data-ci-tela aria-hidden="true"></canvas>
+    <i class="ci-halo" data-ci-halo aria-hidden="true"></i>
+    <i class="ci-luz" data-ci-luz aria-hidden="true"></i>
+  </div>
+  <div class="ci-tramo" aria-hidden="true"></div>
+
+  <div class="ci-hoja" data-ci-hoja>
+    <div class="wrap">
+      <p class="ci-lead rise"><T es="Contame tu proyecto" en="Tell me about your project" /></p>
+      <ContactForm />
+    </div>
+  </div>
+  <div class="ci-abajo" aria-hidden="true"></div>
+</footer>
+
+<style>
+  /* ---------- capas: el cartel queda quieto y la hoja le pasa por encima ---------- */
+  .cierre { position: relative; overflow: clip; --ra: clamp(26px, 3.2vw, 48px); }
+  .ci-fijo { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; color: var(--paper); }
+  /* el negro llega hasta el fondo de la pantalla aunque en el celu se esconda la barra del navegador */
+  .ci-fijo::before { content: ''; position: absolute; inset: 0 0 auto; height: 100lvh; background: var(--ink); }
+  .ci-tramo { height: 100svh; }
+  :global(html.morph-on) .ci-tramo { height: 270svh; }
+  .ci-abajo { height: 100lvh; }
+  .ci-hoja { position: relative; z-index: 2; background: var(--paper); border-radius: var(--ra); padding-block: calc(var(--sp-page) + var(--ra) * 0.4) clamp(48px, 8vh, 88px); }
+  .ci-lead {
+    margin-bottom: clamp(36px, 6.4vh, 64px); font-family: var(--serif); font-weight: 300; font-size: var(--fs-h1);
+    line-height: 1.04; letter-spacing: -0.02em; color: var(--ink);
+  }
+
+  /* ---------- el cartel ---------- */
+  .ci-cartel {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    padding: clamp(58px, 9.4svh, 96px) var(--pad) clamp(10px, 1.8svh, 20px);
+  }
+  .ci-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  .ci-t {
+    margin: 0; font-family: var(--sans); font-weight: 300; font-size: min(var(--fs-h1), 11.6svh); line-height: 1.12;
+    letter-spacing: -0.035em; white-space: nowrap; color: var(--paper); transform-origin: 0 0;
+  }
+  .ci-fin-t { white-space: nowrap; }
+  .ci-punto { display: inline-block; width: 0.135em; height: 0.135em; margin-left: 0.055em; border-radius: 50%; background: var(--orange); }
+  .ci-btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: clamp(48px, 4.4vw, 66px); padding: 0 clamp(26px, 2.5vw, 38px); border-radius: 99px;
+    background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 500; font-size: clamp(1rem, 1.25vw, 1.25rem); letter-spacing: -0.005em; white-space: nowrap;
+  }
+  .ci-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+  /* el logo entero, lo más grande que entre */
+  .ci-marco { flex: 1; min-height: 0; margin-block: clamp(10px, 2.4svh, 30px) clamp(8px, 2svh, 24px); container-type: size; display: grid; align-items: end; }
+  .ci-eve { position: relative; width: 100%; width: min(100cqw, 100cqh * 2.7455); aspect-ratio: 141.732 / 51.6241; }
+  .ci-eve :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ci-prende { display: none !important; }
+  /* la bolita de la v, encendida */
+  .ci-bola { position: absolute; left: 38.1%; top: 29.15%; width: 5.9%; aspect-ratio: 1; border-radius: 50%; background: var(--orange); translate: -50% -50%; }
+  .ci-brasa {
+    position: absolute; left: 38.1%; top: 29.15%; width: 62%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(226, 85, 45, 0.62), rgba(226, 85, 45, 0.24) 34%, rgba(226, 85, 45, 0.07) 66%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ci-brasa { animation: ci-respira 4.6s ease-in-out infinite; }
+    @keyframes ci-respira { 50% { opacity: 0.66; scale: 0.93; } }
+  }
+
+  /* celu y pantallas angostas: título en dos renglones y botón de todo el ancho */
+  @media (max-aspect-ratio: 1/1) {
+    .ci-cartel { padding-top: clamp(64px, 11svh, 104px); }
+    .ci-cab { flex-direction: column; align-items: stretch; gap: clamp(18px, 3.2svh, 30px); }
+    .ci-t { font-size: min(18.6vw, 13svh); line-height: 0.98; letter-spacing: -0.045em; }
+    .ci-t > :global(.ci-p) { display: block; width: max-content; }
+    .ci-btn { min-height: 56px; }
+  }
+  @media (max-aspect-ratio: 1/1) and (min-width: 700px) { .ci-btn { align-self: flex-start; padding-inline: 38px; } }
+
+  /* ---------- mientras corre la escena ---------- */
+  .ci-tela { position: absolute; left: 0; top: 0; width: 100%; height: 100lvh; pointer-events: none; display: none; }
+  .ci-luz, .ci-halo { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; }
+  .ci-luz { --r: 10px; z-index: 3; }
+  .ci-luz::before { content: ''; position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; background: var(--orange); transform: var(--f, none); }
+  .ci-halo { --h: 90px; z-index: 2; }
+  .ci-halo::before { content: ''; position: absolute; left: calc(var(--h) * -1); top: calc(var(--h) * -1); width: calc(var(--h) * 2); height: calc(var(--h) * 2); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--orange) 50%, transparent), color-mix(in srgb, var(--orange) 18%, transparent) 40%, transparent); }
+
+  .ci-fijo.viva .ci-tela { display: block; }
+  .ci-fijo.viva:not(.negro)::before { display: none; }
+  .ci-fijo.viva:not(.negro) .ci-cartel { opacity: 0; pointer-events: none; }
+  .ci-fijo.pasa { visibility: hidden; }
+  /* el cartel armándose */
+  .ci-fijo.arma :global(.ci-p) {
+    --x: -9; margin: -0.2em -0.1em; padding: 0.2em 0.1em; color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: linear-gradient(90deg, var(--paper) calc((var(--x) - 2.3) * 1em), #f2ab91 calc((var(--x) - 1.2) * 1em), var(--orange) calc((var(--x) - 0.42) * 1em), #ff9a72 calc((var(--x) + 0.02) * 1em), transparent calc((var(--x) + 0.14) * 1em));
+  }
+  .ci-fijo.arma :global(.ci-logo), .ci-fijo.arma .ci-bola, .ci-fijo.arma .ci-brasa, .ci-fijo.arma .ci-punto { visibility: hidden; }
+  .ci-fijo.arma .ci-prende { display: block !important; }
+  .ci-fijo.arma .ci-btn { pointer-events: none; }
+</style>
+
+<script>
+  import { cierre } from '../scripts/cierre';
+  const raiz = document.querySelector<HTMLElement>('[data-cierre]');
+  if (raiz && !matchMedia('(prefers-reduced-motion: reduce)').matches) cierre(raiz);
+</script>

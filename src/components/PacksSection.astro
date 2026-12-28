@@ -422,7 +422,7 @@ const pack = (p: { fullName: string }) => `Pack ${p.fullName.split(' ').pop()}`;
       background: var(--paper);
       color: var(--ink);
     }
-    .pack.is-featured:has(.pk-full.show) .pk-cta-btn { background: var(--orange); color: #fff; --fill: var(--paper); --fill-ink: var(--ink); }
+    .pack.is-featured:has(.pk-full.show) .pk-cta-btn { background: var(--orange); color: #fff; --fill: var(--paper); --fill-ink: var(--ink); --punto-on: var(--orange); }
     .pack:has(.pk-full.show) .pk-tag {
       background: var(--paper);
       color: var(--ink);
@@ -444,7 +444,7 @@ const pack = (p: { fullName: string }) => `Pack ${p.fullName.split(' ').pop()}`;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
-  .pack.is-featured .pk-cta-btn { background: var(--orange); color: #fff; --fill: var(--ink); --fill-ink: var(--paper); }
+  .pack.is-featured .pk-cta-btn { background: var(--orange); color: #fff; --fill: var(--ink); --fill-ink: var(--paper); --punto: #fff; --punto-on: var(--orange); }
 
   .pk-audit {
     max-width: 70ch;
@@ -484,7 +484,6 @@ const pack = (p: { fullName: string }) => `Pack ${p.fullName.split(' ').pop()}`;
     font-family: var(--sans);
     font-size: 14px;
     letter-spacing: 0.02em;
-    --fill: var(--ink); --fill-ink: var(--paper);
   }
   /* celu: el botón ocupa todo el ancho */
   @media (max-width: 640px) {

@@ -1,17 +1,27 @@
 ---
+/* ============================================================
+   MenuOverlay — el menú. El punto de luz es el punto final de la palabra:
+   arranca en la página donde estás y viaja hasta la que apuntás.
+   ============================================================ */
 import { nav, site } from '../data/site';
 import T from './T.astro';
 import { link } from '../lib/link';
+
+/* la página en la que estamos (los casos cuentan como "Casos de estudio") */
+const limpia = (u: string) => u.replace(/\/+$/, '') || '/';
+const aca = limpia(Astro.url.pathname), inicio = limpia(link('/'));
+const esta = (h: string) => { const u = limpia(link(h)); return !h.includes('#') && (u === aca || (u !== inicio && aca.startsWith(u + '/'))); };
 ---
 
 <div class="overlay" id="overlay">
   <nav aria-label="Principal">
     {nav.map((n) => (
-      <a href={link(n.href)}>
+      <a href={link(n.href)} aria-current={esta(n.href) ? 'page' : undefined}>
         <span data-es={n.es} data-en={n.en}>{n.es}</span>
         {n.tagEs && <sup class="nav-tag mono" data-es={n.tagEs} data-en={n.tagEn}>{n.tagEs}</sup>}
       </a>
     ))}
+    <i class="ov-luz" data-ov-luz aria-hidden="true"></i>
   </nav>
 
   <div class="meta">
@@ -46,6 +56,7 @@ import { link } from '../lib/link';
   }
 
   .overlay nav {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: clamp(2px, 0.5vw, 6px);
@@ -69,7 +80,18 @@ import { link } from '../lib/link';
     .overlay nav { gap: 10px; }
     .overlay nav a { font-size: clamp(42px, 13.2vw, 58px); line-height: 1.04; width: auto; max-width: 100%; opacity: 0.7; }
   }
-  .overlay nav a:hover { opacity: 1; }
+  .overlay nav a[aria-current] { opacity: 1; }
+  .overlay nav:has(a:hover) a { opacity: 0.55; }
+  .overlay nav:has(a:hover) a:hover, .overlay nav a:focus-visible { opacity: 1; }
+  /* la luz: viaja con un poco de rebote y se asienta */
+  .ov-luz {
+    position: absolute; left: 0; top: 0; width: 0.15em; height: 0.15em; font-size: clamp(34px, 7vw, 82px); border-radius: 50%; pointer-events: none;
+    background: var(--orange); box-shadow: 0 0 0.34em 0.07em rgba(226, 85, 45, 0.6), 0 0 1.1em 0.3em rgba(226, 85, 45, 0.26);
+    translate: var(--lx, 0) var(--ly, 0); scale: 0; transition: translate 0.55s cubic-bezier(0.3, 1.36, 0.5, 1), scale 0.2s var(--ease);
+  }
+  @media (max-width: 640px) { .ov-luz { font-size: clamp(42px, 13.2vw, 58px); } }
+  :global(body.menu-open) .ov-luz.lista { scale: 1; transition: translate 0.55s cubic-bezier(0.3, 1.36, 0.5, 1), scale 0.5s 0.42s cubic-bezier(0.34, 1.9, 0.5, 1); }
+  :global(body.menu-leaving) .ov-luz { opacity: 0; }
   .overlay nav .nav-tag {
     font-size: 12px;
     letter-spacing: 0.12em;
@@ -103,7 +125,7 @@ import { link } from '../lib/link';
   /* se eligió otra página: el fondo oscuro queda y solo se van los textos */
   :global(body.menu-leaving) .overlay :is(nav a, .meta) { opacity: 0 !important; transition: opacity 0.12s linear !important; }
   @media (prefers-reduced-motion: reduce) {
-    .overlay, :global(body.menu-open) .overlay, .overlay nav a, .overlay .meta { transition: none !important; }
+    .overlay, :global(body.menu-open) .overlay, .overlay nav a, .overlay .meta, .ov-luz { transition: none !important; }
   }
   /* celu: las dos líneas del pie van juntas en una fila; si el celu es muy angosto, la segunda pasa abajo */
   @media (max-width: 640px) {
@@ -116,3 +138,24 @@ import { link } from '../lib/link';
     .overlay .meta-sep { display: block; width: 1px; height: 12px; background: currentColor; opacity: 0.45; align-self: center; }
   }
 </style>
+
+<script>
+  const caja = document.querySelector<HTMLElement>('.overlay nav'), luz = document.querySelector<HTMLElement>('[data-ov-luz]');
+  if (caja && luz) {
+    const items = Array.from(caja.querySelectorAll<HTMLAnchorElement>('a')), aca = caja.querySelector<HTMLAnchorElement>('a[aria-current]');
+    /* al final de la palabra (del último renglón, si ocupa dos), apoyada en la línea de base */
+    const va = (a: HTMLAnchorElement | null) => {
+      luz.classList.toggle('lista', !!a); if (!a) return;
+      const R = document.createRange(); R.selectNodeContents(a.querySelector('span')!);
+      const r = Array.from(R.getClientRects()).pop(), c = a.getBoundingClientRect(), em = parseFloat(getComputedStyle(a).fontSize); if (!r) return;
+      luz.style.setProperty('--lx', `${(a.offsetLeft + r.right - c.left + em * 0.07).toFixed(1)}px`);
+      luz.style.setProperty('--ly', `${(a.offsetTop + r.top - c.top + r.height / 2 + em * 0.363 - em * 0.15).toFixed(1)}px`);
+    };
+    items.forEach((a) => { ['pointerenter', 'focus', 'pointerdown'].forEach((e) => a.addEventListener(e, () => va(a))); });
+    caja.addEventListener('pointerleave', () => { if (!document.body.classList.contains('menu-leaving')) va(aca); });
+    /* cada vez que se abre, arranca en la página actual */
+    let abierto = false;
+    new MutationObserver(() => { const x = document.body.classList.contains('menu-open'); if (x !== abierto) { abierto = x; if (x) va(aca); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('resize', () => { if (abierto) va(aca); }, { passive: true });
+  }
+</script>

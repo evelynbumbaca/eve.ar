@@ -115,8 +115,11 @@ import T from './T.astro';
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault(); e.stopImmediatePropagation();
       elegir(a.dataset.form || '');
+      dispatchEvent(new Event('eve:al-form'));   // en la portada, el final deja pasar de largo (ver scripts/cierre.ts)
       const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      scrollTo({ top: Math.round(form.getBoundingClientRect().top + scrollY - 110), behavior: calmo ? 'auto' : 'smooth' });
+      /* en la portada el formulario está en una hoja con título: se llega al principio de la hoja (pasadas sus puntas redondas) */
+      const hoja = form.closest<HTMLElement>('[data-ci-hoja]'), y = hoja ? hoja.getBoundingClientRect().top + parseFloat(getComputedStyle(hoja).borderTopLeftRadius) : form.getBoundingClientRect().top - 110;
+      scrollTo({ top: Math.round(y + scrollY), behavior: calmo ? 'auto' : 'smooth' });
       form.querySelector<HTMLInputElement>('[name="name"]')?.focus({ preventScroll: true });
     }, true));
     elegir(new URLSearchParams(location.search).get('pack') || '');
