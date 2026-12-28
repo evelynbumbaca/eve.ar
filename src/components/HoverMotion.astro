@@ -24,19 +24,19 @@
     content: ''; position: absolute; z-index: -1; pointer-events: none;
     left: 50%; top: 100%; width: 150%; height: 470%; border-radius: 50%;
     background: var(--fill, var(--orange)); transform: translate(-50%, -50%) scaleY(0);
-    transition: transform 0.55s var(--ease-out);
+    transition: transform 0.26s cubic-bezier(0.5, 0, 0.9, 0.55);                /* se vacía rápido: no queda ninguna raya abajo */
   }
   @media (hover: hover) and (pointer: fine) {
     [data-btn][data-btn]:not([disabled]):hover { color: var(--fill-ink, #fff) !important; }
     [data-btn]:not([disabled]):hover { border-color: var(--fill, var(--orange)); }
-    [data-btn]:not([disabled]):hover::before { transform: translate(-50%, -50%); }
+    [data-btn]:not([disabled]):hover::before { transform: translate(-50%, -50%); transition: transform 0.55s var(--ease-out); }
   }
   @media (hover: none) {
     [data-btn][data-btn]:not([disabled]):active { color: var(--fill-ink, #fff) !important; }
-    [data-btn]:not([disabled]):active::before { transform: translate(-50%, -50%); transition-duration: 0.3s; }
+    [data-btn]:not([disabled]):active::before { transform: translate(-50%, -50%); transition: transform 0.3s var(--ease-out); }
   }
   [data-btn][data-btn]:focus-visible { color: var(--fill-ink, #fff) !important; }
-  [data-btn]:focus-visible::before { transform: translate(-50%, -50%); }
+  [data-btn]:focus-visible::before { transform: translate(-50%, -50%); transition: transform 0.55s var(--ease-out); }
   [data-btn]:not([disabled]):active { scale: 0.97; }
   @media (prefers-reduced-motion: reduce) {
     [data-btn][data-btn], [data-btn]::before { transition: none; }
