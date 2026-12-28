@@ -24,7 +24,8 @@
     content: ''; position: absolute; z-index: -1; pointer-events: none;
     left: 50%; top: 100%; width: 150%; height: 470%; border-radius: 50%;
     background: var(--fill, var(--orange)); transform: translate(-50%, -50%) scaleY(0);
-    transition: transform 0.26s cubic-bezier(0.5, 0, 0.9, 0.55);                /* se vacía rápido: no queda ninguna raya abajo */
+    /* se vacía enseguida y parejo: no queda ninguna raya abajo (el adelanto saltea la parte del óvalo que no se ve) */
+    transition: transform 0.36s linear -0.15s;
   }
   @media (hover: hover) and (pointer: fine) {
     [data-btn][data-btn]:not([disabled]):hover { color: var(--fill-ink, #fff) !important; }
