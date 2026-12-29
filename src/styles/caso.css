@@ -226,6 +226,8 @@
 .cz-son:focus-visible { outline: 2px solid var(--main); outline-offset: 3px; }
 .cz-son :is(.s-off, .w), .cz-son[aria-pressed='true'] :is(.s-on, .x) { display: none; }
 .cz-son[aria-pressed='true'] :is(.s-off, .w) { display: inline; }
+/* con `abajo`, en celular y tablet (donde el video es bajito) el botón va debajo y no tapa el dibujo */
+@media (max-width: 1100px) { .cz-abajo .cz-son { position: relative; bottom: auto; margin-top: 14px; box-shadow: 0 0 0 1px var(--ink-12); } }
 .cz-sangre { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .cz-trama { height: min(72svh, 640px); background: #f2e7dc center / clamp(380px, 40vw, 620px) auto; }
 .cz-tab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--g); }
