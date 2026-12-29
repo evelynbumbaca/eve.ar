@@ -157,8 +157,8 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 
   /* ---------- tarjetas ---------- */
   .card {
-    position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: 4 / 3;
-    margin: calc(var(--cw) * -0.375) 0 0 calc(var(--cw) * -0.5);
+    position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: var(--ra, 1.3333);
+    margin: calc(var(--cw) / var(--ra, 1.3333) * -0.5) 0 0 calc(var(--cw) * -0.5);
     display: block; overflow: hidden; border-radius: 4px; color: #fff; background: #e9e4d9;
     will-change: transform, opacity, filter;
     box-shadow: 0 1px 2px rgba(22, 21, 15, 0.14), 0 22px 50px -16px rgba(22, 21, 15, 0.4);
@@ -386,6 +386,8 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
     const GS = 0.6;                  // empiezan a juntarse (apenas el logo pasa al menú)
     const GATHER = GS + 0.9, STEP = 0.75;
 
+    const ANCHAS = false;            // en compu, tarjetas 16:9 (prueba: faltan las imágenes y los videos con ese encuadre)
+    let RA = 4 / 3;                  // proporción de las tarjetas
     let W = 0, H = 0, ch = 0, cw = 320, lw = 300, lh = 110, lastNum = 0;
     const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -430,7 +432,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       const small = W < 640 || H < 480;
       ORB_BW = small ? Math.max(lw * 0.3, 78) : Math.max(lw * 0.46, 120);   // en celu, más chicas                        // ancho de la del frente en pantalla: un poco menos de la mitad de "eve"
       ORB_R = Math.min(W * 0.42, 620, H * 0.66, W / 2 - ORB_BW * (small ? 0.5 : 0.6));   // en celulares, que no se salgan de los costados
-      const half = ORB_BW * 0.75 / 2;                         // tarjetas 4:3
+      const half = ORB_BW / RA / 2;
       const want = lh / 2 * CROSS;
       const topEdge = (t: number) => {
         const f = PERSP / (PERSP - ORB_R * Math.cos(t));
@@ -444,9 +446,10 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 
     const measure = () => {
       W = stage.clientWidth; H = stage.clientHeight;
-      // tarjetas horizontales (4:3): nunca más anchas que la pantalla ni más altas que el 60 %
-      cw = Math.min(W * 0.88, 860, H * 0.6 * 4 / 3);
-      ch = cw * 0.75;
+      // tarjetas horizontales: nunca más anchas que la pantalla ni más altas que el 60 %
+      RA = ANCHAS && W > H * 1.2 && W > 900 ? 16 / 9 : 4 / 3;
+      cw = Math.min(W * 0.88, RA > 1.5 ? 1100 : 860, H * 0.6 * RA);
+      ch = cw / RA; intro.style.setProperty('--ra', RA.toFixed(4));
       intro.style.setProperty('--cw', cw.toFixed(1) + 'px');
       stage.style.perspective = PERSP + 'px';
       stage.style.perspectiveOrigin = '50% 50%';
@@ -462,7 +465,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       let sobre = 0, bajo = 0;
       for (let a = 0; a < Math.PI * 2; a += 0.08) {
         const zr = ORB_R * Math.sin(a), f = PERSP / (PERSP - zr * Math.cos(TILT)), y = (ORB_R * Math.cos(a) * Math.sin(SKEW) + zr * Math.sin(TILT) * Math.cos(SKEW)) * f;
-        const m = ORB_BW * 0.375 / ORB_F * f * (1 - 0.15 * Math.max(0, -Math.sin(a)));
+        const m = ORB_BW / RA / 2 / ORB_F * f * (1 - 0.15 * Math.max(0, -Math.sin(a)));
         sobre = Math.max(sobre, m - y); bajo = Math.max(bajo, y + m);
       }
       const lugar = cinta?.mide(W, H, document.documentElement.classList.contains('arranque') ? DURA : 0);
@@ -511,7 +514,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         if (quietas) { const w = h.w * Math.cos(h.ry) * nace, t = toques[j]; t.style.transform = `translate(${(x + W / 2).toFixed(1)}px,${(y + H / 2).toFixed(1)}px) rotate(${(h.rz * (1 - 0.6 * a)).toFixed(3)}rad) scale(${(w / 100).toFixed(3)},${(h.h * nace / 100).toFixed(3)})`; t.style.zIndex = String(50 + Math.round(h.z * 40)); }
         const velo = Math.max(h.velo * (1 - a), 1 - smooth(clamp01((n - 0.1) / 0.62)));
         if (i < 0) return { ...o, x: W / 2 + mix(x, 0, g), y: H / 2 + mix(y, 0, g), w: h.w * nace * (1 - 0.2 * g), h: h.h * nace * (1 - 0.2 * g), rx: h.rx * (1 - 0.85 * a), ry: h.ry * (1 - 0.88 * a) * (1 - q), rz: h.rz * (1 - 0.6 * a), arco: arco * (1 - 0.7 * q), velo, alfa: o.alfa * (1 - smooth(clamp01((g - 0.35) / 0.4))), z: h.z + 3 * a - 3 * q };
-        const P = pila[i], lado = mix(Math.sqrt(h.w * h.h * 4 / 3) * nace, P.S * cw, g), as = mix(h.w / h.h, 4 / 3, q), w = Math.sqrt(lado * lado * 0.75 * as);
+        const P = pila[i], lado = mix(Math.sqrt(h.w * h.h * RA) * nace, P.S * cw, g), as = mix(h.w / h.h, RA, q), w = Math.sqrt(lado * lado / RA * as);
         /* en la pila el papel no se plancha: queda apenas curvo, respira, se sacude al llegar y se enrolla al irse */
         const fr = clamp01(1 - Math.abs(P.r)), va = Math.max(0, -P.r), t = aire * 0.9 + i * 1.9, lado0 = i % 2 ? 1 : -1, sac = golpe * (0.35 + 0.65 * fr);
         const reposo = papelAca ? { arco: lado0 * (38 + 11 * Math.sin(t * 0.8) + va * 80) * Math.PI / 180 + lado0 * sac * 1.5, dir: (lado0 * 34 + 9 * Math.sin(t * 0.33)) * Math.PI / 180, onda: 0.009 + Math.abs(sac) * 0.016, rx: 0.04 * Math.sin(t * 0.61) + sac * 0.2, ry: 0.06 * Math.sin(t * 0.47 + 1) } : { arco: 0, dir: h.dir, onda: 0, rx: 0, ry: 0 };
@@ -562,7 +565,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
           O = 1 - clamp01((t - 0.12) / 0.5); dim = 0; cap = 1 - clamp01(t * 2.4);
         }
         // órbita: al juntarse gira un poco más y se acomoda en el centro
-        const ho = vuelan?.[suHoja[i]], ob = ho ? { x: ho.x - W / 2, y: ho.y - H / 2 - UP, z: 0, ry: ho.ry * 180 / Math.PI, s: Math.sqrt(ho.w * ho.h * 4 / 3) / cw, c: ho.z, blur: 0 } : ring(i, spin + g * 0.3);
+        const ho = vuelan?.[suHoja[i]], ob = ho ? { x: ho.x - W / 2, y: ho.y - H / 2 - UP, z: 0, ry: ho.ry * 180 / Math.PI, s: Math.sqrt(ho.w * ho.h * RA) / cw, c: ho.z, blur: 0 } : ring(i, spin + g * 0.3);
         if (g < 0.15 && ob.c > 0.97) oi = i;
         if (vuelan) { enPila[i] = { X, Y, S, R, dim, O, r, cap }; cards[i].classList.toggle('de-papel', dePapel); if (g < 0.5) { cards[i].style.opacity = '0'; cards[i].style.pointerEvents = 'none'; continue; } }   // mientras vuela, la dibuja el lienzo
         const x = mix((ob.x - sx * 10) * cam.z + cam.x, X, g);
