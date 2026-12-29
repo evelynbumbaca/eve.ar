@@ -52,17 +52,6 @@ const pone = (que: () => HTMLCanvasElement) => (g: Lienzo, p: Punto, R: number, 
 };
 export const luzFranja = pone(enFranja);
 
-/* la luz del mouse (BackLight): pintada sobre el color del papel y con el mismo grano, para que no se marquen anillos */
-export function lumbre() {
-  const n = 320, m = n / 2, c = document.createElement('canvas'), g = c.getContext('2d')!; c.width = c.height = n;
-  const im = g.createImageData(n, n), d = im.data;
-  for (let y = 0, i = 0; y < n; y++) for (let x = 0; x < n; x++, i += 4) {
-    const r = Math.min(1, Math.hypot(x + 0.5 - m, y + 0.5 - m) / m), a = 0.92 * baja(r, 0.5, 1.6) * borde(r), T = tono([[0, 255, 205, 172], [0.7, 251, 190, 152]], r);
-    for (let k = 0; k < 3; k++) d[i + k] = mez([250, 249, 245][k], T[k], a) + azar() - 0.5; d[i + 3] = 255;
-  }
-  g.putImageData(im, 0, 0); return c;
-}
-
 /* ---------- la página iluminada ----------
    La luz sobre toda la página, calculada en un mapa chico que el navegador agranda: así es pareja aunque se
    mueva rápido y deje estela. Donde no llega, el papel está en penumbra. */

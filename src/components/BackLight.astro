@@ -1,6 +1,6 @@
 ---
 /* ============================================================
-   BackLight — la luz de la página. Hay una sola, difusa, y va por DEBAJO de todo: nunca dibuja halos.
+   BackLight — la luz de la página: naranja, muy suave, y va por DEBAJO de todo. Nunca dibuja halos.
    · Sigue al mouse con un poco de inercia. Se apaga despacio al llegar a un botón, una foto o una zona de
      cajas (OFF): ahí responde la propia pieza (ver HoverMotion). En los packs sigue prendida y pasa por
      debajo: las cajas y la píldora son opacas.
@@ -14,19 +14,17 @@
 <style>
   .backlight { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; } /* bajo <main> (z:1) */
   .backlight i {
-    position: absolute; left: 0; top: 0; width: 48vmax; aspect-ratio: 1; opacity: 0;
-    will-change: transform, opacity;
+    position: absolute; left: 0; top: 0; width: 40vmax; aspect-ratio: 1; border-radius: 50%; opacity: 0;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--orange) 82%, transparent), transparent);
+    filter: blur(40px); will-change: transform, opacity;
   }
-  .backlight :global(canvas) { display: block; width: 100%; height: 100%; }
   @media (prefers-reduced-motion: reduce) { .backlight { display: none; } }
 </style>
 
 <script>
-  import { lumbre } from '../scripts/luz';
   const ball = document.querySelector<HTMLElement>('[data-backlight]');
   if (ball && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    ball.append(lumbre());
-    const POWER = 0.62, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const POWER = 0.5, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
     const OFF = '[data-btn], a.card, .grid, .shop-grid, .portrait, .fcta, '
       + '.case :is(.frame, .k-gal-grid, .dk-card, .k-pe, .k-stat, .k-fbox, .k-facts, .lk-panel, .lk-card, .lk-sc, .lk-b)';
     let mx = 0, my = 0, x = 0, y = 0, o = 0, s = 1, vis = false, off = false, raf = 0, espera = document.documentElement.classList.contains('arranque');

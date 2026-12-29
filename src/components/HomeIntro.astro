@@ -19,13 +19,15 @@ import { link } from '../lib/link';
 import LogoEve from './LogoEve.astro';
 
 const works = projects.slice(0, 6);
+/* en compu las tarjetas son 16:9 y usan public/projects/<id>/ancha.jpg y ancha.mp4; en el celu, 4:3 (la misma condición está en el CSS) */
+const ANCHAS = '(min-width: 901px) and (min-aspect-ratio: 6/5)';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /* lo que hace: va escrito en la franja negra apoyada en el borde de abajo, en este mismo orden (ver scripts/cinta.ts). [palabra, filtro de Trabajos] */
 const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion'], ['UX/UI', 'uxui'], ['Editorial', 'editorial']];
 ---
 
 <section class="intro" data-banner data-intro style={`--n:${works.length}`}>
-  <div class="stage" data-stage>
+  <div class="stage" data-stage data-anchas={ANCHAS}>
     <ul class="hago" data-hago aria-label="Lo que hago · What I do">
       {hago.map(([palabra, cat]) => <li><a href={link(`/trabajos/?ver=${cat}`)} data-palabra data-cat={cat}>{palabra}</a></li>)}
     </ul>
@@ -35,13 +37,13 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
     {works.map((p, i) => (
       <a class="card" href={link(`/trabajos/${p.id}`)} data-card data-cat={p.cat}>
         {p.heroLoop && (
-          <video muted loop playsinline preload="none" aria-hidden="true">
+          <video muted loop playsinline preload="none" aria-hidden="true" data-ancha={`${base}/projects/${p.id}/ancha.mp4`}>
             {!p.giro && <source src={`${base}/${p.heroLoop.webm}`} type="video/webm" />}
             <source src={`${base}/${p.giro?.mp4 ?? p.heroLoop.mp4}`} type="video/mp4" />
           </video>
         )}
         {p.hero
-          ? <img src={`${base}/${p.giro?.img ?? p.hero}`} alt="" loading="eager" decoding="sync" />
+          ? <picture><source media={ANCHAS} srcset={`${base}/projects/${p.id}/ancha.jpg`} /><img src={`${base}/${p.giro?.img ?? p.hero}`} alt="" loading="eager" decoding="sync" /></picture>
           : (
             <span class="ficha">
               <span class="f-idx mono">{String(i + 1).padStart(2, '0')}</span>
@@ -104,7 +106,8 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
 
 <style>
   /* altura del tramo: llegada (1 pantalla) + 0,75 por trabajo + colchón */
-  .intro { position: relative; height: calc((var(--n) * 0.75 + 1.8) * 100svh); --cw: 320px; }
+  .intro { position: relative; height: calc((var(--n) * 0.75 + 1.8) * 100svh); --cw: 320px; --ra: 1.33333; }
+  @media (min-width: 901px) and (min-aspect-ratio: 6/5) { .intro { --ra: 1.77778; } }
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
   .bigs { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -141,8 +144,8 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
 
   /* ---------- tarjetas ---------- */
   .card {
-    position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: 4 / 3;
-    margin: calc(var(--cw) * -0.375) 0 0 calc(var(--cw) * -0.5);
+    position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: var(--ra);
+    margin: calc(var(--cw) / var(--ra) * -0.5) 0 0 calc(var(--cw) * -0.5);
     display: block; overflow: hidden; border-radius: 4px; color: #fff; background: #e9e4d9;
     will-change: transform, opacity, filter;
     box-shadow: 0 1px 2px rgba(22, 21, 15, 0.14), 0 22px 50px -16px rgba(22, 21, 15, 0.4);
@@ -306,6 +309,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
     if (!v || vOn[i] === on) return;
     vOn[i] = on;
     if (on) {
+      if (anchas.matches !== v.hasAttribute('src')) { if (anchas.matches) v.src = v.dataset.ancha!; else { v.removeAttribute('src'); v.load(); } }
       v.preload = 'auto';
       const pr = v.play();
       const show = () => { if (vOn[i]) cards[i].classList.add('playing'); };
@@ -315,6 +319,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       v.pause();
     }
   };
+  const anchas = matchMedia(stage?.dataset.anchas ?? 'not all');
   /* solo con la pila armada (no en la escena suelta): la tarjeta de adelante, al pasar el mouse;
      en pantallas táctiles, la de adelante directamente */
   const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -356,6 +361,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
     const GS = 0.6;                  // empiezan a juntarse (apenas el logo pasa al menú)
     const GATHER = GS + 0.9, STEP = 0.75;
 
+    let RA = 4 / 3;                   // proporción de las tarjetas: 16:9 en compu, 4:3 en el celu
     let W = 0, H = 0, ch = 0, cw = 320, lw = 300, lh = 110, lastNum = 0;
     const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -390,7 +396,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       const small = W < 640 || H < 480;
       ORB_BW = small ? Math.max(lw * 0.3, 78) : Math.max(lw * 0.46, 120);   // en celu, más chicas                        // ancho de la del frente en pantalla: un poco menos de la mitad de "eve"
       ORB_R = Math.min(W * 0.42, 620, H * 0.66, W / 2 - ORB_BW * (small ? 0.5 : 0.6));   // en celulares, que no se salgan de los costados
-      const half = ORB_BW * 0.75 / 2;                         // tarjetas 4:3
+      const half = ORB_BW / RA / 2;
       const want = lh / 2 * CROSS;
       const topEdge = (t: number) => {
         const f = PERSP / (PERSP - ORB_R * Math.cos(t));
@@ -404,9 +410,10 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
 
     const measure = () => {
       W = stage.clientWidth; H = stage.clientHeight;
-      // tarjetas horizontales (4:3): nunca más anchas que la pantalla ni más altas que el 60 %
-      cw = Math.min(W * 0.88, 860, H * 0.6 * 4 / 3);
-      ch = cw * 0.75;
+      // tarjetas horizontales: nunca más anchas que la pantalla ni más altas que el 60 %
+      RA = anchas.matches ? 16 / 9 : 4 / 3;
+      cw = Math.min(W * 0.88, anchas.matches ? 1100 : 860, H * 0.6 * RA);
+      ch = cw / RA;
       intro.style.setProperty('--cw', cw.toFixed(1) + 'px');
       stage.style.perspective = PERSP + 'px';
       stage.style.perspectiveOrigin = '50% 50%';
@@ -422,7 +429,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       let sobre = 0, bajo = 0;
       for (let a = 0; a < Math.PI * 2; a += 0.08) {
         const zr = ORB_R * Math.sin(a), f = PERSP / (PERSP - zr * Math.cos(TILT)), y = (ORB_R * Math.cos(a) * Math.sin(SKEW) + zr * Math.sin(TILT) * Math.cos(SKEW)) * f;
-        const m = ORB_BW * 0.375 / ORB_F * f * (1 - 0.15 * Math.max(0, -Math.sin(a)));
+        const m = ORB_BW / RA / 2 / ORB_F * f * (1 - 0.15 * Math.max(0, -Math.sin(a)));
         sobre = Math.max(sobre, m - y); bajo = Math.max(bajo, y + m);
       }
       const lugar = cinta?.mide(W, H, document.documentElement.classList.contains('arranque') ? DURA : 0);
