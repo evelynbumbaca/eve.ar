@@ -16,6 +16,8 @@ export interface Hoja {
   z: number;                                   // orden: las de más z se dibujan arriba
   zoom?: number; fx?: number; fy?: number;     // encuadre de la imagen: aumento y punto que queda en el centro (0..1)
   video?: number;                              // cuánto se ve el video en lugar de la imagen
+  mx?: number; my?: number;                    // cuánto se corre la imagen adentro de la hoja (px)
+  pie?: number; altoPie?: number;              // sombra de abajo para que se lea el título: fuerza (0..1) y alto (en partes de la hoja)
   radio?: number;                              // esquinas redondeadas (px); si no se dice, apenas, según el tamaño
 }
 
@@ -37,13 +39,14 @@ void main() {
 }`;
 const COLOR = `#version 300 es
 precision highp float;
-in vec2 vP; in vec3 vN; uniform sampler2D uFoto, uVideo; uniform vec4 uCaja, uRecF, uRecV; uniform float uMez, uAlfa, uVelo, uSuave, uRadio, uAire, uSombra; uniform vec3 uLuz, uPapel; out vec4 o;
+in vec2 vP; in vec3 vN; uniform sampler2D uFoto, uVideo; uniform vec4 uCaja, uRecF, uRecV; uniform float uMez, uAlfa, uVelo, uSuave, uRadio, uAire, uSombra; uniform vec3 uLuz, uPapel; uniform vec2 uPie; out vec4 o;
 float borde(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
 void main() {
   float d = borde(vP, uCaja.zw * .5, uRadio);
   if (uSombra > .5) { float s = smoothstep(uAire, -uAire * 1.3, d); o = vec4(.086, .082, .059, 1.) * s * s * uAlfa; return; }
   float a = clamp(.5 - d / max(fwidth(d), 1e-4), 0., 1.) * uAlfa; if (a <= .002) discard;
   vec2 uv = vP / uCaja.zw; vec3 c = texture(uFoto, uv * uRecF.xy + uRecF.zw, uSuave).rgb; if (uMez > .002) c = mix(c, texture(uVideo, uv * uRecV.xy + uRecV.zw).rgb, uMez);
+  if (uPie.x > 0.) c = mix(c, vec3(.055, .051, .039), .74 * uPie.x * clamp((uv.y - .5) / uPie.y + 1., 0., 1.));
   vec3 n = normalize(vN); if (n.z < 0.) { n = -n; c = uPapel * .95; }
   float l = dot(n, uLuz) / uLuz.z, s = clamp(1. - l, 0., 1.), b = clamp(l - 1., 0., .5);
   c *= 1. - vec3(.50, .515, .54) * s; c += (1. - c) * b * .75;
@@ -53,6 +56,17 @@ void main() {
 type Foto = { t: WebGLTexture; w: number; h: number; lista: boolean };
 const LUZ = [-0.42, -0.5, 0.86].map((v, _, a) => v / Math.hypot(a[0], a[1], a[2]));
 const FUGA = 3.4;                                                         // desde qué tan cerca se mira cada hoja (en anchos): más chico = más 3D
+
+/* dónde cae en la pantalla un punto de la hoja (en px desde su centro, con la hoja abierta): la misma cuenta que FORMA.
+   Sirve para que el título, que es texto de verdad, vaya pegado al papel. */
+export function punto(h: Hoja, a: number, b: number): [number, number] {
+  const dx = Math.cos(h.dir), dy = Math.sin(h.dir), L = Math.abs(dx) * h.w + Math.abs(dy) * h.h, arco = Math.abs(h.arco) < 1e-3 ? 1e-3 : h.arco, k = arco / L, s = a * dx + b * dy, m = arco / 2;
+  const X = Math.sin(k * s) / k, Z = (Math.sin(m) / m - Math.cos(k * s)) / k + h.onda * L * Math.sin(6.9115 / L * s + h.fase);
+  let x = a + (X - s) * dx, y = b + (X - s) * dy, z = Z, t: number;
+  const [cx, sx, cy, sy, cz, sz] = [Math.cos(h.rx), Math.sin(h.rx), Math.cos(h.ry), Math.sin(h.ry), Math.cos(h.rz), Math.sin(h.rz)];
+  t = x * cz - y * sz; y = x * sz + y * cz; x = t; t = x * cy + z * sy; z = z * cy - x * sy; x = t; t = y * cx - z * sx; z = y * sx + z * cx; y = t;
+  const f = Math.max(0.05, 1 - z / (FUGA * Math.sqrt(h.w * h.h))); return [h.x + x / f, h.y + y / f];
+}
 
 export function hojas(lienzo: HTMLCanvasElement, papel: [number, number, number]) {
   const g = lienzo.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });   // si la placa no ayuda, mejor las tarjetas planas
@@ -67,7 +81,7 @@ export function hojas(lienzo: HTMLCanvasElement, papel: [number, number, number]
     for (const [tipo, texto] of [[g.VERTEX_SHADER, FORMA], [g.FRAGMENT_SHADER, COLOR]] as const) { const s = g.createShader(tipo)!; g.shaderSource(s, texto); g.compileShader(s); g.attachShader(p, s); }
     g.bindAttribLocation(p, 0, 'a'); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return false;
     g.useProgram(p); u = {};
-    for (const n of ['uRes', 'uCorre', 'uCaja', 'uCurva', 'uGiro', 'uFuga', 'uAire', 'uFoto', 'uVideo', 'uRecF', 'uRecV', 'uMez', 'uAlfa', 'uVelo', 'uSuave', 'uRadio', 'uSombra', 'uLuz', 'uPapel']) u[n] = g.getUniformLocation(p, n);
+    for (const n of ['uRes', 'uCorre', 'uCaja', 'uCurva', 'uGiro', 'uFuga', 'uAire', 'uFoto', 'uVideo', 'uRecF', 'uRecV', 'uMez', 'uAlfa', 'uVelo', 'uSuave', 'uRadio', 'uSombra', 'uLuz', 'uPapel', 'uPie']) u[n] = g.getUniformLocation(p, n);
     const v: number[] = [], k: number[] = [];
     for (let y = 0; y <= M; y++) for (let x = 0; x <= N; x++) v.push(x / N - 0.5, y / M - 0.5);
     for (let y = 0; y < M; y++) for (let x = 0; x < N; x++) { const a = y * (N + 1) + x, b = a + N + 1; k.push(a, b, a + 1, a + 1, b, b + 1); }
@@ -92,7 +106,7 @@ export function hojas(lienzo: HTMLCanvasElement, papel: [number, number, number]
   /* cómo se recorta la imagen para llenar la hoja sin deformarse (igual que object-fit: cover) */
   const recorte = (f: Foto, h: Hoja): [number, number, number, number] => {
     const r = (h.w / h.h) / (f.w / f.h), z = h.zoom ?? 1, sx = Math.min(1, r) / z, sy = Math.min(1, 1 / r) / z, m = (c: number, s: number) => Math.min(1 - s / 2, Math.max(s / 2, c));
-    return [sx, sy, m(h.fx ?? 0.5, sx), m(h.fy ?? 0.5, sy)];
+    return [sx, sy, m((h.fx ?? 0.5) - (h.mx ?? 0) / h.w * sx, sx), m((h.fy ?? 0.5) - (h.my ?? 0) / h.h * sy, sy)];
   };
 
   lienzo.addEventListener('webglcontextlost', (e) => { e.preventDefault(); perdido = true; });
@@ -116,7 +130,7 @@ export function hojas(lienzo: HTMLCanvasElement, papel: [number, number, number]
         const f = fotos[i], v = h.video ? videos.get(i) : undefined, lado = Math.sqrt(h.w * h.h), aire = lado * 0.13;
         g.uniform4f(u.uCaja, h.x, h.y, h.w, h.h); g.uniform4f(u.uCurva, h.arco, h.dir, h.onda, h.fase); g.uniform3f(u.uGiro, h.rx, h.ry, h.rz); g.uniform1f(u.uFuga, FUGA * lado); g.uniform1f(u.uRadio, h.radio ?? lado * 0.02);
         if (h.sombra > 0.01) { g.uniform1f(u.uSombra, 1); g.uniform1f(u.uAire, aire); g.uniform2f(u.uCorre, lado * 0.035, lado * 0.1); g.uniform1f(u.uAlfa, h.sombra * h.alfa); g.drawElements(g.TRIANGLES, vueltas, g.UNSIGNED_SHORT, 0); }
-        g.uniform1f(u.uSombra, 0); g.uniform1f(u.uAire, 1.5); g.uniform2f(u.uCorre, 0, 0); g.uniform1f(u.uAlfa, h.alfa); g.uniform1f(u.uVelo, h.velo); g.uniform1f(u.uSuave, h.suave); g.uniform4f(u.uRecF, ...recorte(f, h));
+        g.uniform1f(u.uSombra, 0); g.uniform1f(u.uAire, 1.5); g.uniform2f(u.uCorre, 0, 0); g.uniform1f(u.uAlfa, h.alfa); g.uniform1f(u.uVelo, h.velo); g.uniform1f(u.uSuave, h.suave); g.uniform2f(u.uPie, h.pie ?? 0, h.altoPie ?? 0.3); g.uniform4f(u.uRecF, ...recorte(f, h));
         g.uniform1f(u.uMez, v?.lista ? h.video! : 0); if (v?.lista) { g.uniform4f(u.uRecV, ...recorte(v, h)); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, v.t); }
         g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, f.t); g.drawElements(g.TRIANGLES, vueltas, g.UNSIGNED_SHORT, 0);
       }

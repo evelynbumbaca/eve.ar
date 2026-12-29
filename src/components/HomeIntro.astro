@@ -205,6 +205,12 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
   .toques { position: absolute; inset: 0; z-index: 505; pointer-events: none; }
   .toques a { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 
+  /* con las hojas, la pila también es de papel: la dibuja el lienzo, y la tarjeta queda solo con el link y el título */
+  .card.de-papel { background: none; box-shadow: none; overflow: visible; }
+  .card.de-papel::after, .card.de-papel img, .card.de-papel video, .card.de-papel .grain { visibility: hidden; animation: none !important; }
+  .card.de-papel .ccap { background: none; mix-blend-mode: normal; }
+  .card.de-papel:has(.invierte) { mix-blend-mode: difference; }
+
   /* ---------- lo que hace: una franja finita, pegada al borde de abajo ----------
      Se dibuja en el lienzo (scripts/cinta.ts). La lista es la misma en texto: la usan los lectores de pantalla, el
      teclado y los buscadores, y se ve como una franja derecha si no hay JavaScript. */
@@ -300,7 +306,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 <script>
   import { arranque, DURA } from '../scripts/arranque';
   import { cinta as armaCinta } from '../scripts/cinta';
-  import { hojas as armaHojas, type Hoja } from '../scripts/hojas';
+  import { hojas as armaHojas, punto, type Hoja } from '../scripts/hojas';
   import { rebota } from '../scripts/luz';
   import { vuelo } from '../scripts/vuelo';
   const intro = document.querySelector<HTMLElement>('[data-intro]');
@@ -396,6 +402,11 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
     const llega = toques.map(() => 0), abre = toques.map(() => 0), pelicula = toques.map(() => 0), porSubir: [number, HTMLImageElement][] = [];   // recién cargada · abierta con el mouse · video sobre el papel
     let sobre = -1, aire = 0, viento = 0, lento = 0;         // hoja bajo el mouse · segundos de vuelo · cuánto se agitan · si el equipo no llega
     const conHojas = () => !!papel && !papel.perdido;
+    /* la pila de papel: cada trabajo, con su imagen grande, sigue siendo una hoja cuando llega al centro */
+    const NT = toques.length, titulos = cards.map((c) => ({ caja: c.querySelector<HTMLElement>('.ccap'), partes: Array.from(c.querySelectorAll<HTMLElement>('.ccap-t, .ccap > i')), invierte: !!c.querySelector('.invierte') }));
+    const paneo = cards.map(() => 0), desde = cards.map(() => 0); let golpe = 0, rebote = 0;   // paneo lento de la foto · sacudida del papel al llegar
+    const pilaPapel = () => conHojas() && cards.every((_, i) => papel!.lista(NT + i));
+    const avance = (gd: number) => gd * gd * (3 - 2 * gd) * 0.35 + gd * 0.65;
     const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
     /* ÓRBITA del inicio: los trabajos giran alrededor del logo con el eje inclinado (sube hacia la
@@ -486,13 +497,14 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 
     /* las hojas en este cuadro: volando (g = 0) o yendo a la pila (g → 1). Las seis principales se aplanan y toman la forma de su
        tarjeta, que sigue desde ahí; las otras piezas se meten atrás de la pila. */
-    const vuelo3d = (V: Hoja[], pila: { X: number; Y: number; S: number; R: number; dim: number }[], g: number, cam: { z: number; x: number; y: number }, sx: number, sy: number) => {
+    type EnPila = { X: number; Y: number; S: number; R: number; dim: number; O: number; r: number; cap: number };
+    const vuelo3d = (V: Hoja[], pila: EnPila[], g: number, cam: { z: number; x: number; y: number }, sx: number, sy: number) => {
       const q = smooth(clamp01(g / 0.5)), quietas = g < 0.02 && opening < 0.02 && !luz?.activo;
       if (toquesEl && toquesEl.hidden === quietas) toquesEl.hidden = !quietas;
-      if (g >= 0.97) { if (dibujado) { papel!.pinta([]); dibujado = false; } return; }
+      const papelAca = pilaPapel(); if (g >= 0.97 && !papelAca) { if (dibujado) { papel!.pinta([]); dibujado = false; } return; }
       dibujado = true;
-      papel!.pinta(V.map((h, j) => {
-        const i = suTrabajo[j], n = Math.min(luz?.activo ? luz.nace(j) : 1, llega[j]); if (n <= 0 || (i >= 0 && g >= 0.5)) return null;
+      const grandes: (Hoja | null)[] = cards.map(() => null), L = V.map((h, j): Hoja | null => {
+        const i = suTrabajo[j], n = Math.min(luz?.activo ? luz.nace(j) : 1, llega[j]); if (n <= 0 || (i < 0 && g > 0.8) || (i >= 0 && g >= 0.5 && !papelAca)) return null;
         const a = smooth(abre[j]) * (1 - q), ap = lejos[j] * (1 - g), hondo = (h.z + 1) / 2, x = (h.x - W / 2 - sx * mix(4, 16, hondo)) * cam.z + cam.x, y = (h.y - H / 2 - UP - sy * mix(3, 9, hondo)) * cam.z + cam.y + up;
         const nace = mix(0.45, 1, rebota(n, 1.1)) * cam.z * (1 + 0.16 * a), arco = (h.arco + Math.sign(h.arco) * ((1 - n) ** 2 * 1.9 + viento * 0.45)) * (1 - 0.82 * a);
         const o = { ...h, onda: (h.onda + viento * 0.012) * (1 - q), alfa: clamp01(n / 0.28) * (1 - 0.8 * ap), video: pelicula[j], sombra: mix(h.sombra * (1 - ap), 0.38, a) * clamp01((n - 0.24) / 0.5) };
@@ -500,8 +512,21 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         const velo = Math.max(h.velo * (1 - a), 1 - smooth(clamp01((n - 0.1) / 0.62)));
         if (i < 0) return { ...o, x: W / 2 + mix(x, 0, g), y: H / 2 + mix(y, 0, g), w: h.w * nace * (1 - 0.2 * g), h: h.h * nace * (1 - 0.2 * g), rx: h.rx * (1 - 0.85 * a), ry: h.ry * (1 - 0.88 * a) * (1 - q), rz: h.rz * (1 - 0.6 * a), arco: arco * (1 - 0.7 * q), velo, alfa: o.alfa * (1 - smooth(clamp01((g - 0.35) / 0.4))), z: h.z + 3 * a - 3 * q };
         const P = pila[i], lado = mix(Math.sqrt(h.w * h.h * 4 / 3) * nace, P.S * cw, g), as = mix(h.w / h.h, 4 / 3, q), w = Math.sqrt(lado * lado * 0.75 * as);
-        return { ...o, x: W / 2 + mix(x, P.X, g), y: H / 2 + mix(y, P.Y, g), w, h: w / as, rx: h.rx * (1 - 0.85 * a) * (1 - q), ry: h.ry * (1 - 0.88 * a) * (1 - g), rz: mix(h.rz * (1 - 0.6 * a), P.R * Math.PI / 180, q), arco: arco * (1 - q), velo: mix(velo, P.dim, q), z: h.z + 3 * a + q * (8 - i), zoom: mix(1, 1.08, q) };
-      }));
+        /* en la pila el papel no se plancha: queda apenas curvo, respira, se sacude al llegar y se enrolla al irse */
+        const fr = clamp01(1 - Math.abs(P.r)), va = Math.max(0, -P.r), t = aire * 0.9 + i * 1.9, lado0 = i % 2 ? 1 : -1, sac = golpe * (0.35 + 0.65 * fr);
+        const reposo = papelAca ? { arco: lado0 * (38 + 11 * Math.sin(t * 0.8) + va * 80) * Math.PI / 180 + lado0 * sac * 1.5, dir: (lado0 * 34 + 9 * Math.sin(t * 0.33)) * Math.PI / 180, onda: 0.009 + Math.abs(sac) * 0.016, rx: 0.04 * Math.sin(t * 0.61) + sac * 0.2, ry: 0.06 * Math.sin(t * 0.47 + 1) } : { arco: 0, dir: h.dir, onda: 0, rx: 0, ry: 0 };
+        const p = paneo[i], hoja: Hoja = { ...o, x: W / 2 + mix(x, P.X, g), y: H / 2 + mix(y, P.Y, g), w, h: w / as, rx: mix(h.rx * (1 - 0.85 * a), reposo.rx - sy * 0.122 * fr, q), ry: mix(h.ry * (1 - 0.88 * a), reposo.ry + sx * 0.157 * fr, papelAca ? q : g), rz: mix(h.rz * (1 - 0.6 * a), P.R * Math.PI / 180, q), arco: mix(arco, reposo.arco, q), dir: mix(h.dir, reposo.dir, q), onda: mix(o.onda, reposo.onda, q), velo: mix(velo, P.dim, q), z: h.z * (1 - q) + 3 * a + q * (8 - P.r), zoom: mix(1, 1.08, q), radio: mix(lado * 0.02, 4 * P.S, q) };
+        if (g < 0.5) return hoja;
+        const m = moves[i % moves.length], cap = P.cap * clamp01((g - 0.7) / 0.3), ti = titulos[i];
+        grandes[i] = { ...hoja, alfa: hoja.alfa * P.O, zoom: 1.08 + va * 0.18 + (m.ks - 1.08) * p, mx: (parseFloat(m.kx) / 100 * p) * w - sx * 22 * fr * g, my: (parseFloat(m.ky) / 100 * p) * w / as - sy * 16 * fr * g, suave: 0, pie: ti.invierte ? 0 : cap, altoPie: (ti.caja?.offsetHeight ?? 80) / ch };
+        if (cap > 0.002 && ti.caja) for (const el of ti.partes) {
+          const hf = grandes[i]!, e = hf.w / cw, a0 = (ti.caja.offsetLeft + el.offsetLeft + el.offsetWidth / 2 - cw / 2) * e, b0 = (ti.caja.offsetTop + el.offsetTop + el.offsetHeight / 2 - ch / 2) * e;
+          const c = punto(hf, a0, b0), d1 = punto(hf, a0 - 30 * e, b0), d2 = punto(hf, a0 + 30 * e, b0), e1 = punto(hf, a0, b0 - 10 * e), e2 = punto(hf, a0, b0 + 10 * e);
+          el.style.transform = `matrix(${[(d2[0] - d1[0]) / 60 / e, (d2[1] - d1[1]) / 60 / e, (e2[0] - e1[0]) / 20 / e, (e2[1] - e1[1]) / 20 / e].map((v) => v.toFixed(5)).join(',')},${((c[0] - hf.x - a0) / e).toFixed(2)},${((c[1] - hf.y - b0) / e).toFixed(2)})`;
+        }
+        return null;
+      });
+      papel!.pinta([...L, ...grandes]);
     };
     let dibujado = false;
 
@@ -509,7 +534,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
     // v = velocidad del scroll (pantallas por segundo); spin = vueltas de la órbita
     const render = (u: number, gd: number, q2: number, sx: number, sy: number, v = 0, spin = 0) => {
       const tilt = Math.max(-9, Math.min(9, v * 2.6));          // inclinación por velocidad
-      const g = gd * gd * (3 - 2 * gd) * 0.35 + gd * 0.65;  // casi lineal: la respuesta la da el tiempo
+      const g = avance(gd);  // casi lineal: la respuesta la da el tiempo
       if (stmt) {                     // la frase entra cuando el logo ya se fue, y se va antes de que se junten
         const si = easeOut(clamp01((opening - 0.45) / 0.55)), so = smooth(clamp01((u - 0.95) / 0.3));
         stmt.style.opacity = (si * (1 - so)).toFixed(3);
@@ -522,7 +547,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 
       let oi = -1;
       const cam = luz?.activo ? luz.cam : { z: 1, x: 0, y: 0 };   // en la entrada, todo se aleja junto con el logo
-      const vuelan = conHojas() ? toques.map((_, j) => vuela.hoja(j, vuela.angulo(j, spin + g * 0.3), aire)) : null, enPila: { X: number; Y: number; S: number; R: number; dim: number }[] = [];
+      const vuelan = conHojas() ? toques.map((_, j) => vuela.hoja(j, vuela.angulo(j, spin + g * 0.3), aire)) : null, enPila: EnPila[] = [], dePapel = !!vuelan && pilaPapel();
       for (let i = 0; i < N; i++) {
         const r = i - q2;
         let X: number, Y: number, S: number, R: number, O: number, dim: number, cap: number;
@@ -539,7 +564,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         // órbita: al juntarse gira un poco más y se acomoda en el centro
         const ho = vuelan?.[suHoja[i]], ob = ho ? { x: ho.x - W / 2, y: ho.y - H / 2 - UP, z: 0, ry: ho.ry * 180 / Math.PI, s: Math.sqrt(ho.w * ho.h * 4 / 3) / cw, c: ho.z, blur: 0 } : ring(i, spin + g * 0.3);
         if (g < 0.15 && ob.c > 0.97) oi = i;
-        if (vuelan) { enPila[i] = { X, Y, S, R, dim }; if (g < 0.5) { cards[i].style.opacity = '0'; cards[i].style.pointerEvents = 'none'; continue; } }   // mientras vuela, la dibuja el lienzo
+        if (vuelan) { enPila[i] = { X, Y, S, R, dim, O, r, cap }; cards[i].classList.toggle('de-papel', dePapel); if (g < 0.5) { cards[i].style.opacity = '0'; cards[i].style.pointerEvents = 'none'; continue; } }   // mientras vuela, la dibuja el lienzo
         const x = mix((ob.x - sx * 10) * cam.z + cam.x, X, g);
         const y = mix(ob.y * cam.z + up + cam.y, Y, g);
         const z = mix(ob.z, 0, g), ry = mix(ob.ry, 0, g);
@@ -548,7 +573,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         const na = luz?.activo ? luz.nace(i) : 1, brota = na < 1 ? mix(0.6, 1, rebota(na, 1.1)) : 1;
         const ap = vuelan ? 0 : lejos[i] * (1 - g), s = mix(ob.s * cam.z, S, g) * brota, rot = mix(0, R, g), o = mix(1, O, g) * (1 - 0.78 * ap) * clamp01(na / 0.3), bl = ob.blur * (1 - g);
         const tx = sy * -7 * w * g, ty = sx * 9 * w * g;       // inclinación 3D con el cursor
-        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ry + ty).toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+        if (dePapel) el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`; else el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ry + ty).toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
         el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : '';   // las de atrás, un poco desenfocadas
         el.style.setProperty('--ix', (-sx * 22 * w * g + (r < 0 ? -r * 40 * (i % 2 ? 1 : -1) : 0)).toFixed(1) + 'px');
         el.style.setProperty('--iy', (-sy * 16 * w * g).toFixed(1) + 'px');
@@ -657,10 +682,14 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         sx += (mx - sx) * k(5, dt); sy += (my - sy) * k(5, dt);
         sv += ((su - prevSu) / dt - sv) * k(11, dt); prevSu = su;   // velocidad del scroll
         spinSpeed += ((hovering ? 0 : 1) - spinSpeed) * k(4, dt);  // con el mouse encima, la órbita se frena
-        const orbitOn = gd < 0.999 && !document.hidden;
+        const orbitOn = gd < 0.999 && !document.hidden, pilaViva = !orbitOn && !document.hidden && u < uMax() + 1 && pilaPapel(), qv = (cardTarget(u) - qd) * 9;
         if (orbitOn) spin += dt / LOOP * spinSpeed * (luz?.impulso ?? 1) * giro;
         giro += ((foco === 'motion' ? 7 : 1) - giro) * k(3, dt);
-        if (conHojas() && orbitOn) {
+        if (conHojas() && (orbitOn || pilaViva)) {
+          /* el papel como resorte: el paso de un trabajo a otro lo empuja y después se aquieta solo */
+          for (let n = 0; n < 2; n++) { rebote += (-70 * golpe - 6.5 * rebote + Math.max(-9, Math.min(9, qv + (gatherTarget(u) - gd) * 5)) * 3.2) * dt / 2; golpe += rebote * dt / 2; }
+          const gAca = avance(gd);
+          cards.forEach((c, i) => { const anda = gAca > 0.85 && c.classList.contains('panning'); if (anda) desde[i] += dt; else if (paneo[i] < 0.01) desde[i] = 0; paneo[i] += ((anda ? 0.5 - 0.5 * Math.cos(Math.PI * desde[i] / parseFloat(moves[i % moves.length].dur)) : 0) - paneo[i]) * k(3, dt); });
           const apura = giro * (luz?.impulso ?? 1); aire += dt * (1 + Math.min(3, (apura - 1) * 0.35)); viento += (clamp01((apura - 1) / 9 + Math.abs(sv) * 0.1) - viento) * k(5, dt);
           if (porSubir.length) papel!.carga(...porSubir.shift()!);              // de a una por cuadro: así no se traba
           lento += ((paso > 0.042 && paso < 0.4 ? 1 : 0) - lento) * 0.04; if (lento > 0.7) { lento = 0; papel!.alivia(); }
@@ -669,7 +698,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
             if (papel!.lista(j)) llega[j] = Math.min(1, llega[j] + dt / 0.75);
             abre[j] += ((j === sobre ? 1 : 0) - abre[j]) * k(j === sobre ? 7 : 5, dt); if (abre[j] < 0.001) abre[j] = 0;
             const i = suTrabajo[j], v = i >= 0 ? vids[i] : null, ve = !!v && vOn[i] && cards[i].classList.contains('playing');
-            if (ve && papel!.cuadro(j, v!)) pelicula[j] = Math.min(1, pelicula[j] + dt / 0.45); else if (!ve) pelicula[j] = Math.max(0, pelicula[j] - dt / 0.45);
+            if (ve && papel!.cuadro(gAca >= 0.5 ? NT + i : j, v!)) pelicula[j] = Math.min(1, pelicula[j] + dt / 0.45); else if (!ve) pelicula[j] = Math.max(0, pelicula[j] - dt / 0.45);
           });
         }
         if (cinta && op < 1) {
@@ -699,7 +728,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
           });
         }
         const moving = Math.abs(ot - op) > 0.0005 || lettersMoving || lightBusy || Math.abs(u - su) > 0.0008 || Math.abs(gatherTarget(u) - gd) > 0.0008 || Math.abs(cardTarget(u) - qd) > 0.0008 ||
-                       Math.abs(mx - sx) > 0.002 || Math.abs(my - sy) > 0.002 || Math.abs(sv) > 0.01 || orbitOn;   // la órbita sigue girando mientras se ve
+                       Math.abs(mx - sx) > 0.002 || Math.abs(my - sy) > 0.002 || Math.abs(sv) > 0.01 || orbitOn || pilaViva;   // la órbita sigue girando mientras se ve
         if (moving) raf = requestAnimationFrame(frame); else running = false;
       };
       /* con el mouse encima, la vuelta se frena y esa hoja se abre hacia quien mira */
@@ -840,7 +869,10 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); luz?.mide(); measureLetters(); kick(); }, 120); }, { passive: true });
       document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); running = false; } else kick(); });
       addEventListener('load', () => { measure(); luz?.mide(); measureLetters(); kick(); }, { once: true });
-      if (papel) cargaHojas((j, im) => { porSubir.push([j, im]); kick(); });
+      if (papel) {
+        cargaHojas((j, im) => { porSubir.push([j, im]); kick(); });
+        cards.forEach((c, i) => { const im = c.querySelector('img'); im?.decode().then(() => { porSubir.push([NT + i, im]); kick(); }).catch(() => { /* la pila queda con las tarjetas planas */ }); });
+      }
       measure(); su = prevSu = scrollU();
       /* la entrada: la luz que muestra el logo y lo oscuro que baja */
       const tela = document.querySelector<HTMLCanvasElement>('[data-tela]'), fondo = document.querySelector<HTMLCanvasElement>('[data-fondo]'), raiz = document.documentElement;
