@@ -1,14 +1,13 @@
 ---
 /* ============================================================
    HomeIntro — portada del inicio.
-   · Logo grande al centro + los trabajos girando en ÓRBITA alrededor,
-     como hojas de papel que se curvan en el aire (scripts/vuelo.ts dice
-     dónde va cada una y scripts/hojas.ts las dibuja). Las de atrás pasan
-     chicas y lavadas por detrás de "eve"; las de adelante, por arriba y
-     por abajo, sin taparlo. Con el mouse encima, la hoja se abre.
-     Con el scroll las seis principales se aplanan, se juntan en una PILA
-     y van pasando de a una; cada tarjeta es un link al caso.
-     Sin WebGL giran las seis tarjetas planas, en una órbita inclinada.
+   · Logo grande al centro + trabajos girando en una ÓRBITA inclinada
+     alrededor (el eje sube hacia la derecha): de un lado pasan por
+     detrás de "eve" y del otro cruzan por delante, por debajo del logo.
+     Separación y velocidad parejas; los de atrás, más chicos y un poco
+     desenfocados. La pieza del frente se mueve (su loop o un paneo).
+     Con el scroll se juntan en una PILA y van pasando de a uno; cada
+     tarjeta es un link al caso. La pila reacciona a la velocidad.
    · Primer scroll: el logo grande se contrae y se difumina en su
      lugar; recién cuando desapareció aparece el del menú, y después
      la frase. Un gesto = un paso (también en la pila).
@@ -23,15 +22,6 @@ const works = projects.slice(0, 6);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /* lo que hace: va escrito en la franja negra apoyada en el borde de abajo, en este mismo orden (ver scripts/cinta.ts). [palabra, filtro de Trabajos] */
 const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion'], ['UX/UI', 'uxui'], ['Editorial', 'editorial']];
-/* las hojas que vuelan alrededor del logo, en el orden de la vuelta: [proyecto, número de imagen en public/hojas, ancho / alto].
-   La 1 de cada proyecto es la principal (la que después va a la pila); las otras son más piezas suyas, salteadas para que
-   nunca queden dos del mismo proyecto juntas. */
-const orden: [string, number, number][] = [
-  ['puente', 1, 512 / 640], ['lookap', 2, 1], ['planon', 2, 4 / 3], ['black-lounge', 1, 512 / 640], ['puente', 2, 600 / 554], ['anabella-pmu', 2, 640 / 463],
-  ['magnolia', 1, 512 / 640], ['lookap', 3, 515 / 640], ['black-lounge', 2, 1], ['anabella-pmu', 1, 4 / 3], ['planon', 3, 16 / 9], ['magnolia', 2, 640 / 474],
-  ['lookap', 1, 516 / 640], ['black-lounge', 3, 640 / 357], ['anabella-pmu', 3, 1], ['planon', 1, 4 / 3], ['magnolia', 3, 4 / 3], ['black-lounge', 4, 1],
-];
-const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) => w.id === id); return i < 0 ? [] : [{ p: works[i], i: n === 1 ? i : -1, img: `${base}/hojas/${id}-${n}.webp`, forma }]; });
 ---
 
 <section class="intro" data-banner data-intro style={`--n:${works.length}`}>
@@ -69,11 +59,6 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       </a>
     ))}
 
-    <canvas class="hojas" data-hojas aria-hidden="true"></canvas>
-    <div class="toques" data-toques aria-hidden="true" hidden>
-      {hojas.map((h) => <a href={link(`/trabajos/${h.p.id}`)} tabindex="-1" data-toque={h.i} data-cat={h.p.cat} data-img={h.img} data-forma={h.forma.toFixed(4)} data-nombre-es={`${h.p.title} · ${h.p.disc.es}`} data-nombre-en={`${h.p.title} · ${h.p.disc.en}`}></a>)}
-    </div>
-
     <div class="center">
       <p class="bn-name-slot" aria-hidden="true" data-eve><LogoEve /></p>
     </div>
@@ -82,7 +67,6 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
     <canvas class="cinta" data-cinta aria-hidden="true"></canvas>
     <canvas class="tela" data-tela aria-hidden="true"></canvas>
     <p class="meta m-rol mono" data-intro-role data-es="Diseñadora multimedia y UX/UI" data-en="Multimedia & UX/UI designer">Diseñadora multimedia y UX/UI</p>
-    <p class="meta m-rol mono" data-intro-nombre aria-hidden="true" style="opacity:0"></p>
     <p class="meta m-bl mono" data-intro-pie aria-hidden="true" data-es="Diseñadora multimedia y UX/UI" data-en="Multimedia & UX/UI designer">Diseñadora multimedia y UX/UI</p>
   </div>
 </section>
@@ -157,8 +141,8 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 
   /* ---------- tarjetas ---------- */
   .card {
-    position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: var(--ra, 1.3333);
-    margin: calc(var(--cw) / var(--ra, 1.3333) * -0.5) 0 0 calc(var(--cw) * -0.5);
+    position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: 4 / 3;
+    margin: calc(var(--cw) * -0.375) 0 0 calc(var(--cw) * -0.5);
     display: block; overflow: hidden; border-radius: 4px; color: #fff; background: #e9e4d9;
     will-change: transform, opacity, filter;
     box-shadow: 0 1px 2px rgba(22, 21, 15, 0.14), 0 22px 50px -16px rgba(22, 21, 15, 0.4);
@@ -199,17 +183,6 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
   .ccap-m { display: block; margin-top: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
   .ccap:not(.on-photo) .ccap-m { margin-top: 0; }
   .ccap i { font: 500 0.8125rem var(--sans); font-style: normal; white-space: nowrap; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-
-  /* ---------- las hojas: un lienzo detrás del logo y, arriba, un link invisible por hoja ---------- */
-  .hojas { position: absolute; inset: 0; z-index: 400; width: 100%; height: 100%; pointer-events: none; }
-  .toques { position: absolute; inset: 0; z-index: 505; pointer-events: none; }
-  .toques a { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
-
-  /* con las hojas, la pila también es de papel: la dibuja el lienzo, y la tarjeta queda solo con el link y el título */
-  .card.de-papel { background: none; box-shadow: none; overflow: visible; }
-  .card.de-papel::after, .card.de-papel img, .card.de-papel video, .card.de-papel .grain { visibility: hidden; animation: none !important; }
-  .card.de-papel .ccap { background: none; mix-blend-mode: normal; }
-  .card.de-papel:has(.invierte) { mix-blend-mode: difference; }
 
   /* ---------- lo que hace: una franja finita, pegada al borde de abajo ----------
      Se dibuja en el lienzo (scripts/cinta.ts). La lista es la misma en texto: la usan los lectores de pantalla, el
@@ -306,9 +279,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 <script>
   import { arranque, DURA } from '../scripts/arranque';
   import { cinta as armaCinta } from '../scripts/cinta';
-  import { hojas as armaHojas, punto, type Hoja } from '../scripts/hojas';
   import { rebota } from '../scripts/luz';
-  import { vuelo } from '../scripts/vuelo';
   const intro = document.querySelector<HTMLElement>('[data-intro]');
   const stage = document.querySelector<HTMLElement>('[data-stage]');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
@@ -318,8 +289,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
   const stmt = document.querySelector<HTMLElement>('[data-statement]');
   const eve = document.querySelector<HTMLElement>('[data-eve]');
   const mark = document.querySelector<HTMLElement>('[data-name-target]');
-  const lienzo = document.querySelector<HTMLCanvasElement>('[data-cinta]'), lienzoHojas = document.querySelector<HTMLCanvasElement>('[data-hojas]');
-  const toquesEl = document.querySelector<HTMLElement>('[data-toques]'), toques = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toque]')), nombreEl = document.querySelector<HTMLElement>('[data-intro-nombre]');
+  const lienzo = document.querySelector<HTMLCanvasElement>('[data-cinta]');
   const palabras = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-palabra]'));
   const letters = eve ? Array.from(eve.querySelectorAll<SVGGElement>('.ltr')) : [];
   const footEl = document.querySelector<HTMLElement>('[data-foot]');
@@ -329,7 +299,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
      preload="none": no se descargan hasta que van a sonar. */
   const vids = cards.map((c) => c.querySelector<HTMLVideoElement>('video'));
   const vOn = cards.map(() => false);
-  let hoverIdx = -1, frontIdx = -1, stackOn = false, orbitIdx = -1, abiertaIdx = -1;   // abierta: el trabajo de la hoja que está bajo el mouse
+  let hoverIdx = -1, frontIdx = -1, stackOn = false, orbitIdx = -1;
   const touchOnly = !matchMedia('(hover: hover)').matches;
   const setVid = (i: number, on: boolean) => {
     const v = vids[i];
@@ -351,8 +321,8 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
   // la pieza del frente: en la órbita, la que pasa por delante; en la pila, la de adelante.
   // Si tiene loop propio suena el video; si no, la foto hace un paneo lento.
   const syncVids = () => cards.forEach((c, i) => {
-    const front = !noMotion && (i === orbitIdx || i === abiertaIdx || (stackOn && i === frontIdx));
-    if (vids[i]) setVid(i, !noMotion && (i === orbitIdx || i === abiertaIdx || (stackOn && i === frontIdx && (touchOnly || i === hoverIdx))));
+    const front = !noMotion && (i === orbitIdx || (stackOn && i === frontIdx));
+    if (vids[i]) setVid(i, !noMotion && (i === orbitIdx || (stackOn && i === frontIdx && (touchOnly || i === hoverIdx))));
     c.classList.toggle('panning', front && !vOn[i]);
   });
   // cada tarjeta tiene su propio paneo
@@ -386,8 +356,6 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
     const GS = 0.6;                  // empiezan a juntarse (apenas el logo pasa al menú)
     const GATHER = GS + 0.9, STEP = 0.75;
 
-    const ANCHAS = false;            // en compu, tarjetas 16:9 (prueba: faltan las imágenes y los videos con ese encuadre)
-    let RA = 4 / 3;                  // proporción de las tarjetas
     let W = 0, H = 0, ch = 0, cw = 320, lw = 300, lh = 110, lastNum = 0;
     const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -398,17 +366,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
     let luz: ReturnType<typeof arranque> | null = null;      // la luz que abre la portada
     let giro = 1;                                            // la órbita acelera de a poco cuando se mira "motion"
     let foco = '';                                           // la palabra que se está mirando (branding, motion, uxui, editorial)
-    const papel = lienzoHojas && toques.length ? armaHojas(lienzoHojas, [250, 249, 245]) : null, vuela = vuelo(toques.map((e) => Number(e.dataset.forma)));
-    const suTrabajo = toques.map((e) => Number(e.dataset.toque)), suHoja = cards.map((_, i) => suTrabajo.indexOf(i)), cats = papel ? toques.map((e) => e.dataset.cat) : cards.map((c) => c.dataset.cat);
-    const lejos = cats.map(() => 0);                         // cuánto se apaga cada hoja cuando se mira otra disciplina
-    const llega = toques.map(() => 0), abre = toques.map(() => 0), pelicula = toques.map(() => 0), porSubir: [number, HTMLImageElement][] = [];   // recién cargada · abierta con el mouse · video sobre el papel
-    let sobre = -1, aire = 0, viento = 0, lento = 0;         // hoja bajo el mouse · segundos de vuelo · cuánto se agitan · si el equipo no llega
-    const conHojas = () => !!papel && !papel.perdido;
-    /* la pila de papel: cada trabajo, con su imagen grande, sigue siendo una hoja cuando llega al centro */
-    const NT = toques.length, titulos = cards.map((c) => ({ caja: c.querySelector<HTMLElement>('.ccap'), partes: Array.from(c.querySelectorAll<HTMLElement>('.ccap-t, .ccap > i')), invierte: !!c.querySelector('.invierte') }));
-    const paneo = cards.map(() => 0), desde = cards.map(() => 0); let golpe = 0, rebote = 0;   // paneo lento de la foto · sacudida del papel al llegar
-    const pilaPapel = () => conHojas() && cards.every((_, i) => papel!.lista(NT + i));
-    const avance = (gd: number) => gd * gd * (3 - 2 * gd) * 0.35 + gd * 0.65;
+    const lejos = cards.map(() => 0);                        // cuánto se apaga cada proyecto cuando se mira otra disciplina
     const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
     /* ÓRBITA del inicio: los trabajos giran alrededor del logo con el eje inclinado (sube hacia la
@@ -432,7 +390,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       const small = W < 640 || H < 480;
       ORB_BW = small ? Math.max(lw * 0.3, 78) : Math.max(lw * 0.46, 120);   // en celu, más chicas                        // ancho de la del frente en pantalla: un poco menos de la mitad de "eve"
       ORB_R = Math.min(W * 0.42, 620, H * 0.66, W / 2 - ORB_BW * (small ? 0.5 : 0.6));   // en celulares, que no se salgan de los costados
-      const half = ORB_BW / RA / 2;
+      const half = ORB_BW * 0.75 / 2;                         // tarjetas 4:3
       const want = lh / 2 * CROSS;
       const topEdge = (t: number) => {
         const f = PERSP / (PERSP - ORB_R * Math.cos(t));
@@ -446,10 +404,9 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 
     const measure = () => {
       W = stage.clientWidth; H = stage.clientHeight;
-      // tarjetas horizontales: nunca más anchas que la pantalla ni más altas que el 60 %
-      RA = ANCHAS && W > H * 1.2 && W > 900 ? 16 / 9 : 4 / 3;
-      cw = Math.min(W * 0.88, RA > 1.5 ? 1100 : 860, H * 0.6 * RA);
-      ch = cw / RA; intro.style.setProperty('--ra', RA.toFixed(4));
+      // tarjetas horizontales (4:3): nunca más anchas que la pantalla ni más altas que el 60 %
+      cw = Math.min(W * 0.88, 860, H * 0.6 * 4 / 3);
+      ch = cw * 0.75;
       intro.style.setProperty('--cw', cw.toFixed(1) + 'px');
       stage.style.perspective = PERSP + 'px';
       stage.style.perspectiveOrigin = '50% 50%';
@@ -460,12 +417,12 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         const w100 = el.offsetWidth || 1;
         el.style.fontSize = Math.min((W * 1.02 / w100) * 100, H * 0.5).toFixed(1) + 'px';
       });
-      fitOrbit(); papel?.mide(W, H);
+      fitOrbit();
       // la vuelta entera (la tarjeta más alta y la más baja) queda en el aire que hay entre el menú y la cinta
       let sobre = 0, bajo = 0;
       for (let a = 0; a < Math.PI * 2; a += 0.08) {
         const zr = ORB_R * Math.sin(a), f = PERSP / (PERSP - zr * Math.cos(TILT)), y = (ORB_R * Math.cos(a) * Math.sin(SKEW) + zr * Math.sin(TILT) * Math.cos(SKEW)) * f;
-        const m = ORB_BW / RA / 2 / ORB_F * f * (1 - 0.15 * Math.max(0, -Math.sin(a)));
+        const m = ORB_BW * 0.375 / ORB_F * f * (1 - 0.15 * Math.max(0, -Math.sin(a)));
         sobre = Math.max(sobre, m - y); bajo = Math.max(bajo, y + m);
       }
       const lugar = cinta?.mide(W, H, document.documentElement.classList.contains('arranque') ? DURA : 0);
@@ -474,11 +431,6 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       // en el celu el texto de abajo ocupa casi todo el ancho: los trabajos pasan por arriba de él
       const MENU = 56, rol = roleEl && roleEl.offsetWidth > W * 0.45 ? H - roleEl.offsetTop + 10 : 0, piso = lugar ? Math.max(lugar + 12, rol) : 0;
       UP = lugar ? Math.min(0, Math.round(MENU + (H - piso - MENU - sobre - bajo) * 0.5 + sobre - H / 2)) : 0;
-      if (conHojas()) {
-        /* con las hojas, el logo queda justo en el medio del aire que hay entre el menú y el texto de abajo */
-        const techo = MENU + 8, suelo = (roleEl ? roleEl.offsetTop : H) - 8; UP = Math.round((techo + suelo) / 2 - H / 2);
-        vuela.mide({ W, cx: W / 2, cy: H / 2 + UP, lw, lh, techo, piso: suelo, ancho: W < 640 ? Math.max(80, Math.min(112, W * 0.236)) : Math.max(84, Math.min(208, 60 + W * 0.086, H * 0.215)) });
-      }
       stage.style.setProperty('--sube', UP.toFixed(1) + 'px');
       // el logo se apoya en píxeles enteros: así la intro lo dibuja exactamente donde después lo pinta el navegador
       const dib = eve?.querySelector('svg');
@@ -498,46 +450,11 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       return fi + clamp01((q - fi - 0.12) / 0.5);   // cada tarjeta descansa un rato al frente
     };
 
-    /* las hojas en este cuadro: volando (g = 0) o yendo a la pila (g → 1). Las seis principales se aplanan y toman la forma de su
-       tarjeta, que sigue desde ahí; las otras piezas se meten atrás de la pila. */
-    type EnPila = { X: number; Y: number; S: number; R: number; dim: number; O: number; r: number; cap: number };
-    const vuelo3d = (V: Hoja[], pila: EnPila[], g: number, cam: { z: number; x: number; y: number }, sx: number, sy: number) => {
-      const q = smooth(clamp01(g / 0.5)), quietas = g < 0.02 && opening < 0.02 && !luz?.activo;
-      if (toquesEl && toquesEl.hidden === quietas) toquesEl.hidden = !quietas;
-      const papelAca = pilaPapel(); if (g >= 0.97 && !papelAca) { if (dibujado) { papel!.pinta([]); dibujado = false; } return; }
-      dibujado = true;
-      const grandes: (Hoja | null)[] = cards.map(() => null), L = V.map((h, j): Hoja | null => {
-        const i = suTrabajo[j], n = Math.min(luz?.activo ? luz.nace(j) : 1, llega[j]); if (n <= 0 || (i < 0 && g > 0.8) || (i >= 0 && g >= 0.5 && !papelAca)) return null;
-        const a = smooth(abre[j]) * (1 - q), ap = lejos[j] * (1 - g), hondo = (h.z + 1) / 2, x = (h.x - W / 2 - sx * mix(4, 16, hondo)) * cam.z + cam.x, y = (h.y - H / 2 - UP - sy * mix(3, 9, hondo)) * cam.z + cam.y + up;
-        const nace = mix(0.45, 1, rebota(n, 1.1)) * cam.z * (1 + 0.16 * a), arco = (h.arco + Math.sign(h.arco) * ((1 - n) ** 2 * 1.9 + viento * 0.45)) * (1 - 0.82 * a);
-        const o = { ...h, onda: (h.onda + viento * 0.012) * (1 - q), alfa: clamp01(n / 0.28) * (1 - 0.8 * ap), video: pelicula[j], sombra: mix(h.sombra * (1 - ap), 0.38, a) * clamp01((n - 0.24) / 0.5) };
-        if (quietas) { const w = h.w * Math.cos(h.ry) * nace, t = toques[j]; t.style.transform = `translate(${(x + W / 2).toFixed(1)}px,${(y + H / 2).toFixed(1)}px) rotate(${(h.rz * (1 - 0.6 * a)).toFixed(3)}rad) scale(${(w / 100).toFixed(3)},${(h.h * nace / 100).toFixed(3)})`; t.style.zIndex = String(50 + Math.round(h.z * 40)); }
-        const velo = Math.max(h.velo * (1 - a), 1 - smooth(clamp01((n - 0.1) / 0.62)));
-        if (i < 0) return { ...o, x: W / 2 + mix(x, 0, g), y: H / 2 + mix(y, 0, g), w: h.w * nace * (1 - 0.2 * g), h: h.h * nace * (1 - 0.2 * g), rx: h.rx * (1 - 0.85 * a), ry: h.ry * (1 - 0.88 * a) * (1 - q), rz: h.rz * (1 - 0.6 * a), arco: arco * (1 - 0.7 * q), velo, alfa: o.alfa * (1 - smooth(clamp01((g - 0.35) / 0.4))), z: h.z + 3 * a - 3 * q };
-        const P = pila[i], lado = mix(Math.sqrt(h.w * h.h * RA) * nace, P.S * cw, g), as = mix(h.w / h.h, RA, q), w = Math.sqrt(lado * lado / RA * as);
-        /* en la pila el papel no se plancha: queda apenas curvo, respira, se sacude al llegar y se enrolla al irse */
-        const fr = clamp01(1 - Math.abs(P.r)), va = Math.max(0, -P.r), t = aire * 0.9 + i * 1.9, lado0 = i % 2 ? 1 : -1, sac = golpe * (0.35 + 0.65 * fr);
-        const reposo = papelAca ? { arco: lado0 * (38 + 11 * Math.sin(t * 0.8) + va * 80) * Math.PI / 180 + lado0 * sac * 1.5, dir: (lado0 * 34 + 9 * Math.sin(t * 0.33)) * Math.PI / 180, onda: 0.009 + Math.abs(sac) * 0.016, rx: 0.04 * Math.sin(t * 0.61) + sac * 0.2, ry: 0.06 * Math.sin(t * 0.47 + 1) } : { arco: 0, dir: h.dir, onda: 0, rx: 0, ry: 0 };
-        const p = paneo[i], hoja: Hoja = { ...o, x: W / 2 + mix(x, P.X, g), y: H / 2 + mix(y, P.Y, g), w, h: w / as, rx: mix(h.rx * (1 - 0.85 * a), reposo.rx - sy * 0.122 * fr, q), ry: mix(h.ry * (1 - 0.88 * a), reposo.ry + sx * 0.157 * fr, papelAca ? q : g), rz: mix(h.rz * (1 - 0.6 * a), P.R * Math.PI / 180, q), arco: mix(arco, reposo.arco, q), dir: mix(h.dir, reposo.dir, q), onda: mix(o.onda, reposo.onda, q), velo: mix(velo, P.dim, q), z: h.z * (1 - q) + 3 * a + q * (8 - P.r), zoom: mix(1, 1.08, q), radio: mix(lado * 0.02, 4 * P.S, q) };
-        if (g < 0.5) return hoja;
-        const m = moves[i % moves.length], cap = P.cap * clamp01((g - 0.7) / 0.3), ti = titulos[i];
-        grandes[i] = { ...hoja, alfa: hoja.alfa * P.O, zoom: 1.08 + va * 0.18 + (m.ks - 1.08) * p, mx: (parseFloat(m.kx) / 100 * p) * w - sx * 22 * fr * g, my: (parseFloat(m.ky) / 100 * p) * w / as - sy * 16 * fr * g, suave: 0, pie: ti.invierte ? 0 : cap, altoPie: (ti.caja?.offsetHeight ?? 80) / ch };
-        if (cap > 0.002 && ti.caja) for (const el of ti.partes) {
-          const hf = grandes[i]!, e = hf.w / cw, a0 = (ti.caja.offsetLeft + el.offsetLeft + el.offsetWidth / 2 - cw / 2) * e, b0 = (ti.caja.offsetTop + el.offsetTop + el.offsetHeight / 2 - ch / 2) * e;
-          const c = punto(hf, a0, b0), d1 = punto(hf, a0 - 30 * e, b0), d2 = punto(hf, a0 + 30 * e, b0), e1 = punto(hf, a0, b0 - 10 * e), e2 = punto(hf, a0, b0 + 10 * e);
-          el.style.transform = `matrix(${[(d2[0] - d1[0]) / 60 / e, (d2[1] - d1[1]) / 60 / e, (e2[0] - e1[0]) / 20 / e, (e2[1] - e1[1]) / 20 / e].map((v) => v.toFixed(5)).join(',')},${((c[0] - hf.x - a0) / e).toFixed(2)},${((c[1] - hf.y - b0) / e).toFixed(2)})`;
-        }
-        return null;
-      });
-      papel!.pinta([...L, ...grandes]);
-    };
-    let dibujado = false;
-
     // u = scroll en alturas de pantalla; gd = avance de la pila; q2 = tarjeta al frente; sx, sy = puntero (-1..1)
     // v = velocidad del scroll (pantallas por segundo); spin = vueltas de la órbita
     const render = (u: number, gd: number, q2: number, sx: number, sy: number, v = 0, spin = 0) => {
       const tilt = Math.max(-9, Math.min(9, v * 2.6));          // inclinación por velocidad
-      const g = avance(gd);  // casi lineal: la respuesta la da el tiempo
+      const g = gd * gd * (3 - 2 * gd) * 0.35 + gd * 0.65;  // casi lineal: la respuesta la da el tiempo
       if (stmt) {                     // la frase entra cuando el logo ya se fue, y se va antes de que se junten
         const si = easeOut(clamp01((opening - 0.45) / 0.55)), so = smooth(clamp01((u - 0.95) / 0.3));
         stmt.style.opacity = (si * (1 - so)).toFixed(3);
@@ -550,7 +467,6 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
 
       let oi = -1;
       const cam = luz?.activo ? luz.cam : { z: 1, x: 0, y: 0 };   // en la entrada, todo se aleja junto con el logo
-      const vuelan = conHojas() ? toques.map((_, j) => vuela.hoja(j, vuela.angulo(j, spin + g * 0.3), aire)) : null, enPila: EnPila[] = [], dePapel = !!vuelan && pilaPapel();
       for (let i = 0; i < N; i++) {
         const r = i - q2;
         let X: number, Y: number, S: number, R: number, O: number, dim: number, cap: number;
@@ -565,19 +481,18 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
           O = 1 - clamp01((t - 0.12) / 0.5); dim = 0; cap = 1 - clamp01(t * 2.4);
         }
         // órbita: al juntarse gira un poco más y se acomoda en el centro
-        const ho = vuelan?.[suHoja[i]], ob = ho ? { x: ho.x - W / 2, y: ho.y - H / 2 - UP, z: 0, ry: ho.ry * 180 / Math.PI, s: Math.sqrt(ho.w * ho.h * RA) / cw, c: ho.z, blur: 0 } : ring(i, spin + g * 0.3);
-        if (g < 0.15 && ob.c > 0.97) oi = i;
-        if (vuelan) { enPila[i] = { X, Y, S, R, dim, O, r, cap }; cards[i].classList.toggle('de-papel', dePapel); if (g < 0.5) { cards[i].style.opacity = '0'; cards[i].style.pointerEvents = 'none'; continue; } }   // mientras vuela, la dibuja el lienzo
+        const ob = ring(i, spin + g * 0.3);
         const x = mix((ob.x - sx * 10) * cam.z + cam.x, X, g);
         const y = mix(ob.y * cam.z + up + cam.y, Y, g);
         const z = mix(ob.z, 0, g), ry = mix(ob.ry, 0, g);
         const el = cards[i];
         /* en la entrada aparecen cuando pasa la luz: primero son claridad y enseguida se define la imagen */
         const na = luz?.activo ? luz.nace(i) : 1, brota = na < 1 ? mix(0.6, 1, rebota(na, 1.1)) : 1;
-        const ap = vuelan ? 0 : lejos[i] * (1 - g), s = mix(ob.s * cam.z, S, g) * brota, rot = mix(0, R, g), o = mix(1, O, g) * (1 - 0.78 * ap) * clamp01(na / 0.3), bl = ob.blur * (1 - g);
+        const ap = lejos[i] * (1 - g), s = mix(ob.s * cam.z, S, g) * brota, rot = mix(0, R, g), o = mix(1, O, g) * (1 - 0.78 * ap) * clamp01(na / 0.3), bl = ob.blur * (1 - g);
         const tx = sy * -7 * w * g, ty = sx * 9 * w * g;       // inclinación 3D con el cursor
-        if (dePapel) el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`; else el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ry + ty).toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) perspective(1200px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ry + ty).toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
         el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : '';   // las de atrás, un poco desenfocadas
+        if (g < 0.15 && ob.c > 0.97) oi = i;
         el.style.setProperty('--ix', (-sx * 22 * w * g + (r < 0 ? -r * 40 * (i % 2 ? 1 : -1) : 0)).toFixed(1) + 'px');
         el.style.setProperty('--iy', (-sy * 16 * w * g).toFixed(1) + 'px');
         el.style.setProperty('--is', (1.08 + 0.08 * (1 - w) * g + (r < 0 ? -r * 0.18 : 0)).toFixed(3));
@@ -589,7 +504,6 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         const capRing = clamp01((ob.c - 0.9) / 0.1) * (1 - clamp01(g / 0.3));   // nombre de la que pasa por delante
         el.style.setProperty('--cap', Math.max(capRing, cap * clamp01((g - 0.7) / 0.3)).toFixed(3));
       }
-      if (vuelan) vuelo3d(vuelan, enPila, g, cam, sx, sy); else if (toquesEl && !toquesEl.hidden) toquesEl.hidden = true;
 
       // títulos gigantes: entran de un lado, cruzan por detrás de la tarjeta y salen por el otro
       for (let i = 0; i < N; i++) {
@@ -598,9 +512,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         el.style.opacity = (clamp01(1 - a * 1.15) * 0.92 * clamp01((g - 0.6) / 0.4)).toFixed(3);
         el.style.transform = `translate(calc(-50% + ${(r * W * 0.62 - sx * 24).toFixed(1)}px), -50%)`;
       }
-      const rol = (luz ? luz.rol : 1) * (1 - clamp01(opening / 0.3)), nom = sobre >= 0 ? smooth(abre[sobre]) : 0;   // con una hoja abierta, el texto de abajo dice cuál es
-      if (roleEl) roleEl.style.opacity = (rol * (1 - clamp01(nom * 2))).toFixed(3);
-      if (nombreEl) nombreEl.style.opacity = (rol * clamp01(nom * 2 - 1)).toFixed(3);
+      if (roleEl) roleEl.style.opacity = ((luz ? luz.rol : 1) * (1 - clamp01(opening / 0.3))).toFixed(3);
       if (pieEl) pieEl.style.opacity = clamp01((opening - 0.6) / 0.4).toFixed(3);
       if (countEl) countEl.style.opacity = clamp01((g - 0.7) / 0.3).toFixed(3);
       const fi = Math.round(q2), fr = g > 0.85 && Math.abs(fi - q2) < 0.3 ? fi : -1;
@@ -610,17 +522,14 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       if (n !== lastNum && numEl) { lastNum = n; numEl.textContent = (n < 10 ? '0' : '') + n; }
     };
 
-    const cargaHojas = (lista: (j: number, im: HTMLImageElement) => void) => toques.forEach((t, j) => { const im = new Image(); im.src = t.dataset.img!; im.decode().then(() => lista(j, im)).catch(() => { /* esa hoja no vuela */ }); });
-
     if (reduce) {
       document.documentElement.classList.add('intro-static');
-      const quieta = () => { measure(); render(0, 0, 0, 0, 0, 0, 0.225); cinta?.pinta(); };
+      const quieta = () => { measure(); render(0, 0, 0, 0, 0); cinta?.pinta(); };
       quieta(); addEventListener('resize', quieta, { passive: true });
-      if (papel) cargaHojas((j, im) => { papel.carga(j, im); llega[j] = 1; quieta(); });
     } else {
       let mx = 0, my = 0, sx = 0, sy = 0, su = 0, gd = 0, qd = 0, raf = 0, running = false, last = 0;
       let op = 0, px = -1e5, py = -1e5;
-      let sv = 0, prevSu = 0, spin = 0.225, spinSpeed = 1, hovering = false;
+      let sv = 0, prevSu = 0, spin = 0, spinSpeed = 1, hovering = false;
       let apunta = -1;
       const mira = (j: number) => { foco = j < 0 ? '' : palabras[j]?.dataset.cat ?? ''; cinta?.mira(j); };   // qué palabra se está mirando
       const OPEN_DUR = 0.65;                       // segundos que dura la apertura completa
@@ -685,25 +594,9 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
         sx += (mx - sx) * k(5, dt); sy += (my - sy) * k(5, dt);
         sv += ((su - prevSu) / dt - sv) * k(11, dt); prevSu = su;   // velocidad del scroll
         spinSpeed += ((hovering ? 0 : 1) - spinSpeed) * k(4, dt);  // con el mouse encima, la órbita se frena
-        const orbitOn = gd < 0.999 && !document.hidden, pilaViva = !orbitOn && !document.hidden && u < uMax() + 1 && pilaPapel(), qv = (cardTarget(u) - qd) * 9;
+        const orbitOn = gd < 0.999 && !document.hidden;
         if (orbitOn) spin += dt / LOOP * spinSpeed * (luz?.impulso ?? 1) * giro;
         giro += ((foco === 'motion' ? 7 : 1) - giro) * k(3, dt);
-        if (conHojas() && (orbitOn || pilaViva)) {
-          /* el papel como resorte: el paso de un trabajo a otro lo empuja y después se aquieta solo */
-          for (let n = 0; n < 2; n++) { rebote += (-70 * golpe - 6.5 * rebote + Math.max(-9, Math.min(9, qv + (gatherTarget(u) - gd) * 5)) * 3.2) * dt / 2; golpe += rebote * dt / 2; }
-          const gAca = avance(gd);
-          cards.forEach((c, i) => { const anda = gAca > 0.85 && c.classList.contains('panning'); if (anda) desde[i] += dt; else if (paneo[i] < 0.01) desde[i] = 0; paneo[i] += ((anda ? 0.5 - 0.5 * Math.cos(Math.PI * desde[i] / parseFloat(moves[i % moves.length].dur)) : 0) - paneo[i]) * k(3, dt); });
-          const apura = giro * (luz?.impulso ?? 1); aire += dt * (1 + Math.min(3, (apura - 1) * 0.35)); viento += (clamp01((apura - 1) / 9 + Math.abs(sv) * 0.1) - viento) * k(5, dt);
-          if (porSubir.length) papel!.carga(...porSubir.shift()!);              // de a una por cuadro: así no se traba
-          lento += ((paso > 0.042 && paso < 0.4 ? 1 : 0) - lento) * 0.04; if (lento > 0.7) { lento = 0; papel!.alivia(); }
-          if (gd > 0.02 && sobre >= 0) suelta();
-          toques.forEach((_, j) => {
-            if (papel!.lista(j)) llega[j] = Math.min(1, llega[j] + dt / 0.75);
-            abre[j] += ((j === sobre ? 1 : 0) - abre[j]) * k(j === sobre ? 7 : 5, dt); if (abre[j] < 0.001) abre[j] = 0;
-            const i = suTrabajo[j], v = i >= 0 ? vids[i] : null, ve = !!v && vOn[i] && cards[i].classList.contains('playing');
-            if (ve && papel!.cuadro(gAca >= 0.5 ? NT + i : j, v!)) pelicula[j] = Math.min(1, pelicula[j] + dt / 0.45); else if (!ve) pelicula[j] = Math.max(0, pelicula[j] - dt / 0.45);
-          });
-        }
         if (cinta && op < 1) {
           /* la palabra que está bajo el mouse (la cinta se mueve sola, así que se mira en cada cuadro) */
           const b = px > -9e4 ? stage.getBoundingClientRect() : null, j = b && !hovering && op < 0.02 && !luz?.activo ? cinta.en(px - b.left, py - b.top) : -1;
@@ -714,7 +607,7 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
           const f = clamp01(op / 0.6); if (lienzo) lienzo.style.transform = f > 0 ? `translateY(${(f * f * (3 - 2 * f) * (H - cinta.arriba)).toFixed(1)}px)` : '';
           if (!luz?.activo) cinta.pinta();
         }
-        cats.forEach((c, i) => { const t = (foco === 'branding' || foco === 'uxui') && c !== foco ? 1 : 0; lejos[i] += (t - lejos[i]) * k(8, dt); });
+        cards.forEach((c, i) => { const t = (foco === 'branding' || foco === 'uxui') && c.dataset.cat !== foco ? 1 : 0; lejos[i] += (t - lejos[i]) * k(8, dt); });
         renderOpen();
         render(su, gd, qd, sx, sy, sv, spin);
         paintLight(dt);
@@ -731,12 +624,9 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
           });
         }
         const moving = Math.abs(ot - op) > 0.0005 || lettersMoving || lightBusy || Math.abs(u - su) > 0.0008 || Math.abs(gatherTarget(u) - gd) > 0.0008 || Math.abs(cardTarget(u) - qd) > 0.0008 ||
-                       Math.abs(mx - sx) > 0.002 || Math.abs(my - sy) > 0.002 || Math.abs(sv) > 0.01 || orbitOn || pilaViva;   // la órbita sigue girando mientras se ve
+                       Math.abs(mx - sx) > 0.002 || Math.abs(my - sy) > 0.002 || Math.abs(sv) > 0.01 || orbitOn;   // la órbita sigue girando mientras se ve
         if (moving) raf = requestAnimationFrame(frame); else running = false;
       };
-      /* con el mouse encima, la vuelta se frena y esa hoja se abre hacia quien mira */
-      const abreHoja = (j: number) => { sobre = j; hovering = true; abiertaIdx = suTrabajo[j]; if (nombreEl) nombreEl.textContent = (document.documentElement.lang === 'en' ? toques[j].dataset.nombreEn : toques[j].dataset.nombreEs) ?? ''; syncVids(); kick(); };
-      const suelta = () => { sobre = -1; hovering = false; abiertaIdx = -1; syncVids(); kick(); };
       const kick = () => { if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } };
 
       if (fine) {
@@ -752,7 +642,6 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
           el.addEventListener('pointerenter', () => { hovering = true; kick(); });
           el.addEventListener('pointerleave', () => { hovering = false; kick(); });
         });
-        if (papel) toques.forEach((t, j) => { t.addEventListener('pointerenter', () => abreHoja(j)); t.addEventListener('pointerleave', () => { if (sobre === j) suelta(); }); });
       }
       /* ---------- pasador: un gesto = un paso ----------
          Paradas: arriba de todo, la frase de presentación y cada proyecto al frente. Dentro de esa zona,
@@ -872,16 +761,12 @@ const hojas = orden.flatMap(([id, n, forma]) => { const i = works.findIndex((w) 
       addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); luz?.mide(); measureLetters(); kick(); }, 120); }, { passive: true });
       document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); running = false; } else kick(); });
       addEventListener('load', () => { measure(); luz?.mide(); measureLetters(); kick(); }, { once: true });
-      if (papel) {
-        cargaHojas((j, im) => { porSubir.push([j, im]); kick(); });
-        cards.forEach((c, i) => { const im = c.querySelector('img'); im?.decode().then(() => { porSubir.push([NT + i, im]); kick(); }).catch(() => { /* la pila queda con las tarjetas planas */ }); });
-      }
       measure(); su = prevSu = scrollU();
       /* la entrada: la luz que muestra el logo y lo oscuro que baja */
       const tela = document.querySelector<HTMLCanvasElement>('[data-tela]'), fondo = document.querySelector<HTMLCanvasElement>('[data-fondo]'), raiz = document.documentElement;
       if (eve && tela && fondo && cinta && raiz.classList.contains('arranque') && su < 0.05) {
         luz = arranque({
-          stage, eve, tela, fondo, cinta, n: conHojas() ? toques.length : N, demora: raiz.classList.contains('pt-in') ? 0.4 : 0.05, angulo: (i) => (i / (conHojas() ? toques.length : N) + spin) * Math.PI * 2,
+          stage, eve, tela, fondo, cinta, n: N, demora: raiz.classList.contains('pt-in') ? 0.4 : 0.05, angulo: (i) => (i / N + spin) * Math.PI * 2,
           orbita: (th, c) => { const o = ring(0, th / (Math.PI * 2)), f = PERSP / (PERSP - o.z); return [W / 2 + (o.x * c.z + c.x) * f, H / 2 + UP + (o.y * c.z + c.y) * f, Math.sin(th)]; },
         });
         try { sessionStorage.setItem('eve-arranque', '1'); } catch { /* sin memoria: se vuelve a ver */ }
