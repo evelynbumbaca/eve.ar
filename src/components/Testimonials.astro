@@ -1,178 +1,65 @@
 ---
 /* ============================================================
-   Testimonials — reseñas de clientes.
-   · Una frase grande por vez, centrada; pasa sola, arrastrando (mouse o dedo) o con las rayitas.
-   · Sin estrellas ni promedio (una sola estrella se lee como 1 de 5): solo se afirma lo que dijo cada cliente.
-   CONTENIDO PLACEHOLDER: reemplazar por testimonios reales.
+   Testimonials — reseña de cliente, con sus palabras exactas (Google).
+   Va en el idioma en que se escribió. Las estrellas son las que puso cada persona.
+   Para sumar otra: agregarla a `items`; se apilan una debajo de la otra.
    ============================================================ */
 import T from './T.astro';
+import { link } from '../lib/link';
 
 const items = [
   {
-    quote: {
-      es: 'Eve ordenó años de ideas sueltas en una identidad que por fin nos representa. El proceso fue tan claro como el resultado.',
-      en: 'Eve turned years of loose ideas into an identity that finally represents us. The process was as clear as the result.',
-    },
-    who: 'Martina G.',
-    role: { es: 'Fundadora — Café Tostado', en: 'Founder — Café Tostado' },
-  },
-  {
-    quote: {
-      es: 'Entendió el negocio antes que el brief. La identidad nueva nos abrió puertas: en dos meses duplicamos las consultas.',
-      en: 'She understood the business before the brief. The new identity opened doors: inquiries doubled in two months.',
-    },
-    who: 'J. Pereyra',
-    role: { es: 'Director — Estudio Pampa', en: 'Director — Estudio Pampa' },
-  },
-  {
-    quote: {
-      es: 'Criterio impecable, entregas puntuales y un ojo obsesivo por el detalle. Trabajar con ella es fácil y el resultado, elegante.',
-      en: 'Impeccable judgment, on-time delivery and an obsessive eye for detail. Working with her is easy and the result, elegant.',
-    },
-    who: 'L. Sosa',
-    role: { es: 'Coordinadora — Bienal BA', en: 'Coordinator — Bienal BA' },
+    quote: 'Excelente trabajo el de Evi!! Super feliz y agradecida!!!',
+    emojis: '🌟🙌🏽💖💖💖',
+    sigue: 'Super recomendable !!',
+    estrellas: 5,
+    who: 'Anabella',
+    marca: 'Anabella PMU',
+    caso: '/trabajos/anabella-pmu/',
   },
 ];
 ---
 
-<section class="testi" id="testimonios" aria-label="Testimonios">
+<section class="testi" id="testimonios" aria-label="Reseñas">
   <div class="wrap">
-    <p class="ts-kicker mono cap rise"><T es="Lo que dicen" en="What they say" /></p>
-
-    <div class="ts-stage" data-ts>
-      <div class="ts-slides">
-        {items.map((t, i) => (
-          <figure class:list={['ts-slide', { 'is-on': i === 0 }]} data-ts-slide>
-            <blockquote class="ts-quote">
-              <span data-es={`“${t.quote.es}”`} data-en={`“${t.quote.en}”`}>“{t.quote.es}”</span>
-            </blockquote>
-            <figcaption class="ts-who">
-              <b>{t.who}</b>
-              <span data-es={t.role.es} data-en={t.role.en}>{t.role.es}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-
-      <div class="ts-bars" role="group" aria-label="Reseñas · Reviews">
-        {items.map((t, i) => (
-          <button type="button" class="ts-bar" data-ts-bar aria-label={`Reseña de ${t.who}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>
-        ))}
-      </div>
-    </div>
+    <p class="ts-kicker mono cap rise"><T es="Reseña" en="Review" /></p>
+    {items.map((t) => (
+      <figure class="ts-una">
+        <div class="ts-estrellas rise" role="img" aria-label={`${t.estrellas} de 5 estrellas`}>
+          {Array.from({ length: t.estrellas }, () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.35 6.95.92-5.09 4.82 1.28 6.9L12 17.83l-6.14 3.36 1.28-6.9L2.05 9.47 9 8.55z" /></svg>)}
+        </div>
+        <blockquote class="ts-quote rise" lang="es">
+          <p>“{t.quote} <span class="ts-emo">{t.emojis}</span> <span class="ts-junto">{t.sigue}”</span></p>
+        </blockquote>
+        <figcaption class="ts-who rise">
+          <b>{t.who}</b>
+          <span class="ts-links">
+            <a href={link(t.caso)}>{t.marca}</a>
+          </span>
+        </figcaption>
+      </figure>
+    ))}
   </div>
 </section>
 
 <style>
   .testi { padding-block: var(--sp-sec); border-top: 1px solid var(--line); }
   .ts-kicker { color: var(--ink-60); display: block; text-align: center; margin-bottom: 32px; }
-
-  .ts-stage { display: grid; justify-items: center; }
-  /* se arrastra con el mouse o el dedo: la frase acompaña y, al soltar, vuelve con rebote */
-  .ts-slides {
-    display: grid; align-items: center; width: 100%;
-    cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y;
-    transform: translateX(var(--dx, 0px)); transition: transform 0.6s cubic-bezier(0.34, 1.5, 0.5, 1);
+  .ts-una { margin: 0; display: grid; justify-items: center; text-align: center; gap: 32px; }
+  .ts-una + .ts-una { margin-top: var(--sp-sec); }
+  .ts-quote { margin: 0; }
+  .ts-quote p {
+    margin: 0; max-width: 25ch; font-family: var(--serif); font-weight: 300;
+    font-size: clamp(1.7rem, 3.4vw, 3.4rem); line-height: 1.14; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance;
   }
-  .ts-slides.is-drag { cursor: grabbing; transition: none; }
-
-  /* ---------- la frase ---------- */
-  .ts-slide { grid-area: 1 / 1; margin: 0; display: grid; justify-items: center; text-align: center; gap: 32px; visibility: hidden; opacity: 0; }
-  .ts-slide.is-on { visibility: visible; opacity: 1; }
-  .ts-quote {
-    margin: 0; max-width: 25ch;
-    font-family: var(--serif); font-weight: 300;
-    font-size: clamp(1.7rem, 3.4vw, 3.4rem); line-height: 1.14; letter-spacing: -0.03em;
-    color: var(--ink); text-wrap: balance;
-  }
+  .ts-emo { font-size: 0.68em; letter-spacing: 0.04em; white-space: nowrap; vertical-align: 0.08em; }
+  .ts-estrellas { display: flex; gap: 6px; }
+  .ts-estrellas svg { width: clamp(22px, 1.9vw, 28px); height: auto; fill: var(--orange); stroke: var(--orange); stroke-width: 1.2; stroke-linejoin: round; }
+  .ts-junto { white-space: nowrap; }
   .ts-who { display: grid; gap: 4px; justify-items: center; font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-60); }
   .ts-who b { font-weight: 500; font-size: var(--fs-body); color: var(--ink); }
-
-  /* ---------- navegación: una rayita por reseña, la actual se va llenando ---------- */
-  .ts-bars { display: flex; gap: 8px; margin-top: 24px; }
-  .ts-bar { width: clamp(36px, 4vw, 56px); height: 44px; padding: 0; border: 0; background: none; display: grid; align-items: center; cursor: pointer; }
-  .ts-bar::before, .ts-bar i { content: ''; grid-area: 1 / 1; height: 2px; border-radius: 2px; background: var(--ink-18); transition: background var(--dur-micro) var(--ease-quint); }
-  .ts-bar:hover::before { background: var(--ink-45); }
-  .ts-bar i { position: relative; background: var(--orange); transform-origin: left center; transform: scaleX(var(--p, 0)); }
-
-  @media (max-width: 860px) {
-    .ts-kicker { margin-bottom: 24px; }
-    .ts-slide { gap: 24px; }
-    .ts-bars { margin-top: 16px; }
-  }
-
-  /* ---------- movimiento ---------- */
-  @media (prefers-reduced-motion: no-preference) {
-    /* la frase entra enfocándose y subiendo; la anterior se va hacia arriba, desenfocada */
-    .ts-slide { transition: opacity 0.5s var(--ease-out), visibility 0s 0.5s; }
-    .ts-slide .ts-quote { transform: translateY(26px); filter: blur(10px); transition: transform 1s var(--ease-out), filter 0.8s var(--ease-out); }
-    .ts-slide .ts-who { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out); }
-    .ts-slide.is-on { transition: opacity 0.6s var(--ease-out) 0.15s, visibility 0s; }
-    .ts-slide.is-on .ts-quote { transform: none; filter: none; transition-delay: 0.15s; }
-    .ts-slide.is-on .ts-who { opacity: 1; transform: none; transition-delay: 0.4s; }
-    .ts-slide.is-out .ts-quote { transform: translateY(-22px); filter: blur(8px); }
-  }
+  .ts-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; }
+  .ts-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-decoration-color: var(--ink-18); text-underline-offset: 4px; transition: color var(--dur-micro) var(--ease-quint), text-decoration-color var(--dur-micro) var(--ease-quint); }
+  .ts-links a:hover, .ts-links a:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
+  @media (max-width: 860px) { .ts-kicker { margin-bottom: 24px; } .ts-una { gap: 24px; } }
 </style>
-
-<script>
-  /* una reseña por vez: pasa sola cada 7 s; se frena con el mouse encima, y queda quieta cuando la persona elige arrastrando o con las rayitas */
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stage = document.querySelector<HTMLElement>('[data-ts]');
-  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-ts-slide]'));
-  const bars = Array.from(document.querySelectorAll<HTMLElement>('[data-ts-bar]'));
-  if (stage && slides.length) {
-    const N = slides.length, DUR = 7;
-    let cur = 0, elapsed = 0, auto = !reduce, hovering = false, dragging = false, visible = false, raf = 0, last = 0, outT = 0;
-    const paint = () => bars.forEach((b, k) => b.style.setProperty('--p', k !== cur ? '0' : auto ? Math.min(1, elapsed / DUR).toFixed(4) : '1'));
-    const show = (i: number) => {
-      const prev = cur; cur = (i + N) % N; elapsed = 0;
-      if (prev !== cur) {
-        slides.forEach((el, k) => { el.classList.toggle('is-on', k === cur); el.classList.toggle('is-out', k === prev); });
-        clearTimeout(outT); outT = window.setTimeout(() => slides[prev].classList.remove('is-out'), 900);
-      }
-      bars.forEach((b, k) => (k === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-      paint();
-    };
-    const choose = (i: number) => { auto = false; show(i); };
-    const frame = (now: number) => {
-      const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      if (!hovering && !dragging) { elapsed += dt; if (elapsed >= DUR) show(cur + 1); else paint(); }
-      raf = auto && visible ? requestAnimationFrame(frame) : 0;
-    };
-    const run = () => { if (auto && visible && !document.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; run(); }), { threshold: 0.2 }).observe(stage);
-    document.addEventListener('visibilitychange', run);
-    stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
-    stage.addEventListener('pointerleave', () => { hovering = false; });
-    stage.addEventListener('focusin', () => { hovering = true; });
-    stage.addEventListener('focusout', () => { hovering = false; });
-    bars.forEach((b, k) => {
-      b.addEventListener('click', () => choose(k));
-      b.addEventListener('keydown', (e) => {
-        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (d) { e.preventDefault(); choose(cur + d); bars[cur].focus(); }
-      });
-    });
-    /* arrastrar */
-    const track = stage.querySelector<HTMLElement>('.ts-slides')!;
-    let pid = -1, x0 = 0, dx = 0;
-    const end = (ok: boolean) => {
-      if (pid < 0) return;
-      pid = -1; dragging = false; track.classList.remove('is-drag'); track.style.setProperty('--dx', '0px');
-      if (ok && Math.abs(dx) > 40) choose(cur + (dx < 0 ? 1 : -1));
-      dx = 0; run();
-    };
-    track.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || pid >= 0) return;
-      pid = e.pointerId; x0 = e.clientX; dx = 0; dragging = true; track.setPointerCapture(pid);
-    });
-    track.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== pid) return;
-      dx = e.clientX - x0;
-      if (Math.abs(dx) > 4) { track.classList.add('is-drag'); if (!reduce) track.style.setProperty('--dx', `${(dx * 0.35).toFixed(1)}px`); }
-    });
-    track.addEventListener('pointerup', (e) => { if (e.pointerId === pid) end(true); });
-    track.addEventListener('pointercancel', (e) => { if (e.pointerId === pid) end(false); });
-    paint();
-  }
-</script>

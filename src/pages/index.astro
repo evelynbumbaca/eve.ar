@@ -5,8 +5,6 @@ import PacksSection from '../components/PacksSection.astro';
 import Testimonials from '../components/Testimonials.astro';
 import FloatingCta from '../components/FloatingCta.astro';
 import Cierre from '../components/Cierre.astro';
-
-const SHOW_REVIEWS = false;
 ---
 
 <Base>
@@ -28,8 +26,7 @@ const SHOW_REVIEWS = false;
 
   <HomeIntro />
   <PacksSection />
-  {/* Reseñas ocultas hasta tener testimonios reales: para mostrarlas, poner SHOW_REVIEWS en true */}
-  {SHOW_REVIEWS && <Testimonials />}
+  <Testimonials />
   <Cierre />
   <FloatingCta />
 </Base>
