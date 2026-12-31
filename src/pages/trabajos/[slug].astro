@@ -61,7 +61,7 @@ const NAV: Record<string, { n: string; es: string; en: string }[]> = {
   puente: [{ n: '01', es: 'La idea', en: 'The idea' }, { n: '02', es: 'Color', en: 'Color' }, { n: '03', es: 'Identidad', en: 'Identity' }, { n: '04', es: 'Patrones', en: 'Patterns' }, { n: '05', es: 'Aplicaciones', en: 'Applications' }],
   magnolia: [{ n: '01', es: 'Identidad', en: 'Identity' }, { n: '02', es: 'Aplicaciones', en: 'Applications' }],
   'anabella-pmu': [{ n: '01', es: 'La idea', en: 'The idea' }, { n: '02', es: 'Identidad', en: 'Identity' }, { n: '03', es: 'Color', en: 'Color' }, { n: '04', es: 'Patrones', en: 'Patterns' }, { n: '05', es: 'Redes', en: 'Social media' }, { n: '06', es: 'Animación', en: 'Animation' }],
-  'motion-e-learning': [{ n: '01', es: 'Portadas', en: 'Covers' }, { n: '02', es: 'Color', en: 'Color' }, { n: '03', es: 'Textos', en: 'Text' }, { n: '04', es: 'Transiciones', en: 'Transitions' }, { n: '05', es: 'El manual', en: 'The manual' }],
+  'motion-e-learning': [{ n: '01', es: 'En uso', en: 'In use' }, { n: '02', es: 'Portadas', en: 'Openers' }, { n: '03', es: 'Zócalos', en: 'Lower thirds' }, { n: '04', es: 'Transiciones', en: 'Transitions' }, { n: '05', es: 'Unidades', en: 'Units' }, { n: '06', es: 'El manual', en: 'The manual' }],
 };
 const navItems = (Nuevo ? NAV[P.id] : blocks.filter((b) => b.t === 'h')) as { t: 'h'; n: string; es: string; en: string; nav?: { es: string; en: string } }[];
 ---

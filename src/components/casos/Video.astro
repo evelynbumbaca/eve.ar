@@ -1,12 +1,12 @@
 ---
-/* Video a pantalla completa; si tiene sonido arranca mudo y se activa con el botón. Con `celu`, en el teléfono se ve la versión vertical; con `abajo`, ahí el botón va debajo del video; `clase` suma medidas propias del caso; con `luego` se descarga recién cuando está por entrar en pantalla (lo arranca Barra.astro). */
+/* Video a pantalla completa; si tiene sonido arranca mudo y se activa con el botón. Con `celu`, en el teléfono se ve la versión vertical; con `abajo`, ahí el botón va debajo del video; `clase` suma medidas propias del caso; con `luego` se descarga recién cuando está por entrar en pantalla (lo arranca Barra.astro); con `fotoCelu`, la foto que se ve mientras carga también tiene su versión vertical. */
 import T from '../T.astro';
 import { link } from '../../lib/link';
-interface Props { src: string; poster: string; label: string; sonido?: boolean; celu?: string; abajo?: boolean; clase?: string; luego?: boolean }
-const { src, poster, label, sonido, celu, abajo, clase, luego } = Astro.props;
+interface Props { src: string; poster: string; label: string; sonido?: boolean; celu?: string; abajo?: boolean; clase?: string; luego?: boolean; fotoCelu?: string }
+const { src, poster, label, sonido, celu, abajo, clase, luego, fotoCelu } = Astro.props;
 ---
 <div class:list={['cz-vw', clase, { 'cz-abajo': abajo }]}>
-  <video class:list={['cz-vid', { 'cz-alto': celu }]} src={celu ? undefined : link(`/${src}`)} poster={link(`/${poster}`)} autoplay={!luego} muted loop playsinline preload={luego ? 'none' : 'metadata'} aria-label={label}>
+  <video class:list={['cz-vid', { 'cz-alto': celu, 'cz-2f': fotoCelu }]} src={celu ? undefined : link(`/${src}`)} poster={fotoCelu ? undefined : link(`/${poster}`)} style={fotoCelu ? `--foto:url(${link(`/${poster}`)});--foto-celu:url(${link(`/${fotoCelu}`)})` : undefined} autoplay={!luego} muted loop playsinline preload={luego ? 'none' : 'metadata'} aria-label={label}>
     {celu && <Fragment><source src={link(`/${celu}`)} type="video/mp4" media="(max-width: 640px)" /><source src={link(`/${src}`)} type="video/mp4" /></Fragment>}
   </video>
   {sonido && (

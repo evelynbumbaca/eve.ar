@@ -15,7 +15,7 @@
 .cz-magno { --main: #7f2704; --dark: #1f1410; --hi: #ea8bab; }
 .cz-puente { --main: #3c5245; --dark: #3c5245; --hi: #95bca9; }
 .cz-ana { --main: #1d1d1b; --dark: #1d1d1b; --hi: #f0ded0; }
-.cz-mot { --main: #50148c; --dark: #2a0b4a; --hi: #c896f0; }
+.cz-mot { --main: #e2552d; --dark: #7a230a; --hi: #facfbf; }
 .cz-planon { --main: #fc9347; --tint: #b7bce3; --dark: #28243c; --hi: #bcdc92; }
 .cz :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
 .cz img { max-width: 100%; }
@@ -724,26 +724,35 @@ body:has(.cz-ana) .k-nav.cz-barra { mix-blend-mode: difference !important; filte
 
 /* ---------- Motion para e-learning: cada pieza animada entra entera, en su propia proporción ---------- */
 .cz-mot .cz-hv { object-position: 50% 50%; background: var(--foto) 50% 50% / cover; }
-.cz-mot .cz-hero::before { background: linear-gradient(rgba(20, 5, 36, 0.52), rgba(20, 5, 36, 0.3) 72px, transparent 22%, transparent 56%, rgba(20, 5, 36, 0.76)); }
-.mot-21 .cz-vid { aspect-ratio: 2 / 1; }
+.cz-mot .cz-hero::before { background: linear-gradient(rgba(82, 20, 2, 0.5), rgba(82, 20, 2, 0.26) 72px, transparent 22%, transparent 56%, rgba(82, 20, 2, 0.46)); }
 .cz-mot .mot-o { aspect-ratio: 3 / 1; }
-.cz-mot :is(.mot-u, .mot-c, .mot-g) { aspect-ratio: 2 / 1; }
-.cz-mot .mot-n { aspect-ratio: 12 / 5; }
-.cz-mot .cz-tab > .t7 { aspect-ratio: 16 / 9; }
+.cz-mot :is(.mot-u, .mot-g) { aspect-ratio: 2 / 1; }
+.cz-mot :is(.cz-tab > .t7, .mot-e) { aspect-ratio: 16 / 9; }
 .cz-mot .cz-tab > .t5 { height: 100%; }
-/* pantallas del manual, enteras adentro de su caja */
-.cz-pieza.mot-pan > * { width: 86%; height: auto; aspect-ratio: 1440 / 1046; object-fit: cover; margin: 7% 0; border-radius: clamp(6px, 0.7vw, 11px); box-shadow: 0 22px 44px -20px rgba(16, 4, 30, 0.6); }
+/* la foto que se ve mientras el video carga: apaisada en compu, vertical en el celu */
+.cz-mot .cz-2f { background: var(--foto) 50% 50% / cover; }
+/* el manual, entero adentro de su caja */
+.cz-pieza.mot-pan { background: var(--hi); }
+.cz-pieza.mot-pan > * { width: 84%; height: auto; aspect-ratio: 1200 / 780; object-fit: cover; margin: 5.4% 0; border-radius: clamp(8px, 0.9vw, 14px); box-shadow: 0 26px 52px -24px rgba(110, 36, 8, 0.55); }
+/* para qué sirve cada pieza */
+.cz .mot-cuando { margin: clamp(38px, 4.4vw, 66px) 0 clamp(18px, 1.7vw, 26px); }
+.mot-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 2.4vw, 38px) var(--g); margin: 0; }
+.mot-lista > div { border-top: 1px solid var(--ink); padding-top: 14px; }
+.mot-lista dt { font-weight: 500; line-height: 1.4; }
+.mot-lista dd { margin: 4px 0 0; max-width: 34ch; line-height: 1.6; }
 /* en vertical la portada toma la proporción del video, así ningún título queda cortado */
 @media (max-aspect-ratio: 1/1) { .cz-mot .cz-hero { min-height: 125vw; } .cz-mot .cz-hv { background-image: var(--foto-celu); } }
 @media (prefers-reduced-motion: reduce) { .cz-mot .cz-hv { object-position: 300vw 0; } }
 @media (max-width: 860px) {
-  .cz-mot .cz-tab > .t5 { height: auto; aspect-ratio: 5 / 4; }
+  .cz-mot .cz-tab > .t5 { grid-column: span 6; height: auto; aspect-ratio: 5 / 4; }
+  .mot-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
+  .cz-mot .cz-2f { background-image: var(--foto-celu); }
   .mot-45 .cz-vid.cz-alto { aspect-ratio: 4 / 5; }
   .cz-mot .mot-o { aspect-ratio: 2 / 1; }
-  .cz-mot .cz-tab > .t6 { grid-column: 1 / -1; }
-  .cz-mot .cz-hero::before { background: linear-gradient(rgba(20, 5, 36, 0.52), rgba(20, 5, 36, 0.3) 72px, transparent 22%, transparent 44%, rgba(20, 5, 36, 0.82)); }
-  .cz-mot .mot-n { aspect-ratio: 3 / 2; }
+  .cz-mot .cz-tab > :is(.t5, .t6) { grid-column: 1 / -1; }
+  .cz-mot .cz-hero::before { background: linear-gradient(rgba(82, 20, 2, 0.5), rgba(82, 20, 2, 0.26) 72px, transparent 22%, transparent 44%, rgba(82, 20, 2, 0.56)); }
   .cz-mot .mot-g { aspect-ratio: 9 / 16; }
+  .cz-pieza.mot-pan > * { width: 80%; aspect-ratio: 430 / 764; margin: 9% 0; }
 }
