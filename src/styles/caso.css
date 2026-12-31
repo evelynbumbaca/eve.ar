@@ -724,7 +724,7 @@ body:has(.cz-ana) .k-nav.cz-barra { mix-blend-mode: difference !important; filte
 
 /* ---------- Motion para e-learning: cada pieza animada entra entera, en su propia proporción ---------- */
 .cz-mot .cz-hv { object-position: 50% 50%; background: var(--foto) 50% 50% / cover; }
-.cz-mot .cz-hero::before { background: linear-gradient(rgba(20, 5, 36, 0.52), rgba(20, 5, 36, 0.3) 72px, transparent 22%, transparent 56%, rgba(20, 5, 36, 0.62)); }
+.cz-mot .cz-hero::before { background: linear-gradient(rgba(20, 5, 36, 0.52), rgba(20, 5, 36, 0.3) 72px, transparent 22%, transparent 56%, rgba(20, 5, 36, 0.76)); }
 .mot-21 .cz-vid { aspect-ratio: 2 / 1; }
 .cz-mot .mot-o { aspect-ratio: 3 / 1; }
 .cz-mot :is(.mot-u, .mot-c, .mot-g) { aspect-ratio: 2 / 1; }
@@ -743,6 +743,7 @@ body:has(.cz-ana) .k-nav.cz-barra { mix-blend-mode: difference !important; filte
   .mot-45 .cz-vid.cz-alto { aspect-ratio: 4 / 5; }
   .cz-mot .mot-o { aspect-ratio: 2 / 1; }
   .cz-mot .cz-tab > .t6 { grid-column: 1 / -1; }
+  .cz-mot .cz-hero::before { background: linear-gradient(rgba(20, 5, 36, 0.52), rgba(20, 5, 36, 0.3) 72px, transparent 22%, transparent 44%, rgba(20, 5, 36, 0.82)); }
   .cz-mot .mot-n { aspect-ratio: 3 / 2; }
   .cz-mot .mot-g { aspect-ratio: 9 / 16; }
 }
