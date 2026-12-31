@@ -37,7 +37,7 @@ export const motion: CaseContent = {
         },
       ],
     },
-    { t: 'h', n: '01', es: 'Un video armado con el banco', en: 'A video made with the kit' },
+    { t: 'h', n: '01', es: 'Un video hecho con estas piezas', en: 'A video made with these pieces' },
     {
       t: 'p',
       es: 'Portada, zócalo, punteo, cartel, pasos y anotador, unidos por las transiciones. Quien edita elige las piezas y cambia los textos.',
@@ -70,8 +70,8 @@ export const motion: CaseContent = {
     { t: 'h', n: '06', es: 'El manual', en: 'The manual' },
     {
       t: 'p',
-      es: 'Reúne todo el banco en un solo lugar. Se busca la pieza, se entra a su ficha y ahí está qué es, cuándo usarla, qué se puede cambiar y cómo exportarla. Para las portadas de unidad hay además un generador: se escribe el título, se pone el número y el video se descarga listo.',
-      en: 'It brings the whole kit together in one place. Look for the piece, open its page and there it is: what it is, when to use it, what can be changed and how to export it. For the unit covers there is also a generator: type the title, set the number and the video downloads ready to use.',
+      es: 'Reúne todas las piezas en un solo lugar. Se busca la pieza, se entra a su ficha y ahí está qué es, cuándo usarla, qué se puede cambiar y cómo exportarla. Para las portadas de unidad hay además un generador: se escribe el título, se pone el número y el video se descarga listo.',
+      en: 'It brings all the pieces together in one place. Look for the piece, open its page and there it is: what it is, when to use it, what can be changed and how to export it. For the unit covers there is also a generator: type the title, set the number and the video downloads ready to use.',
     },
   ],
 };
