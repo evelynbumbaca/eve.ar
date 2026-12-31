@@ -22,6 +22,8 @@ export interface Project {
   cat: ProjectCat;
   year: string;
   title: string;
+  titleEn?: string; // solo si el nombre cambia en inglés
+  corto?: string; // nombre breve para las letras gigantes del inicio
   disc: Bilingual;
   ratio: string;
   /* imagen de portada real (ruta en /public, sin barra inicial). Si falta, va placeholder */
@@ -82,12 +84,12 @@ export const projects: Project[] = [
   { id: 'anabella-pmu', cat: 'branding', year: '2023', title: 'Anabella PMU', disc: { es: 'Identidad de Marca', en: 'Brand Identity' }, ratio: '4 / 5', hero: 'projects/anabella-pmu/cover.jpg', giro: { img: 'projects/anabella-pmu/giro.jpg', mp4: 'projects/anabella-pmu/giro.mp4' }, invierte: true, heroLoop: { webm: 'projects/anabella-pmu/loop.webm', mp4: 'projects/anabella-pmu/loop.mp4' } },
   { id: 'lookap', cat: 'uxui', year: '2021', title: 'Lookap', disc: { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' }, ratio: '4 / 5', hero: 'projects/lookap/mockup-jeans.jpg', heroLoop: { webm: 'projects/lookap/loop.webm', mp4: 'projects/lookap/loop.mp4' } },
   { id: 'planon', cat: 'uxui', year: '2022', title: 'PLANON', disc: { es: 'Diseño UX/UI · App', en: 'UX/UI Design · App' }, ratio: '4 / 5', hero: 'projects/planon/cover.jpg', giro: { img: 'projects/planon/giro.jpg', mp4: 'projects/planon/giro.mp4' }, heroLoop: { webm: 'projects/planon/loop.webm', mp4: 'projects/planon/loop.mp4' } },
+  { id: 'motion-e-learning', cat: 'motion', year: '2026', title: 'Motion para e-learning', titleEn: 'Motion for e-learning', corto: 'Motion', disc: { es: 'Sistema de motion · Plantillas', en: 'Motion system · Templates' }, ratio: '4 / 5', hero: 'projects/motion-e-learning/cover.jpg', giro: { img: 'projects/motion-e-learning/giro.jpg', mp4: 'projects/motion-e-learning/giro.mp4' }, heroLoop: { webm: 'projects/motion-e-learning/loop.webm', mp4: 'projects/motion-e-learning/loop.mp4' } },
   { id: 'marcas-en-movimiento', cat: 'motion', year: '2025', title: 'Marcas en Movimiento', disc: { es: 'Motion · Animación de logos', en: 'Motion · Logo animation' }, ratio: '4 / 5' },
   { id: 'revista-sur', cat: 'editorial', year: '2024', title: 'Revista Sur', disc: { es: 'Editorial', en: 'Editorial' }, ratio: '4 / 5' },
   { id: 'cafe-tostado', cat: 'packaging', year: '2024', title: 'Café Tostado', disc: { es: 'Packaging', en: 'Packaging' }, ratio: '4 / 5' },
   { id: 'bienal-ba', cat: 'art', year: '2024', title: 'Bienal BA', disc: { es: 'Dirección de Arte', en: 'Art Direction' }, ratio: '4 / 5' },
   { id: 'catalogo-delta', cat: 'editorial', year: '2025', title: 'Catálogo Delta', disc: { es: 'Editorial · Catálogo', en: 'Editorial · Catalogue' }, ratio: '4 / 5' },
-  { id: 'sistema-mogrt', cat: 'motion', year: '2024', title: 'Sistema MOGRT', disc: { es: 'Motion · Plantillas de video', en: 'Motion · Video templates' }, ratio: '4 / 5' },
   { id: 'estudio-pampa', cat: 'uxui', year: '2023', title: 'Estudio Pampa', disc: { es: 'Diseño Web · UX', en: 'Web Design · UX' }, ratio: '4 / 5' },
   { id: 'fundacion-rio', cat: 'branding', year: '2023', title: 'Fundación Río', disc: { es: 'Identidad de Marca', en: 'Brand Identity' }, ratio: '4 / 5' },
   { id: 'tipo-festival', cat: 'art', year: '2023', title: 'Tipo Festival', disc: { es: 'Campaña · Dirección de Arte', en: 'Campaign · Art Direction' }, ratio: '4 / 5' },

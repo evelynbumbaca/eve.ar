@@ -16,9 +16,11 @@
    ============================================================ */
 import { projects, social } from '../data/site';
 import { link } from '../lib/link';
+import { junto } from '../lib/junto';
 import LogoEve from './LogoEve.astro';
+import T from './T.astro';
 
-const works = projects.slice(0, 6);
+const works = projects.slice(0, 7);
 /* en compu las tarjetas son 16:9 y usan public/projects/<id>/ancha.jpg y ancha.mp4; en el celu, 4:3 (la misma condición está en el CSS) */
 const ANCHAS = '(min-width: 901px) and (min-aspect-ratio: 6/5)';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -32,7 +34,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
       {hago.map(([palabra, cat]) => <li><a href={link(`/trabajos/?ver=${cat}`)} data-palabra data-cat={cat}>{palabra}</a></li>)}
     </ul>
     <div class="bigs" aria-hidden="true">
-      {works.map((p) => <p class="big" data-big>{p.title}</p>)}
+      {works.map((p) => <p class="big" data-big>{p.corto ?? p.title}</p>)}
     </div>
     {works.map((p, i) => (
       <a class="card" href={link(`/trabajos/${p.id}`)} data-card data-cat={p.cat}>
@@ -53,7 +55,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         <span class="grain" aria-hidden="true"></span>
         <span class:list={['ccap', { 'on-photo': !!p.hero, invierte: p.invierte }]}>
           <span class="ccap-t">
-            {p.hero && <b>{p.title}</b>}
+            {p.hero && <b><T es={junto(p.title)} en={junto(p.titleEn ?? p.title)} /></b>}
             <span class="ccap-m"><span data-es={p.disc.es} data-en={p.disc.en}>{p.disc.es}</span> · {p.year}</span>
           </span>
           <i><span data-es="Ver caso de estudio" data-en="View case study">Ver caso de estudio</span> →</i>
@@ -85,7 +87,7 @@ const hago: [string, string][] = [['Branding', 'branding'], ['Motion', 'motion']
         <li>
           <a href={link(`/trabajos/${p.id}`)}>
             <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
-            <b>{p.title}</b>
+            <b><T es={junto(p.title)} en={junto(p.titleEn ?? p.title)} /></b>
             <span class="d mono"><span data-es={p.disc.es} data-en={p.disc.en}>{p.disc.es}</span> · {p.year}</span>
           </a>
         </li>

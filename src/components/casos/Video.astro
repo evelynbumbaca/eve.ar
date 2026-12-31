@@ -1,12 +1,12 @@
 ---
-/* Video a pantalla completa; si tiene sonido arranca mudo y se activa con el botón. Con `celu`, en el teléfono se ve la versión vertical; con `abajo`, ahí el botón va debajo del video. */
+/* Video a pantalla completa; si tiene sonido arranca mudo y se activa con el botón. Con `celu`, en el teléfono se ve la versión vertical; con `abajo`, ahí el botón va debajo del video; `clase` suma medidas propias del caso; con `luego` se descarga recién cuando está por entrar en pantalla (lo arranca Barra.astro). */
 import T from '../T.astro';
 import { link } from '../../lib/link';
-interface Props { src: string; poster: string; label: string; sonido?: boolean; celu?: string; abajo?: boolean }
-const { src, poster, label, sonido, celu, abajo } = Astro.props;
+interface Props { src: string; poster: string; label: string; sonido?: boolean; celu?: string; abajo?: boolean; clase?: string; luego?: boolean }
+const { src, poster, label, sonido, celu, abajo, clase, luego } = Astro.props;
 ---
-<div class:list={['cz-vw', { 'cz-abajo': abajo }]}>
-  <video class:list={['cz-vid', { 'cz-alto': celu }]} src={celu ? undefined : link(`/${src}`)} poster={link(`/${poster}`)} autoplay muted loop playsinline preload="metadata" aria-label={label}>
+<div class:list={['cz-vw', clase, { 'cz-abajo': abajo }]}>
+  <video class:list={['cz-vid', { 'cz-alto': celu }]} src={celu ? undefined : link(`/${src}`)} poster={link(`/${poster}`)} autoplay={!luego} muted loop playsinline preload={luego ? 'none' : 'metadata'} aria-label={label}>
     {celu && <Fragment><source src={link(`/${celu}`)} type="video/mp4" media="(max-width: 640px)" /><source src={link(`/${src}`)} type="video/mp4" /></Fragment>}
   </video>
   {sonido && (

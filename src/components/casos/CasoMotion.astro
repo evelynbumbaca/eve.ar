@@ -1,0 +1,91 @@
+---
+import T from '../T.astro';
+import { motion as C } from '../../data/cases/motion-e-learning';
+import { link } from '../../lib/link';
+import { junto } from '../../lib/junto';
+import { get } from './comun';
+import Ficha from './Ficha.astro';
+import Siguiente from './Siguiente.astro';
+import Barra from './Barra.astro';
+import Entrada from './Entrada.astro';
+import Video from './Video.astro';
+interface Props { year: string }
+const { year } = Astro.props;
+const P = 'projects/motion-e-learning';
+const p = [0, 1, 2, 3, 4].map((n) => get(C, 'p', n));
+const unidades = ['Antes de empezar', 'Qué observar', 'Cómo actuar', 'A quién avisar'];
+/* videos de borde a borde: el mismo nombre para el video, su foto quieta y la versión de celular */
+const v = (n: string) => ({ src: `${P}/${n}.mp4`, poster: `${P}/${n}.jpg`, celu: `${P}/${n}-celu.mp4` });
+---
+<div class="cz cz-mot">
+  <header class="cz-hero">
+    <video class="cz-hv" autoplay muted loop playsinline aria-hidden="true" style={`--foto:url(${link(`/${P}/portada.jpg`)});--foto-celu:url(${link(`/${P}/portada-celu.jpg`)})`}>
+      <source src={link(`/${P}/portada-celu.mp4`)} type="video/mp4" media="(max-aspect-ratio: 1/1)" />
+      <source src={link(`/${P}/portada.mp4`)} type="video/mp4" />
+    </video>
+    <div class="cz-w"><h1><T es={junto('Motion para e-learning')} en={junto('Motion for e-learning')} /></h1></div>
+  </header>
+
+  <Ficha c={C} year={year} serv={{ es: 'Motion · Plantillas de video', en: 'Motion · Video templates' }} />
+
+  <Video luego {...v('reel')} clase="mot-45" label="Reel del sistema: portada de unidad, presentadora con sus textos, cartel, pasos, lista y apertura, unidos por olas de color" />
+
+  <section class="cz-s pte-pat" id="s-01">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Portadas" en="Covers" /></h2><p class="cz-lead rise"><T es={p[0].es} en={p[0].en} /></p></div></div>
+  </section>
+  <Video luego {...v('curso-largo')} clase="mot-45 mot-21" label="Portada de curso largo: una ola violeta se abre, el título queda arriba a la izquierda y aparece el nombre del curso" />
+  <section class="cz-s cz-sinb">
+    <div class="cz-w">
+      <div class="cz-tab">
+        {unidades.map((t, i) => <video class="cz-pieza cz-mv t6 mot-u" src={link(`/${P}/unidad-${i + 1}.mp4`)} poster={link(`/${P}/unidad-${i + 1}.jpg`)} muted loop playsinline preload="none" aria-label={`Portada de la unidad ${i + 1}: ${t}`}></video>)}
+        <video class="cz-pieza cz-mv t12 mot-c" src={link(`/${P}/curso-corto.mp4`)} poster={link(`/${P}/curso-corto.jpg`)} muted loop playsinline preload="none" aria-label="Portada de curso corto: el título en azul sobre blanco queda dentro de una etiqueta"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="cz-s pte-pat" id="s-02">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Un color por área" en="A color for each area" /></h2><p class="cz-lead rise"><T es={p[1].es} en={p[1].en} /></p></div></div>
+  </section>
+  <Video luego {...v('areas')} clase="mot-45 mot-21" label="La misma portada partida en franjas: cada franja lleva la paleta de un área distinta" />
+
+  <section class="cz-s pte-pat" id="s-03">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Textos en pantalla" en="On-screen text" /></h2><p class="cz-lead rise"><T es={p[2].es} en={p[2].en} /></p></div></div>
+  </section>
+  <Video luego {...v('en-uso')} clase="mot-45 mot-luz" label="Una presentadora explica mientras entran el zócalo con su nombre y tres puntos numerados" />
+  <section class="cz-s cz-sinb">
+    <div class="cz-w">
+      <div class="cz-tab">
+        <video class="cz-pieza cz-mv t7" src={link(`/${P}/cartel.mp4`)} poster={link(`/${P}/cartel.jpg`)} muted loop playsinline preload="none" aria-label="Cartel animado con dibujos a mano: Una idea por vez"></video>
+        <video class="cz-pieza cz-mv t5" src={link(`/${P}/pasos.mp4`)} poster={link(`/${P}/pasos.jpg`)} muted loop playsinline preload="none" aria-label="Tres pasos numerados que aparecen uno detrás del otro"></video>
+        <video class="cz-pieza cz-mv t12 mot-n" src={link(`/${P}/anotador.mp4`)} poster={link(`/${P}/anotador.jpg`)} muted loop playsinline preload="none" aria-label="Anotador con una lista que se va escribiendo y tildando"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="cz-s pte-pat" id="s-04">
+    <div class="cz-w"><div class="cz-top cz-solo"><h2 class="rise"><T es="Aperturas y transiciones" en="Openers and transitions" /></h2><p class="cz-lead rise"><T es={p[3].es} en={p[3].en} /></p></div></div>
+  </section>
+  <Video luego {...v('apertura')} clase="mot-45" label="Apertura: el título se repite en toda la pantalla, gira y queda solo en el centro" />
+  <section class="cz-s cz-sinb">
+    <div class="cz-w">
+      <video class="cz-pieza cz-mv mot-o" src={link(`/${P}/olas.mp4`)} poster={link(`/${P}/olas.jpg`)} muted loop playsinline preload="none" aria-label="Transiciones: olas de color que cruzan la pantalla de lado a lado"></video>
+    </div>
+  </section>
+
+  <section class="cz-s" id="s-05">
+    <div class="cz-w">
+      <div class="cz-top"><h2 class="rise"><T es="El manual" en="The manual" /></h2><p class="cz-lead rise"><T es={p[4].es} en={p[4].en} /></p></div>
+      <div class="cz-tab">
+        <video class="cz-pieza cz-mv t12 mot-g" poster={link(`/${P}/generador.jpg`)} muted loop playsinline preload="none" aria-label="Generador de portadas en uso: se escribe el título, se elige el área, cambia el color y se descarga el video">
+          <source src={link(`/${P}/generador-celu.mp4`)} type="video/mp4" media="(max-width: 640px)" /><source src={link(`/${P}/generador.mp4`)} type="video/mp4" />
+        </video>
+        <div class="cz-pieza t6 mot-pan" style="background:#c896f0"><img src={link(`/${P}/manual.webp`)} alt="Inicio del manual: todas las plantillas, cada una con su vista previa y su ficha" width="1600" height="1162" loading="lazy" decoding="async" /></div>
+        <div class="cz-pieza t6 mot-pan" style="background:#50148c"><video class="cz-mv" src={link(`/${P}/ficha.mp4`)} poster={link(`/${P}/ficha.jpg`)} muted loop playsinline preload="none" aria-label="Recorrido por la ficha de una plantilla: vista previa, paleta, reglas de color, tipografías y márgenes"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <Siguiente id="lookap" nombre="Lookap" />
+</div>
+<Barra />
+<Entrada />

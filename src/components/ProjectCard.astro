@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../data/site';
 import { link } from '../lib/link';
+import { junto } from '../lib/junto';
 
 interface Props {
   project: Project;
@@ -23,7 +24,7 @@ const { project: p } = Astro.props;
       : <span class="card-alt ph" data-label={`${p.title} — detalle`} aria-hidden="true"></span>}
   </div>
   <div class="card-meta rise">
-    <h2>{p.title}</h2>
+    <h2 data-es={junto(p.title)} data-en={junto(p.titleEn ?? p.title)}>{junto(p.title)}</h2>
     <p class="card-disc">
       <span data-es={p.disc.es} data-en={p.disc.en}>{p.disc.es}</span>
       <span class="year">{p.year}</span>

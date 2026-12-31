@@ -2,7 +2,8 @@
 /* cierre: el nombre del otro caso, enorme, en negro y sin fondo propio */
 import T from '../T.astro';
 import { link } from '../../lib/link';
-interface Props { id: string; nombre: string }
-const { id, nombre } = Astro.props;
+import { junto } from '../../lib/junto';
+interface Props { id: string; nombre: string; nombreEn?: string }
+const { id, nombre, nombreEn = nombre } = Astro.props;
 ---
-<a class="cz-sig" href={link(`/trabajos/${id}`)}><T es="Siguiente caso" en="Next case" /><b>{nombre}</b></a>
+<a class="cz-sig" href={link(`/trabajos/${id}`)}><T es="Siguiente caso" en="Next case" /><b><T es={junto(nombre)} en={junto(nombreEn)} /></b></a>
